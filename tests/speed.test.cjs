@@ -18,7 +18,7 @@ test('bazowe tempo 11/10 przyspiesza całą symulację i zachowuje pauzę, zmian
     close(game.run('getGameTime()'), 11000);
     close(game.summary().simulationTimeSeconds, 11);
     close(game.run('gameState.prepTime'), 109);
-    assert.equal(game.run('gameState.tiles.filter(tile => tile.object?.type === "grass").length'), 3);
+    assert.equal(game.run('gameState.tiles.filter(tile => tile.object?.type === "grass").length'), 2);
     game.run('togglePause()'); game.advance(5000);
     close(game.run('getGameTime()'), 11000);
     game.run('togglePause(); setGameSpeed(2);'); game.advance(2000);
@@ -151,7 +151,7 @@ test('2× skaluje przygotowanie, wzrost, zasoby, spawn, ostrzał i pociski', () 
     resources.start();
     resources.run(`gameState.tiles.forEach(tile => { tile.object = null; });`);
     resources.advance(7520);
-    assert.equal(resources.run("gameState.tiles.filter(tile => tile.object?.type === 'grass').length"), 3);
+    assert.equal(resources.run("gameState.tiles.filter(tile => tile.object?.type === 'grass').length"), 2);
     resources.advance(5000);
     assert.equal(resources.run("gameState.tiles.filter(tile => tile.object?.type === 'stone').length"), 1);
 

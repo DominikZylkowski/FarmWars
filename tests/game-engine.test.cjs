@@ -106,15 +106,15 @@ test('pierwsze przygotowania pozwalają kupić i wyhodować sadzonkę nawet przy
     const collectGrass = 'gameState.tiles.filter(tile => tile.object?.type === \'grass\').forEach(tile => collectResource(tile.id));';
     run(collectGrass);
     assert.equal(run('canAfford(\'seedling\')'), false);
-    for (let time = 10000; time <= 50000; time += 10000) {
+    for (let time = 10000; time <= 70000; time += 10000) {
         run(`advanceGameTo(${time});`);
         run(collectGrass);
     }
-    assert.equal(run('gameState.seedCount'), 21);
+    assert.equal(run('gameState.seedCount'), 20);
     run('const seedlingPlot = gameState.tiles.find(tile => !tile.object);');
     assert.equal(run('placeItem(seedlingPlot.id, \'seedling\')'), true);
-    assert.equal(run('gameState.seedCount'), 1);
-    run('advanceGameTo(65000);');
+    assert.equal(run('gameState.seedCount'), 0);
+    run('advanceGameTo(85000);');
     assert.equal(run('seedlingPlot.object.type'), 'tree');
     assert.equal(run('gameState.isInvasionActive'), false);
 });
@@ -127,7 +127,7 @@ test('początkowe złoża, kolejne spawny i limit pierwszego kamienia są zgodne
         assert.equal(run('gameState.tiles.length'), 50);
         assert.equal(run('gameState.tiles.filter(tile => tile.object?.type === \'grass\').length'), 6);
         assert.equal(run('gameState.tiles.filter(tile => tile.object?.type === \'stone\').length'), 11);
-        assert.equal(run('gameState.tiles.filter(tile => tile.object?.type === \'grass\').every(tile => [1, 2].includes(tile.object.size))'), true);
+        assert.equal(run('gameState.tiles.filter(tile => tile.object?.type === \'grass\').every(tile => [1, 2, 3].includes(tile.object.size))'), true);
         run(`let grassDeposits = 0; let stoneDeposits = 0;
             function collectOpening() {
                 for (const tile of gameState.tiles) {
@@ -139,10 +139,10 @@ test('początkowe złoża, kolejne spawny i limit pierwszego kamienia są zgodne
         for (let time = 10000; time < 120000; time += 10000) {
             run(`advanceGameTo(${time}); collectOpening();`);
         }
-        assert.equal(run('grassDeposits'), 39);
+        assert.equal(run('grassDeposits'), 28);
         assert.equal(run('stoneDeposits'), 15);
         assert.ok(run('gameState.stoneCount') <= 28);
-        assert.ok(run('gameState.seedCount') >= 39);
+        assert.ok(run('gameState.seedCount') >= 28);
         assert.equal(run('gameState.isInvasionActive'), false);
         run('advanceGameTo(120000);');
         assert.equal(run('gameState.isInvasionActive'), true);
@@ -385,6 +385,27 @@ test('migawka odtwarza generator, wzrost, kolejkę fali, trwający atak, pocisk 
     active.run('advanceGameTo(1000);');
     original.run('advanceGameTo(9755);');
     assert.deepEqual(active.save(), original.save());
+});
+
+test('wykrzyknik ulepszenia reaguje na wszystkie koszty, maksymalny poziom i usunięcie obiektu', () => {
+    const game = createGame();
+    game.start();
+    for (const type of ['tree', 'quarry', 'cannon']) {
+        game.run(`gameState.tiles[0].object = createBoardObject('${type}', { level: 1, hp: GAME_CONFIG.hpValues['${type}'] });
+            gameState.woodCount = 0; gameState.stoneCount = 0; gameState.seedCount = 0;
+            renderGameState();`);
+        assert.equal(game.run('Boolean(tileViews[0].upgradeHint)'), false);
+        game.run('gameState.woodCount = 1000; gameState.stoneCount = 1000; renderGameState();');
+        assert.equal(game.run('Boolean(tileViews[0].upgradeHint)'), type !== 'tree');
+        game.run('gameState.seedCount = 1000; renderGameState();');
+        assert.equal(game.run('Boolean(tileViews[0].upgradeHint)'), true);
+        game.run('upgradeBuilding(0, gameState.tiles[0].object.id); gameState.woodCount = 0; gameState.stoneCount = 0; renderGameState();');
+        assert.equal(game.run('Boolean(tileViews[0].upgradeHint)'), false);
+        game.run('gameState.tiles[0].object.level = 5; gameState.woodCount = 1000; gameState.stoneCount = 1000; renderGameState();');
+        assert.equal(game.run('Boolean(tileViews[0].upgradeHint)'), false);
+        game.run('gameState.tiles[0].object.level = 1; renderGameState(); gameState.tiles[0].object = null; renderGameState();');
+        assert.equal(game.run('Boolean(tileViews[0].upgradeHint)'), false);
+    }
 });
 
 test('projekcja DOM po przywróceniu pokazuje model, a dane wizualne nie sterują akcjami', () => {

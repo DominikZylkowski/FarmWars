@@ -61,6 +61,8 @@ function renderTile(tile) {
     if (view.id !== id || view.type !== type) {
         view.object?.remove();
         view.object = null;
+        view.upgradeHint?.remove();
+        view.upgradeHint = null;
         view.levelBadge = null;
         view.healthBar?.remove();
         view.healthBar = null;
@@ -119,6 +121,21 @@ function renderTile(tile) {
             view.levelBadge.textContent = label;
             view.object.style.backgroundImage = `url('${getBuildingImage(type, object.level)}')`;
         }
+    }
+    const upgrade = !serverGame ? getProducerUpgrade(object) : null;
+    const canUpgrade = upgrade?.cost !== undefined
+        && gameState[RESOURCE_BALANCES[upgrade.resource]] >= upgrade.cost
+        && gameState.seedCount >= (upgrade.seedCost ?? 0);
+    if (canUpgrade && !view.upgradeHint) {
+        const hint = document.createElement('span');
+        hint.className = 'game-tile__upgrade-hint';
+        hint.setAttribute('role', 'img');
+        hint.setAttribute('aria-label', 'Możesz ulepszyć ten obiekt — kliknij go');
+        view.element.appendChild(hint);
+        view.upgradeHint = hint;
+    } else if (!canUpgrade && view.upgradeHint) {
+        view.upgradeHint.remove();
+        view.upgradeHint = null;
     }
     const hp = String(object?.hp ?? 0);
     const hpChanged = view.element.dataset.hp !== hp;

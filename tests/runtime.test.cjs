@@ -152,7 +152,7 @@ test('wejście do menu i samouczka nie uruchamia generowania zasobów', () => {
     game.run('finishTutorial()');
     game.advance(10000);
     assert.equal(game.run('Math.round(getGameTime())'), 11000);
-    assert.equal(game.run('gameState.tiles.filter(tile => tile.object?.type === \'grass\').length'), 9);
+    assert.equal(game.run('gameState.tiles.filter(tile => tile.object?.type === \'grass\').length'), 8);
 });
 
 test('pasek sadzonki ładuje się od zera, zatrzymuje się w pauzie i znika po wzroście', () => {

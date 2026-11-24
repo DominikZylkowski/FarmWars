@@ -10,8 +10,8 @@ const GAME_CONFIG = {
     columns: 10,
     tileClassNames: ['game-tile--light', 'game-tile--dark'],
     baseGrassCount: 6,
-    grassPerSpawn: 3,
-    grassSizeThresholds: [0.75, 1],
+    grassPerSpawn: 2,
+    grassSizeThresholds: [0.375, 0.75],
     baseStoneCount: 11,
     firstWaveStoneLimit: 28,
     spawnIntervals: {

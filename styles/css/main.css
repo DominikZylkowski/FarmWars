@@ -595,6 +595,33 @@ body {
   white-space: nowrap;
 }
 
+.game-tile__upgrade-hint {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  width: clamp(6px, 0.8vw, 10px);
+  height: clamp(19px, 2.5vw, 30px);
+  transform: translateX(-50%);
+  z-index: 12;
+  pointer-events: none;
+  filter: drop-shadow(2px 0 0 #30200d) drop-shadow(-2px 0 0 #30200d) drop-shadow(0 2px 0 #30200d) drop-shadow(0 -2px 0 #30200d);
+}
+.game-tile__upgrade-hint::before, .game-tile__upgrade-hint::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background: #ffe35b;
+}
+.game-tile__upgrade-hint::before {
+  top: 0;
+  height: 65%;
+}
+.game-tile__upgrade-hint::after {
+  bottom: 0;
+  height: 22%;
+}
+
 .game-tile__health {
   position: absolute;
   bottom: 8%;
