@@ -642,24 +642,13 @@ body {
   position: absolute;
   top: 3%;
   left: 50%;
-  width: clamp(6px, 0.8vw, 10px);
-  height: clamp(19px, 2.5vw, 30px);
+  width: clamp(11px, 1.5vw, 22px);
+  aspect-ratio: 11 / 21;
   transform: translateX(-50%);
   z-index: 12;
   pointer-events: none;
-  filter: drop-shadow(2px 0 0 #30200d) drop-shadow(-2px 0 0 #30200d)
-    drop-shadow(0 2px 0 #30200d) drop-shadow(0 -2px 0 #30200d);
-
-  &::before, &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    width: 100%;
-    background: #ffe35b;
-  }
-
-  &::before { top: 0; height: 65%; }
-  &::after { bottom: 0; height: 22%; }
+  background: url('../../assets/images/upgrade_hint.svg') center / contain no-repeat;
+  image-rendering: pixelated;
 }
 
 .game-tile__health {
