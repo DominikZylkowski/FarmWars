@@ -99,7 +99,15 @@ async function showRanking() {
     const modeLabel = document.createElement('label');
     modeLabel.htmlFor = modeFilter.id;
     modeLabel.textContent = 'Tryb gry';
-    dialog.append(title, description, modeLabel, modeFilter, mapLabel, mapFilter, content, close);
+    const filters = document.createElement('div');
+    filters.className = 'ranking__filters';
+    for (const [label, control] of [[modeLabel, modeFilter], [mapLabel, mapFilter]]) {
+        const field = document.createElement('div');
+        field.className = 'ranking__filter';
+        field.append(label, control);
+        filters.appendChild(field);
+    }
+    dialog.append(title, description, filters, content, close);
     dialog.addEventListener('close', () => dialog.remove());
     dialog.addEventListener('keydown', event => event.stopPropagation());
     document.body.appendChild(dialog);
