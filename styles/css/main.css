@@ -869,11 +869,38 @@ body {
 }
 .menu #rankingButton {
   width: 100%;
-  background: #65472f;
-  box-shadow: inset 0 2px 0 #9e7951, inset 0 -4px 0 #3e2a1d, 0 3px 0 #1a120b;
+  background: #d8ae57;
+  color: #35230f;
+  text-shadow: 0 1px 0 #f9dc99;
+  box-shadow: inset 0 2px 0 #f9dc99, inset 0 -4px 0 #997032, 0 3px 0 #1a120b;
 }
-.menu #rankingButton:hover {
-  background: #795438;
+.menu #rankingButton:hover:not(:disabled) {
+  background: #e9bf68;
+}
+.menu #rankingButton:active:not(:disabled) {
+  box-shadow: inset 0 2px 0 #f9dc99, inset 0 -2px 0 #997032;
+}
+.menu #rankingButton:focus-visible {
+  outline-color: #795015;
+}
+.menu #fullscreenButton {
+  background: #31566b;
+  color: #fff3d7;
+  text-shadow: 1px 2px 0 #192e3a;
+  box-shadow: inset 0 2px 0 #6c94a6, inset 0 -4px 0 #1d3746, 0 3px 0 #1a120b;
+}
+.menu #fullscreenButton:hover:not(:disabled) {
+  background: #3e6b82;
+}
+.menu #fullscreenButton:active:not(:disabled) {
+  box-shadow: inset 0 2px 0 #6c94a6, inset 0 -2px 0 #1d3746;
+}
+.menu #fullscreenButton:focus-visible {
+  outline-color: #31566b;
+}
+.menu #fullscreenButton[aria-pressed=true] {
+  background: #244355;
+  box-shadow: inset 0 2px 0 #172f3d, inset 0 -2px 0 #6c94a6;
 }
 
 /* ========================= TUTORIAL ========================= */
