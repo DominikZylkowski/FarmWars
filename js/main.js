@@ -219,6 +219,10 @@ function showSavedGameChoice(onContinue, onRestart) {
 function offerLocalGameResume() {
     const saved = safeGetStoredValue(LOCAL_GAME_SAVE_KEY);
     if (!saved) return;
+    const returnToSelection = () => {
+        safeSetStoredValue(LOCAL_GAME_SAVE_KEY, '');
+        selectMapSize(getPreferredMapId());
+    };
     showSavedGameChoice(() => {
         try {
             const snapshot = JSON.parse(saved);
@@ -233,15 +237,11 @@ function offerLocalGameResume() {
             restoreGameView(snapshot);
             replaySession.restore(snapshot.verification);
         } catch {
-            safeSetStoredValue(LOCAL_GAME_SAVE_KEY, '');
-            handleStartButton();
+            returnToSelection();
             return;
         }
         if (!gameState.tutorialVisible) setGamePaused(false);
-    }, () => {
-        safeSetStoredValue(LOCAL_GAME_SAVE_KEY, '');
-        handleStartButton();
-    });
+    }, returnToSelection);
 }
 
 function scheduleAppScaleUpdate() {

@@ -39,6 +39,15 @@ try {
         assert.ok(bounds && bounds.width > 0 && bounds.width <= (mobile ? 844 : 1920));
         await page.evaluate(() => { handleStartButton(); if (gameState.tutorialVisible) finishTutorial(); });
         assert.equal(await mode.isDisabled(), true);
+        await page.reload();
+        await page.locator('#restartSavedGameButton').click({ force: true });
+        assert.equal(await page.evaluate(() => gameState.gameStarted), false);
+        assert.equal(await mode.isDisabled(), false);
+        await mode.selectOption('endless', { force: true });
+        if (!mobile) await page.locator('[data-map-id="large"]').click();
+        assert.equal(await page.evaluate(() => activeMapId), mobile ? 'normal' : 'large');
+        await page.evaluate(() => { handleStartButton(); if (gameState.tutorialVisible) finishTutorial(); });
+        assert.equal(await page.evaluate(() => gameState.gameMode), 'endless');
         await page.evaluate(() => { gameState.level = 10; gameState.isInvasionActive = true; handleLevelComplete(); });
         assert.equal(await page.evaluate(() => gameState.level), 11);
         assert.equal(await page.evaluate(() => gameState.gameEnded), false);

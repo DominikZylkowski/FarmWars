@@ -236,10 +236,31 @@ test('po przeładowaniu można kontynuować zapis albo zacząć nową grę', () 
     restarted.document.getElementById('restartSavedGameButton').onclick();
     assert.equal(restarted.run('gameState.woodCount'), 0);
     assert.equal(restarted.run('gameState.prepTime'), 120);
-    assert.equal(restarted.run('gameState.tutorialVisible'), true);
-    assert.equal(restarted.document.getElementById('tutorialStepProgress').textContent, '1/6');
+    assert.equal(restarted.run('gameState.gameStarted'), false);
+    assert.equal(restarted.run('gameState.tutorialVisible'), false);
+    assert.equal(restarted.document.getElementById('gameMenu').classList.contains('is-hidden'), false);
+    assert.equal(restarted.document.getElementById('gameModeChoice').disabled, false);
+    assert.equal(restarted.storage.get('farmwarsGameV2'), '');
     assert.equal(restarted.run('gameState.gamePaused'), true);
     assert.equal(restarted.frames.size, 0);
+    restarted.run("selectMapSize('gigantic');document.getElementById('gameModeChoice').value='endless';document.getElementById('gameModeChoice').onchange();");
+    assert.equal(restarted.run('activeMapId'), 'gigantic');
+    assert.equal(restarted.run('gameState.gameMode'), 'endless');
+    assert.equal(restarted.run('gameState.gameStarted'), false);
+    restarted.start();
+    assert.equal(restarted.run('gameState.gameStarted'), true);
+    assert.equal(restarted.run('activeMapId'), 'gigantic');
+    assert.equal(restarted.run('gameState.gameMode'), 'endless');
+});
+
+test('uszkodzony zapis wraca do wyboru ustawień zamiast automatycznie rozpoczynać partię', () => {
+    const game = createGame({ farmwarsGameV2: '{broken' });
+    game.document.getElementById('continueSavedGameButton').onclick();
+    assert.equal(game.run('gameState.gameStarted'), false);
+    assert.equal(game.run('gameState.tutorialVisible'), false);
+    assert.equal(game.document.getElementById('gameModeChoice').disabled, false);
+    assert.equal(game.document.getElementById('savedGameChoice').hidden, true);
+    assert.equal(game.frames.size, 0);
 });
 
 test('kontynuowanie zapisu zachowuje krok rozpoczętego samouczka', () => {
