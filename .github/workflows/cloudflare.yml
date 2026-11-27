@@ -21,6 +21,17 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Sprawdzenie konfiguracji Cloudflare
+        shell: bash
+        run: |
+          missing=0
+          for name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN CLOUDFLARE_HYPERDRIVE_ID; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Brak ustawienia $name w GitHub Settings > Secrets and variables > Actions."
+              missing=1
+            fi
+          done
+          exit "$missing"
       - run: npm ci
       - run: npm test
       - run: npm run test:netlify
