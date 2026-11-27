@@ -12,6 +12,18 @@
   line-height: inherit;
 }
 
+#playerHouseButton {
+  border: 0;
+  background: transparent;
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#playerHouseButton:focus-visible {
+  outline: 3px solid #e8bc60;
+  outline-offset: 2px;
+}
+
 .farm-secret {
   position: fixed;
   inset: 0;
@@ -1373,6 +1385,14 @@ tr[data-place="3"] .ranking__place {
   font-size: 1.3rem;
 }
 
+.end-screen__resource-bonus {
+  max-width: 680px;
+  padding: 0 12px;
+  margin: 0 0 20px;
+  color: #f7d58d;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 .end-screen {
   overflow-y: auto;
   padding: 24px 16px;

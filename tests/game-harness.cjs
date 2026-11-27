@@ -101,7 +101,8 @@ function createGame(storedValues = {}, browser = {}) {
     const root = add('div', 'appScale');
     add('section', 'rotationGuard');
     const board = add('div', 'gameBoard', root);
-    add('div', '', board, 'game-board__house-slot');
+    const houseSlot = add('button', 'playerHouseButton', board, 'game-board__house-slot');
+    add('img', 'playerHouse', houseSlot);
     add('div', 'gameGrid', board);
     const menu = add('div', 'gameMenu', root);
     add('button', 'startGameButton', menu);

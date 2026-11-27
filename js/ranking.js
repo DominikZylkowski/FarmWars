@@ -83,13 +83,13 @@ function validateScoreSummary(summary) {
     const rules = GAME_CONFIG.scoring;
     const countMaps = { items: summary.itemsByType, enemies: summary.enemiesByType, resources: summary.resourcesByType };
     const expected = { time: 0, items: 0, enemies: 0, resources: 0 };
-    if (![1, 2, 3].includes(summary.schemaVersion) || summary.rulesetId !== GAME_CONFIG.rulesetId ||
+    if (![1, 2, 3, 4].includes(summary.schemaVersion) || summary.rulesetId !== GAME_CONFIG.rulesetId ||
         !Number.isFinite(summary.activeTimeSeconds) || summary.activeTimeSeconds < 0 ||
         summary.activeTimeSeconds > Number.MAX_SAFE_INTEGER / 1000 || !isRecord(summary.points)) {
         throw new Error('Nieprawidłowe statystyki wyniku.');
     }
     const speedStatistics = summary.schemaVersion >= 2 ? validateSpeedStatistics(summary) : {};
-    const scoringTime = summary.schemaVersion === 3 ? speedStatistics.simulationTimeSeconds : summary.activeTimeSeconds;
+    const scoringTime = summary.schemaVersion >= 3 ? speedStatistics.simulationTimeSeconds : summary.activeTimeSeconds;
     expected.time = Math.floor(scoringTime) * rules.pointsPerSecond;
     for (const [category, counts] of Object.entries(countMaps)) {
         if (!isRecord(counts)) throw new Error('Nieprawidłowe statystyki wyniku.');
@@ -101,6 +101,13 @@ function validateScoreSummary(summary) {
         if (!isCount(summary[totalField]) || summary[totalField] !== Object.values(counts).reduce((sum, count) => sum + count, 0)) {
             throw new Error('Niespójne liczniki wyniku.');
         }
+    }
+    if (summary.schemaVersion === 4) {
+        if (!isRecord(summary.remainingResources) || Object.keys(summary.remainingResources).length !== 3 ||
+            !['seeds', 'wood', 'stone'].every(type => Object.hasOwn(summary.remainingResources, type) && isCount(summary.remainingResources[type]))) {
+            throw new Error('Nieprawidłowy bonus za pozostałe surowce.');
+        }
+        expected.remaining = calculateRemainingResourceBonus(summary.remainingResources);
     }
     if (Object.hasOwn(summary.points, 'secret')) {
         if (summary.points.secret !== 2500) throw new Error('Nieprawidłowy bonus za sekret.');
@@ -116,6 +123,7 @@ function validateScoreSummary(summary) {
         schemaVersion: summary.schemaVersion, rulesetId: summary.rulesetId,
         mapId: map.id, mapRows: map.rows, mapColumns: map.columns,
         gameMode: summary.gameMode ?? 'standard',
+        ...(summary.schemaVersion === 4 ? { remainingResources: { ...summary.remainingResources } } : {}),
         runId: summary.runId, finishedAt: summary.finishedAt, totalScore: summary.totalScore,
         activeTimeSeconds: summary.activeTimeSeconds, itemsCrafted: summary.itemsCrafted,
         enemiesDefeated: summary.enemiesDefeated, resourcesCollected: summary.resourcesCollected,
@@ -149,7 +157,7 @@ function readRankingData() {
                 !Number.isFinite(Date.parse(result.finishedAt))) throw new Error();
             runIds.add(result.runId);
             if (Object.hasOwn(result, 'points') && (!isRecord(result.points) ||
-                Object.entries(result.points).some(([category, value]) => !['time', 'items', 'enemies', 'resources'].includes(category) ||
+                Object.entries(result.points).some(([category, value]) => !['time', 'items', 'enemies', 'resources', 'secret', 'remaining'].includes(category) ||
                     !Number.isSafeInteger(value) || value < 0) ||
                 Object.values(result.points).reduce((sum, value) => sum + value, 0) !== result.totalScore)) throw new Error();
         }

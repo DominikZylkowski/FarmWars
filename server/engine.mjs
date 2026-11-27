@@ -1,5 +1,9 @@
 import { executeReplay, rulesVersion, endlessRulesVersion, mapDefinitions } from './generated/game-runtime.mjs';
 export { rulesVersion, endlessRulesVersion };
+export function isEndlessRulesVersion(version) {
+    return version === endlessRulesVersion || ['c530e03296b9cf47cf6be0d165d0b6f3b3a3a0c90d003b90ac2b309f343dcff7',
+        'eed3a8d2af82b3ef678e1707be4f046e63a0b771a9f4bd37ad279b8e3186d17c'].includes(version);
+}
 export function serverMap(id = 'normal') {
     const map = mapDefinitions.find(entry => entry.id === id);
     if (!map) throw new ApiError(400, 'Nieznana wielkość mapy.');
@@ -50,15 +54,18 @@ export function replayResult(run, replay, now = Date.now()) {
         'e1cf15bcc5d705aaf848b8926892029a33994c9c946456c1dd47cbc8dbe47e68',
         '0fd129190d91557c66e363cef6efce6c262ee34568ba8d426e2a0d0efe046be8'
     ].includes(run.rules_version);
-    const endless = run.rules_version === endlessRulesVersion;
+    const previousClassic = ['479fe354141effee73afe762830a9ebe1d85086f14c907a8966b4686a1b0f6b3',
+        '84a44419573dd09ff8a1efc7738607fb2cec28badc33084d962e53e5298a7600'].includes(run.rules_version);
+    const endless = isEndlessRulesVersion(run.rules_version);
     const previousSpeedRules = ['fb5f98c19d93dabaf2172b0cdcf15a27ff8c5e805951da5470edc3170f850668',
         '9c6b8f7f14ca9259aacdb8638873ab302c7ebff44970f5868f398d1309a3e7a8'].includes(run.rules_version);
-    if (run.rules_version !== rulesVersion && !endless && !previousSpeedRules && !legacyNormal && !optimizedCompatible) throw new ApiError(409, 'Reguły tej partii są już nieaktualne. Rozpocznij nową grę.', 'RULES_CHANGED');
+    if (run.rules_version !== rulesVersion && !endless && !previousClassic && !previousSpeedRules && !legacyNormal && !optimizedCompatible) throw new ApiError(409, 'Reguły tej partii są już nieaktualne. Rozpocznij nową grę.', 'RULES_CHANGED');
     if (replay.endMs > now - new Date(run.created_at).getTime() + 1000) throw new ApiError(422, 'Czas gry przekracza czas od rozpoczęcia partii.', 'INVALID_REPLAY');
     let result;
     try {
         result = executeReplay(Number(run.seed), Number(run.initial_speed), run.client_run_id, replay, map.id,
-            legacyNormal || optimizedCompatible ? 0 : undefined, endless ? 'endless' : 'standard');
+            legacyNormal || optimizedCompatible ? 0 : undefined, endless ? 'endless' : 'standard',
+            run.rules_version === rulesVersion || run.rules_version === endlessRulesVersion);
     } catch {
         throw new ApiError(422, 'Nie udało się zweryfikować przebiegu partii.', 'INVALID_REPLAY');
     }

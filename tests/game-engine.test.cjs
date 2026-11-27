@@ -447,7 +447,7 @@ test('formularz końcowy przekazuje rejestr akcji i identyfikator partii', async
     const result = calls.find(call => call.action === 'result');
     assert.ok(result);
     assert.equal(result.options.headers['X-CSRF-Token'], 'token');
-    assert.equal(game.summary().schemaVersion, 3);
+    assert.equal(game.summary().schemaVersion, 4);
     assert.equal(game.summary().points.time, 3);
     assert.deepEqual(JSON.parse(result.options.body), {
         runId: 'server-id', nickname: 'Ogrodnik', replay: { events: [], endMs: game.summary().activeTimeSeconds * 1000 }

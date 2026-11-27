@@ -43,7 +43,7 @@
 
 <header class="topBar" id="mainTopBar">
     <!-- 1. LOGO -->
-    <button class="topBar__logo" id="farmLogo" type="button" aria-label="FarmWars">FarmWars</button>
+    <div class="topBar__logo" id="farmLogo">FarmWars</div>
 
     <!-- 2. PRZYCISKI AKCJI (SKLEP) -->
     <div class="topBar__actions">
@@ -124,9 +124,9 @@
     <section class="game-core__stage">
         <div class="game-board" id="gameBoard">
             <!-- Slot na dom gracza (Lewa strona) -->
-            <div class="game-board__house-slot">
-                <img src="./assets/images/house.png" alt="Domek" id="playerHouse" />
-            </div>
+            <button class="game-board__house-slot" id="playerHouseButton" type="button" aria-label="Domek">
+                <img src="./assets/images/house.png" alt="" id="playerHouse" draggable="false" />
+            </button>
             
             <!-- Siatka gry (Prawa strona) -->
             <div class="game-board__grid" id="gameGrid">
@@ -164,7 +164,7 @@
 
 <!-- Menu Startowe / Overlay Pauzy -->
 <div class="menu menu--overlay" id="gameMenu">
-    <h1 class="menu__title"><button id="menuFarmLogo" class="farm-secret-trigger" type="button">FarmWars</button></h1>
+    <h1 class="menu__title"><span id="menuFarmLogo" class="farm-secret-trigger">FarmWars</span></h1>
     <section class="saved-game" id="savedGameChoice" aria-labelledby="savedGameTitle" hidden>
         <h2 id="savedGameTitle">Zapisana rozgrywka</h2>
         <button class="saved-game__continue" id="continueSavedGameButton" type="button">Kontynuuj grę</button>

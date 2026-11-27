@@ -853,6 +853,14 @@ function showEndScreen(title, text, color, btnText) {
     score.className = 'end-screen__score';
     score.textContent = `Score: ${formatScore(scoreState.totalScore)} pkt`;
     overlay.append(heading, message, score);
+    if (scoreState.remainingResources) {
+        const resources = scoreState.remainingResources;
+        const bonus = document.createElement('p');
+        bonus.className = 'end-screen__resource-bonus';
+        bonus.textContent = `Bonus za zapasy: +${formatScore(scoreState.points.remaining)} pkt · ` +
+            `Nasiona: ${Math.floor(resources.seeds / 5)} × 1 · Drewno: ${Math.floor(resources.wood / 5)} × 2 · Kamień: ${Math.floor(resources.stone / 5)} × 3 (pełne paczki po 5 szt.)`;
+        overlay.appendChild(bonus);
+    }
     mountScoreSaveForm(overlay);
     overlay.append(creator, restartBtn);
     document.body.appendChild(overlay);
@@ -873,8 +881,8 @@ function updateScoreUI() {
 }
 
 function setupFarmSecret() {
-    const logo = document.getElementById('farmLogo');
-    if (!logo) return;
+    const house = document.getElementById('playerHouseButton');
+    if (!house) return;
     let clicks = 0;
     let lastClick = 0;
     let active = false;
@@ -903,9 +911,7 @@ function setupFarmSecret() {
             active = false;
         }, 6500);
     };
-    logo.onclick = reveal;
-    const menuLogo = document.getElementById('menuFarmLogo');
-    if (menuLogo) menuLogo.onclick = reveal;
+    house.onclick = reveal;
 }
 
 function setupInteraction() {

@@ -1,5 +1,5 @@
 import { randomBytes, randomInt, createHash } from 'node:crypto';
-import { ApiError, replayResult, rulesVersion, endlessRulesVersion, serverMap } from './engine.mjs';
+import { ApiError, replayResult, rulesVersion, endlessRulesVersion, isEndlessRulesVersion, serverMap } from './engine.mjs';
 
 export const randomId = () => randomBytes(16).toString('hex');
 export const hash = value => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
@@ -17,7 +17,7 @@ export async function registerRun(db, owner, input, now = Date.now()) {
         VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (session_id,client_run_id) DO NOTHING`,
     [randomId(), owner, input.clientRunId, randomInt(1, 4294967296), speed, gameMode === 'endless' ? endlessRulesVersion : rulesVersion, new Date(now), map.id]);
     const run = (await db.query('SELECT id,seed,initial_speed,rules_version,map_id FROM game_runs WHERE session_id=$1 AND client_run_id=$2', [owner, input.clientRunId])).rows[0];
-    if (Number(run.initial_speed) !== speed || run.map_id !== map.id || (run.rules_version === endlessRulesVersion) !== (gameMode === 'endless')) throw new ApiError(409, 'Identyfikator startu ma już inne ustawienia.', 'IDEMPOTENCY_CONFLICT');
+    if (Number(run.initial_speed) !== speed || run.map_id !== map.id || isEndlessRulesVersion(run.rules_version) !== (gameMode === 'endless')) throw new ApiError(409, 'Identyfikator startu ma już inne ustawienia.', 'IDEMPOTENCY_CONFLICT');
     return { runId: run.id, seed: Number(run.seed), gameSpeed: Number(run.initial_speed), rulesVersion: run.rules_version,
         mapId: map.id, mapRows: map.rows, mapColumns: map.columns, gameMode };
 }

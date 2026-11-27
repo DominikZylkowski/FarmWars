@@ -68,6 +68,7 @@ const GAME_CONFIG = {
     cannonDamagePerLevel: [3, 4, 5, 6, 8],
     cannonUpgradeCosts: [50, 100, 150, 200],
     scoring: {
+        remaining: { seeds: 1, wood: 2, stone: 3 },
         pointsPerSecond: 1,
         items: { cannon: 10, seedling: 10, woodFence: 10, stoneWall: 10 },
         enemies: { normal: 20, boss: 35 },
@@ -81,6 +82,7 @@ function createGameState() {
     return {
         mapId: activeMapId,
         gameMode: 'standard',
+        resourceBonusEnabled: true,
         enemySpeedIncreasePerRound: GAME_CONFIG.enemySpeedIncreasePerRound,
         mapRows: GAME_CONFIG.rows,
         mapColumns: GAME_CONFIG.columns,

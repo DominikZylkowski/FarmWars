@@ -42,6 +42,11 @@ function updateScoreTotal() {
     scoreState.totalScore = Object.values(scoreState.points).reduce((total, points) => total + points, 0);
 }
 
+function calculateRemainingResourceBonus(resources) {
+    return Object.entries(resources).reduce((total, [type, count]) =>
+        total + Math.floor(count / 5) * GAME_CONFIG.scoring.remaining[type], 0);
+}
+
 function updateScoreTime(now = performance.now()) {
     if (scoreClockStartedAt === null) return;
     const elapsed = now - scoreClockStartedAt;
@@ -95,6 +100,11 @@ function awardScoreForEvent(category, type, eventId) {
 function finishScore(status, now = performance.now(), finishedAt = new Date().toISOString()) {
     if (scoreState.status !== 'active' || !['won', 'lost'].includes(status)) return;
     setScoreClockRunning(false, now);
+    if (gameState.resourceBonusEnabled) {
+        scoreState.remainingResources = { seeds: gameState.seedCount, wood: gameState.woodCount, stone: gameState.stoneCount };
+        scoreState.points.remaining = calculateRemainingResourceBonus(scoreState.remainingResources);
+        updateScoreTotal();
+    }
     scoreState.status = status;
     scoreState.finishedAt = finishedAt;
 }
@@ -103,7 +113,8 @@ function finishScore(status, now = performance.now(), finishedAt = new Date().to
 function getScoreSummary() {
     updateScoreTime(typeof currentRealTime === 'number' ? currentRealTime : performance.now());
     return {
-        schemaVersion: 3,
+        schemaVersion: scoreState.remainingResources ? 4 : 3,
+        ...(scoreState.remainingResources ? { remainingResources: { ...scoreState.remainingResources } } : {}),
         mapId: activeMapId,
         gameMode: gameState.gameMode,
         mapRows: GAME_CONFIG.rows,

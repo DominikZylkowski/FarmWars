@@ -62,6 +62,9 @@ test('D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 100 wariantów mapa/pręd
         assert.deepEqual(saved.map(x => x.status), [200, 200], JSON.stringify(saved));
         const history = await call('history', undefined, a);
         assert.equal(history.body.results[0].totalScore, win.summary.totalScore);
+        assert.equal(history.body.results[0].schemaVersion, 4);
+        assert.equal(history.body.results[0].points.remaining, win.summary.points.remaining);
+        assert.deepEqual(history.body.results[0].remainingResources, win.summary.remainingResources);
         assert.equal(history.body.results[0].validationLevel, 'replay_verified');
         assert.equal((await call('history', undefined, b)).body.results.length, 0);
         assert.equal((await call('result', { ...payload, nickname: 'Inny' }, a)).status, 409);
@@ -96,6 +99,8 @@ test('D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 100 wariantów mapa/pręd
         assert.equal(longHistory.body.results[0].gameMode, 'endless');
         assert.equal(longHistory.body.results[0].reachedLevel, longGame.end.wave);
         assert.equal(longHistory.body.results[0].totalScore, longGame.summary.totalScore);
+        assert.equal(longHistory.body.results[0].points.remaining, longGame.summary.points.remaining);
+        assert.deepEqual(longHistory.body.results[0].remainingResources, longGame.summary.remainingResources);
 
         let index = 10;
         for (const gameMode of ['standard', 'endless']) for (const map of mapDefinitions) for (const speed of [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3]) {

@@ -39,6 +39,18 @@ try {
         assert.ok(bounds && bounds.width > 0 && bounds.width <= (mobile ? 844 : 1920));
         await page.evaluate(() => { handleStartButton(); if (gameState.tutorialVisible) finishTutorial(); });
         assert.equal(await mode.isDisabled(), true);
+        await page.evaluate(() => {
+            document.body.classList.remove('fullscreen-entry');
+            document.getElementById('mobileLaunch').hidden = true;
+            document.getElementById('appScale').inert = false;
+        });
+        await page.evaluate(() => { for (let i = 0; i < 7; i++) document.getElementById('farmLogo').click(); });
+        assert.equal(await page.evaluate(() => scoreState.points.secret), undefined);
+        for (let i = 0; i < 7; i++) {
+            if (mobile) await page.locator('#playerHouseButton').tap();
+            else await page.locator('#playerHouseButton').click();
+        }
+        assert.equal(await page.evaluate(() => scoreState.points.secret), 2500);
         await page.reload();
         await page.locator('#restartSavedGameButton').click({ force: true });
         assert.equal(await page.evaluate(() => gameState.gameStarted), false);
@@ -51,6 +63,9 @@ try {
         await page.evaluate(() => { gameState.level = 10; gameState.isInvasionActive = true; handleLevelComplete(); });
         assert.equal(await page.evaluate(() => gameState.level), 11);
         assert.equal(await page.evaluate(() => gameState.gameEnded), false);
+        await page.evaluate(() => { gameState.seedCount = 9; gameState.woodCount = 14; gameState.stoneCount = 4; gameOver(); renderGameState(); });
+        assert.equal(await page.evaluate(() => scoreState.points.remaining), 5);
+        assert.ok((await page.locator('.end-screen__resource-bonus').textContent()).includes('+5 pkt'));
         assert.deepEqual(errors, []);
         await context.close();
     }

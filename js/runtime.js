@@ -205,6 +205,10 @@ function restoreGameState(snapshot, now = 0) {
         throw new TypeError('Nieprawidłowy tryb gry.');
     }
     if (state) state.gameMode ??= 'standard';
+    if (state && state.resourceBonusEnabled !== undefined && typeof state.resourceBonusEnabled !== 'boolean') {
+        throw new TypeError('Nieprawidłowe ustawienia punktacji.');
+    }
+    if (state) state.resourceBonusEnabled ??= false;
     const map = MAP_SIZES[state?.mapId ?? 'normal'];
     if (!Number.isFinite(now) || !isSnapshotBoardValid(state) ||
         !GAME_CONFIG.gameSpeeds.includes(state.gameSpeed) || !Number.isFinite(state.geometry?.tileWidth) ||

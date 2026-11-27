@@ -52,6 +52,15 @@ Zmiany frontendu wymagają ponownego builda.
 
 ## Rozgrywka
 
+Siedem szybkich kliknięć lub dotknięć domku na mapie przyznaje sekret
++2500 pkt raz na partię. Logo nie uruchamia sekretu.
+Po wygranej lub porażce nowa partia otrzymuje jednorazowy bonus za pozostałe
+zapasy: każde pełne 5 nasion = 1 pkt, 5 drewna = 2 pkt, 5 kamienia = 3 pkt.
+Surowce liczą się osobno; reszta poniżej kolejnej piątki nie daje punktów.
+Bonus nie jest naliczany między falami i nie zużywa surowców. Serwer oblicza
+zapasy przez replay, niezależnie od danych wyniku klienta. Rozpoczęte przed
+zmianą partie i stare wyniki zachowują dotychczasową punktację.
+
 Zbieraj trawę i kamień, sadź drzewa, buduj kamieniołomy i obronę domu.
 Drzewa i kamieniołomy produkują surowce. Producenci i armaty mają pięć poziomów.
 Płoty i murki można naprawiać; rozbiórka zwraca 25% ceny zakupu.

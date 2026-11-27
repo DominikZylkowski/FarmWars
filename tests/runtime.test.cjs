@@ -2,6 +2,24 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createGame } = require('./game-harness.cjs');
 
+test('sekret uruchamia siedem kliknięć domku, nie logo; przerwa resetuje serię', () => {
+    const game = createGame();
+    game.run('window.setTimeout = () => 0;');
+    game.start();
+    const house = game.document.getElementById('playerHouseButton');
+    assert.notEqual(typeof game.document.getElementById('farmLogo')?.onclick, 'function');
+    assert.notEqual(typeof game.document.getElementById('menuFarmLogo')?.onclick, 'function');
+    for (let i = 0; i < 6; i++) house.onclick();
+    assert.equal(game.summary().points.secret, undefined);
+    game.advance(1300);
+    house.onclick();
+    assert.equal(game.summary().points.secret, undefined);
+    for (let i = 0; i < 6; i++) house.onclick();
+    assert.equal(game.summary().points.secret, 2500);
+    for (let i = 0; i < 7; i++) house.onclick();
+    assert.equal(game.summary().points.secret, 2500);
+});
+
 test('sekret dodaje 2500 punktów raz na grę, zachowuje bonus po wznowieniu i przechodzi walidację rankingu', () => {
     const game = createGame();
     assert.equal(game.run('awardFarmSecretBonus()'), false);

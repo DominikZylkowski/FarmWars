@@ -36,7 +36,7 @@ test('przyspieszenie nie zależy od FPS; nowy zapis zachowuje regułę, stary za
 });
 
 test('rozpoczęta wcześniej partia zachowuje zgodny replay po zmianie ruchu', () => {
-    const win = simulateBalance(1, { captureReplay: true, enemySpeedIncreasePerRound: 0 });
+    const win = simulateBalance(1, { captureReplay: true, enemySpeedIncreasePerRound: 0, resourceBonusEnabled: false });
     const result = replayResult({ seed: 1, initial_speed: 1, client_run_id: 'old-speed', map_id: 'normal',
         rules_version: '0fd129190d91557c66e363cef6efce6c262ee34568ba8d426e2a0d0efe046be8',
         created_at: new Date(Date.now() - 86400000) }, win.replay);
