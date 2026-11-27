@@ -1,0 +1,95 @@
+{
+  "measuredAt": "2026-11-27T17:09:11.140Z",
+  "runtime": "v24.14.0",
+  "platform": "win32",
+  "cpuBudgetMs": 10,
+  "rulesVersion": "ce52301ba27451d09cf967c34806d0c03415383e6dc7fbba2da426676c23766c",
+  "measurements": [
+    {
+      "name": "legal-loss-replay",
+      "samples": 5,
+      "batch": 1,
+      "cpuMedianMs": 31,
+      "cpuMaxMs": 62,
+      "wallMaxMs": 21.79870000000001,
+      "details": 155
+    },
+    {
+      "name": "legal-ten-wave-win-replay",
+      "samples": 5,
+      "batch": 1,
+      "cpuMedianMs": 219,
+      "cpuMaxMs": 344,
+      "wallMaxMs": 250.0559999999998,
+      "details": 10729
+    },
+    {
+      "name": "validate-20000-events",
+      "samples": 5,
+      "batch": 20,
+      "cpuMedianMs": 5.5,
+      "cpuMaxMs": 8.6,
+      "wallMaxMs": 7.9724349999999955,
+      "details": 20000
+    },
+    {
+      "name": "stress-50-buildings-77-enemies-one-tick",
+      "samples": 10,
+      "batch": 100,
+      "cpuMedianMs": 0.77,
+      "cpuMaxMs": 1.09,
+      "wallMaxMs": 0.9683399999999983,
+      "details": {
+        "buildings": 50,
+        "enemies": 77,
+        "projectiles": 55
+      }
+    },
+    {
+      "name": "stress-checkpoint-roundtrip-only",
+      "samples": 10,
+      "batch": 100,
+      "cpuMedianMs": 1.41,
+      "cpuMaxMs": 3.43,
+      "wallMaxMs": 1.9468529999999964,
+      "details": 27003
+    },
+    {
+      "name": "20000-speed-changes-checkpoint-roundtrip-only",
+      "samples": 5,
+      "batch": 1,
+      "cpuMedianMs": 47,
+      "cpuMaxMs": 63,
+      "wallMaxMs": 58.05540000000019,
+      "details": 1244165
+    },
+    {
+      "name": "synthetic-quiet-1-hours-speed-3",
+      "samples": 1,
+      "batch": 1,
+      "cpuMedianMs": 47,
+      "cpuMaxMs": 47,
+      "wallMaxMs": 43.73500000000058,
+      "details": {
+        "buildings": 17,
+        "enemies": 0,
+        "projectiles": 0
+      }
+    },
+    {
+      "name": "synthetic-quiet-24-hours-speed-3",
+      "samples": 1,
+      "batch": 1,
+      "cpuMedianMs": 1015,
+      "cpuMaxMs": 1015,
+      "wallMaxMs": 1079.2044999999998,
+      "details": {
+        "buildings": 17,
+        "enemies": 0,
+        "projectiles": 0
+      }
+    }
+  ],
+  "conclusion": "Node CPU measurements exclude PostgreSQL, TLS and HTTP. They do not certify Workers Free.",
+  "methodology": "process.cpuUsage includes process threads and GC; Windows CPU counters are quantized. For batch > 1, values are batch means, not worst-case single invocation. Local wall time is not Workers CPU time."
+}

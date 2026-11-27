@@ -1,0 +1,101 @@
+{
+  "measuredAt": "2026-11-27T17:09:14.391Z",
+  "engineRulesVersion": "ce52301ba27451d09cf967c34806d0c03415383e6dc7fbba2da426676c23766c",
+  "results": [
+    {
+      "scenario": "replay",
+      "roundtripWallMs": 271.89969999999994,
+      "result": {
+        "sqlite": 1,
+        "summary": {
+          "schemaVersion": 3,
+          "mapId": "normal",
+          "mapRows": 5,
+          "mapColumns": 10,
+          "runId": "DO-benchmark",
+          "rulesetId": "farmwars-1",
+          "finishedAt": "2026-11-27T17:09:13.111Z",
+          "totalScore": 10729,
+          "activeTimeSeconds": 1622.5545454545454,
+          "simulationTimeSeconds": 1784.81,
+          "initialGameSpeed": 1.1,
+          "gameSpeed": 1.1,
+          "speedHistory": [
+            {
+              "atActiveSeconds": 0,
+              "atSimulationSeconds": 0,
+              "gameSpeed": 1.1
+            }
+          ],
+          "itemsCrafted": 20,
+          "enemiesDefeated": 366,
+          "resourcesCollected": 5,
+          "itemsByType": {
+            "seedling": 5,
+            "stoneWall": 5,
+            "cannon": 10
+          },
+          "enemiesByType": {
+            "normal": 275,
+            "boss": 91
+          },
+          "resourcesByType": {
+            "tree": 5
+          },
+          "points": {
+            "time": 1784,
+            "items": 200,
+            "enemies": 8685,
+            "resources": 60
+          },
+          "status": "won",
+          "reachedLevel": 10
+        }
+      }
+    },
+    {
+      "scenario": "stress",
+      "roundtripWallMs": 23.11700000000019,
+      "result": {
+        "sqlite": 1,
+        "buildings": 50,
+        "enemies": 77,
+        "projectiles": 55,
+        "checkpointBytes": 27003,
+        "equal": true
+      }
+    },
+    {
+      "scenario": "history",
+      "roundtripWallMs": 115.05459999999994,
+      "result": {
+        "sqlite": 1,
+        "entries": 20001,
+        "checkpointBytes": 1244165
+      }
+    },
+    {
+      "scenario": "quiet-1h",
+      "roundtripWallMs": 49.60789999999997,
+      "result": {
+        "sqlite": 1,
+        "buildings": 17,
+        "enemies": 0,
+        "projectiles": 0,
+        "activeTimeMs": 3600000
+      }
+    },
+    {
+      "scenario": "quiet-24h",
+      "roundtripWallMs": 867.4191999999998,
+      "result": {
+        "sqlite": 1,
+        "buildings": 17,
+        "enemies": 0,
+        "projectiles": 0,
+        "activeTimeMs": 86400000
+      }
+    }
+  ],
+  "limitations": "Local workerd roundtrip wall time, NOT production Cloudflare CPU. Quiet/stress are synthetic. Test entrypoint is never deployed."
+}

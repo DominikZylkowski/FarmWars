@@ -5,6 +5,11 @@ const tileViews = [];
 const tileIds = new WeakMap();
 const enemyViews = new Map();
 const projectileViews = new Map();
+const projectileOrigins = new Map();
+let entitySyncGeneration = 0;
+const healthValues = new WeakMap();
+const projectileViewPool = [];
+let projectileLayoutKey = '';
 const destructibleItems = new Set(['woodFence', 'stoneWall', 'tree', 'cannon', 'quarry']);
 
 function scheduleGameFrame() {
@@ -34,7 +39,7 @@ function captureBoardGeometry() {
     const tileWidth = 100;
     gameState.geometry = {
         tileWidth, columnPitch: tileWidth,
-        projectileLimit: Math.max(0, window.innerWidth - left) * tileWidth / (rect.width || entry.offsetWidth)
+        projectileLimit: activeMapId === 'normal' ? Math.max(0, window.innerWidth - left) * tileWidth / (rect.width || entry.offsetWidth) : GAME_CONFIG.columns * 100
     };
 }
 
@@ -42,7 +47,10 @@ function renderBoard() {
     const grid = document.getElementById('gameGrid');
     if (!grid) return;
     grid.replaceChildren();
+    projectileOrigins.clear();
+    projectileLayoutKey = '';
     grid.style.gridTemplateColumns = `repeat(${GAME_CONFIG.columns}, minmax(0, 1fr))`;
+    syncMapChoiceUI();
     tileViews.length = 0;
     for (const tile of gameState.tiles) {
         const element = document.createElement('div');
@@ -58,6 +66,19 @@ function renderTile(tile) {
     const object = tile.object;
     const id = object?.id ?? null;
     const type = object?.type ?? null;
+    const damaged = object?.lastDamagedAt + 100 > simulatedUntil;
+    // Zmiany modelu sprawdzamy bez tworzenia podpisów i bez dotykania DOM.
+    if (type !== 'seedling' && view.model === object && view.modelHp === object?.hp &&
+        view.modelLevel === object?.level && view.modelShot === object?.lastShot && view.damaged === damaged &&
+        view.seeds === gameState.seedCount && view.stones === gameState.stoneCount && view.wood === gameState.woodCount) return;
+    view.model = object;
+    view.modelHp = object?.hp;
+    view.modelLevel = object?.level;
+    view.modelShot = object?.lastShot;
+    view.damaged = damaged;
+    view.seeds = gameState.seedCount;
+    view.stones = gameState.stoneCount;
+    view.wood = gameState.woodCount;
     if (view.id !== id || view.type !== type) {
         view.object?.remove();
         view.object = null;
@@ -79,7 +100,7 @@ function renderTile(tile) {
                 element.className = `game-tile__placed-item game-tile__item--${type}`;
                 element.style.backgroundImage = `url('${getBuildingImage(type, object.level)}')`;
                 if (type === 'cannon') element.addEventListener('animationend', () => element.classList.remove('is-shooting'));
-                if (!serverGame && (type === 'tree' || type === 'quarry' || type === 'cannon')) {
+                if ((type === 'tree' || type === 'quarry' || type === 'cannon')) {
                     const badge = document.createElement('span');
                     badge.className = 'game-tile__level';
                     element.appendChild(badge);
@@ -106,7 +127,7 @@ function renderTile(tile) {
             view.element.appendChild(bar);
             view.growthBar = bar;
         }
-        const now = serverGame ? serverGame.simulationMs : getGameTime();
+        const now = getGameTime();
         const remaining = Math.max(0, object.growthAt - now);
         const percent = Math.max(0, Math.min(100, (1 - remaining / GAME_CONFIG.treeGrowthTime) * 100));
         const seconds = `${Math.ceil(remaining / 1000)} s`;
@@ -122,7 +143,7 @@ function renderTile(tile) {
             view.object.style.backgroundImage = `url('${getBuildingImage(type, object.level)}')`;
         }
     }
-    const upgrade = !serverGame ? getProducerUpgrade(object) : null;
+    const upgrade = getProducerUpgrade(object);
     const canUpgrade = upgrade?.cost !== undefined
         && gameState[RESOURCE_BALANCES[upgrade.resource]] >= upgrade.cost
         && gameState.seedCount >= (upgrade.seedCost ?? 0);
@@ -155,7 +176,7 @@ function renderTile(tile) {
         view.healthBar.remove();
         view.healthBar = null;
     }
-    const opacity = object?.lastDamagedAt + 100 > simulatedUntil ? '0.7' : '';
+    const opacity = damaged ? '0.7' : '';
     if (view.element.style.opacity !== opacity) view.element.style.opacity = opacity;
     if (type === 'cannon' && view.lastShot !== object.lastShot) {
         view.lastShot = object.lastShot;
@@ -164,6 +185,10 @@ function renderTile(tile) {
 }
 
 function renderHealthFill(fill, hp, maxHp) {
+    const previous = healthValues.get(fill);
+    if (previous && previous.hp === hp && previous.maxHp === maxHp) return;
+    if (previous) { previous.hp = hp; previous.maxHp = maxHp; }
+    else healthValues.set(fill, { hp, maxHp });
     const percent = Math.max(0, hp / maxHp * 100);
     const colors = GAME_CONFIG.hpColors;
     fill.style.width = `${percent}%`;
@@ -171,16 +196,18 @@ function renderHealthFill(fill, hp, maxHp) {
 }
 
 function syncEntities(views, entities, create, update) {
-    const live = new Set();
+    const generation = ++entitySyncGeneration;
     for (const entity of entities) {
-        live.add(entity.id);
-        if (!views.has(entity.id)) views.set(entity.id, create(entity));
-        update(views.get(entity.id), entity);
+        let element = views.get(entity.id);
+        if (!element) { element = create(entity); views.set(entity.id, element); }
+        element.farmwarsGeneration = generation;
+        update(element, entity);
     }
     for (const [id, element] of views) {
-        if (!live.has(id)) {
+        if (element.farmwarsGeneration !== generation) {
             element.remove();
             views.delete(id);
+            if (views === projectileViews && projectileViewPool.length < 128) projectileViewPool.push(element);
         }
     }
 }
@@ -216,7 +243,9 @@ function createEnemyView(enemy) {
 }
 
 function createProjectileView() {
-    const element = document.createElement('div');
+    const element = projectileViewPool.pop() || document.createElement('div');
+    element.style.width = '';
+    element.style.height = '';
     element.className = 'cannonball';
     element.style.backgroundImage = `url('${itemImages.cannonball}')`;
     (document.getElementById('appScale') || document.body).appendChild(element);
@@ -225,14 +254,34 @@ function createProjectileView() {
 
 function renderGameState() {
     if (tileViews.length !== gameState.tiles.length || !tileViews.length) return;
-    for (const tile of gameState.tiles) renderTile(tile);
-    const tileWidth = tileViews[0].element.getBoundingClientRect().width;
+    const firstTileRect = tileViews[0].element.getBoundingClientRect();
+    const tileWidth = firstTileRect.width;
     const scale = tileWidth / gameState.geometry.tileWidth;
+    let root, visualScale;
+    if (projectileViews.size || gameState.activeProjectiles.length) {
+        root = (document.getElementById('appScale') || document.body).getBoundingClientRect();
+        visualScale = parseFloat(getComputedStyle(tileViews[0].element).getPropertyValue?.('--cannon-visual-scale')) || 1;
+        const key = [root.left, root.top, firstTileRect.left, firstTileRect.top, tileWidth, firstTileRect.height,
+            GAME_CONFIG.rows, GAME_CONFIG.columns, visualScale].join(',');
+        if (key !== projectileLayoutKey) {
+            projectileLayoutKey = key;
+            projectileOrigins.clear();
+        }
+        for (const projectile of gameState.activeProjectiles) {
+            const index = projectile.row * GAME_CONFIG.columns + projectile.column;
+            if (!projectileOrigins.has(index)) projectileOrigins.set(index, {
+                rect: tileViews[index].element.getBoundingClientRect(), visualScale
+            });
+        }
+    }
+    // Cała geometria jest odczytana przed pierwszym zapisem stylów tej klatki.
+    for (const tile of gameState.tiles) renderTile(tile);
     syncEntities(enemyViews, gameState.activeEnemies, createEnemyView, (element, enemy) => {
         const size = `${COLLISION_GEOMETRY[enemy.type] * scale}px`;
-        element.style.width = size;
-        element.style.height = size;
-        element.style.transform = `translate(-50%, -50%) translateX(-${enemy.offsetX * scale}px)`;
+        if (element.style.width !== size) element.style.width = size;
+        if (element.style.height !== size) element.style.height = size;
+        const transform = `translate(-50%, -50%) translateX(-${enemy.offsetX * scale}px)`;
+        if (element.style.transform !== transform) element.style.transform = transform;
         const hp = element.firstChild;
         const laneHeight = `${tileWidth}px`;
         if (hp.dataset.laneHeight !== laneHeight) {
@@ -245,24 +294,25 @@ function renderGameState() {
         if (label.textContent !== value) label.textContent = value;
     });
     if (projectileViews.size || gameState.activeProjectiles.length) {
-        const root = (document.getElementById('appScale') || document.body).getBoundingClientRect();
-        const origins = new Map();
+        const origins = projectileOrigins;
+        // Wszystkie odczyty geometrii poprzedzają zapisy stylów pocisków.
+        // Unikamy wymuszania layoutu dla każdego pocisku osobno.
         syncEntities(projectileViews, gameState.activeProjectiles, createProjectileView, (element, projectile) => {
             const index = projectile.row * GAME_CONFIG.columns + projectile.column;
-            if (!origins.has(index)) origins.set(index, tileViews[index].element.getBoundingClientRect());
-            const rect = origins.get(index);
-            const visualScale = parseFloat(getComputedStyle(tileViews[index].element).getPropertyValue?.('--cannon-visual-scale')) || 1;
+            const { rect, visualScale } = origins.get(index);
             const originX = 0.5 + ((projectile.originX ?? 0.5) - 0.5) * visualScale;
             const originY = 0.5 + ((projectile.originY ?? 0.5) - 0.5) * visualScale;
-            element.style.left = `${rect.left - root.left + rect.width * originX + projectile.xOffset * scale}px`;
-            element.style.top = `${rect.top - root.top + rect.height * originY}px`;
+            const left = `${rect.left - root.left + rect.width * originX + (activeMapId === 'normal' ? projectile.xOffset * scale : 0)}px`;
+            const top = `${rect.top - root.top + rect.height * originY}px`;
+            if (element.style.left !== left) element.style.left = left;
+            if (element.style.top !== top) element.style.top = top;
             if (projectile.diameter !== undefined) {
                 // The solid ball occupies about 34% of cannonball.png's canvas.
                 const size = `${rect.width * projectile.diameter * visualScale / 0.34}px`;
-                element.style.width = size;
-                element.style.height = size;
+                if (element.style.width !== size) element.style.width = size;
+                if (element.style.height !== size) element.style.height = size;
             }
-            element.style.transform = `translate(-50%, -50%) rotate(${projectile.xOffset * 2}deg)`;
+            element.style.transform = `translate(-50%, -50%) ${activeMapId === 'normal' ? '' : `translateX(${projectile.xOffset * scale}px) `}rotate(${projectile.xOffset * 2}deg)`;
         });
     }
     const hud = [gameState.level, gameState.prepTime, gameState.isInvasionActive, gameState.enemiesDefeated,
@@ -296,9 +346,9 @@ function renderEndScreenIfNeeded() {
 
 function handlePlayerAction(action) {
     if (isPortraitBlocked()) return false;
-    if (serverGame) return serverGame.action(action);
     advanceGameTo(performance.now());
     const applied = applyGameAction(action);
+    if (applied) replaySession.record(action);
     renderGameState();
     return applied;
 }

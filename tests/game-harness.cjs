@@ -72,8 +72,9 @@ function createGame(storedValues = {}, browser = {}) {
             if (this.classList.contains('game-tile')) {
                 const index = this.parent.children.indexOf(this);
                 width = height = this.offsetWidth;
-                left = 220 + (index % 10) * width;
-                top = 180 + Math.floor(index / 10) * height;
+                const columns = Number(this.parent.style.gridTemplateColumns?.match(/repeat\((\d+),/)?.[1]) || 10;
+                left = 220 + (index % columns) * width;
+                top = 180 + Math.floor(index / columns) * height;
             } else if (this.classList.contains('enemy-worm')) {
                 const tile = this.parent.getBoundingClientRect();
                 const offset = Number(this.style.transform?.match(/translateX\(-([\d.]+)px\)/)?.[1]) || 0;
@@ -109,6 +110,8 @@ function createGame(storedValues = {}, browser = {}) {
     add('section', 'mobileLaunch', body).hidden = true;
     add('p', 'mobileLaunchStatus', body);
     add('small', 'fullscreenStatus', menu);
+    add('div', 'mapChoices', menu);
+    add('p', 'mapMobileNotice', menu);
     const savedGameChoice = add('section', 'savedGameChoice', menu);
     savedGameChoice.hidden = true;
     add('button', 'continueSavedGameButton', savedGameChoice);
@@ -146,6 +149,7 @@ function createGame(storedValues = {}, browser = {}) {
         addEventListener: (name, handler) => listeners.set(name, handler)
     };
     const context = vm.createContext({
+        navigator: { userAgent: browser.userAgent || '', maxTouchPoints: browser.maxTouchPoints || 0 },
         document,
         window: {
             location: browser.location,
@@ -169,7 +173,7 @@ function createGame(storedValues = {}, browser = {}) {
         console
     });
     const run = code => vm.runInContext(code, context);
-    for (const file of ['config.js', 'runtime.js', 'score.js', 'ranking.js', 'ranking_ui.js', 'game_model.js', 'war_logic.js', 'game_view.js', 'economy_client.js', 'main.js']) {
+    for (const file of ['config.js', 'runtime.js', 'score.js', 'ranking.js', 'ranking_ui.js', 'game_model.js', 'war_logic.js', 'game_view.js', 'replay_client.js', 'main.js']) {
         run(fs.readFileSync(path.join(__dirname, '../js', file), 'utf8'));
         // Mechanics tests use a neutral clock; tempo tests opt into the production multiplier.
         if (file === 'config.js') run(`GAME_CONFIG.baseGameSpeed = ${browser.baseGameSpeed ?? 1}`);

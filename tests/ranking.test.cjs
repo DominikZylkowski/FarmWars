@@ -108,7 +108,7 @@ const run = code => vm.runInContext(code, context);
     assert.match(message.textContent, /Wynik zapisany/);
     await run('showRanking()');
     const dialog = find(body, 'rankingDialog');
-    const table = dialog.children[2].children[0];
+    const table = dialog.children.find(child => child.className === 'ranking__content').children[0];
     assert.equal(table.children[1].children[0].children[1].textContent, '<img src=x>');
     assert.equal(table.children[1].children[0].children[3].children[0].textContent, 'Przegrana');
     dialog.close();
@@ -127,7 +127,7 @@ const run = code => vm.runInContext(code, context);
     context.performance = { now: () => 0 };
     context.requestAnimationFrame = () => 1;
     context.cancelAnimationFrame = () => {};
-    for (const file of ['runtime.js', 'score.js', 'game_model.js', 'war_logic.js', 'game_view.js', 'economy_client.js', 'main.js']) {
+    for (const file of ['runtime.js', 'score.js', 'game_model.js', 'war_logic.js', 'game_view.js', 'replay_client.js', 'main.js']) {
         run(fs.readFileSync(path.join(__dirname, '../js', file), 'utf8'));
     }
     for (const endGame of ['gameOver', 'gameWin']) {

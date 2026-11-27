@@ -1,0 +1,37 @@
+{
+  "label": "pilot-layer",
+  "measuredAt": "2026-11-27T16:55:03.233Z",
+  "rulesVersion": "ce52301ba27451d09cf967c34806d0c03415383e6dc7fbba2da426676c23766c",
+  "rows": [
+    {
+      "mapId": "gigantic",
+      "speed": 3,
+      "fps": 35.67727019055512,
+      "low1": 15.163002274450383,
+      "frameMs": {
+        "mean": 28.029050279321286,
+        "p99": 62.5
+      },
+      "maxFrameMs": 69.39999999999964,
+      "renderMs": {
+        "mean": 6.6555555554727714,
+        "p99": 13.800000004470348
+      },
+      "simulationMs": {
+        "mean": 0.7205555557790729,
+        "p99": 1.7999999970197678
+      },
+      "heapPeak": 4930987,
+      "projectilesPeak": 800,
+      "enemies": 154,
+      "buildings": 200,
+      "browserCpuMs": 13040.588999999998,
+      "workingSetBytes": 766234624,
+      "replayWallMs": 37.008200000000215,
+      "replayCpuMs": 46
+    }
+  ],
+  "errors": [],
+  "methodology": "Headless Chrome 1920x1080; same seed 42, all fields level-5 cannons, wave-10 maximum enemies, HP/maxHP 1000000; 2s warm-up, 5s RAF sample. 1% low = 1000 / mean slowest ceil(1% N) frame intervals. CPU sums Chrome processes; RAM is total working set, heap separate. No forced GC or FPS cap. Simulation fixed 10ms. Render/simulation instrumented separately. Node replay CPU excludes HTTP/DB.",
+  "browser": "158.0.8127.37"
+}

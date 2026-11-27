@@ -1,35 +1,25 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
-const root = path.join(__dirname, '..');
-const sql = fs.readFileSync(path.join(root, 'database/farmwars.sql'), 'utf8');
 
-test('statyczny audyt SQL: tabele, FK, bezpieczne domyślne wartości i unikalna partia', () => {
-    const tables = [...sql.matchAll(/^CREATE TABLE (\w+)/gm)].map(match => match[1]);
-    assert.equal(new Set(tables).size, 9);
-    for (const reference of sql.matchAll(/REFERENCES (\w+)/g)) assert.ok(tables.includes(reference[1]));
-    assert.match(sql, /CREATE TABLE run_scores \([\s\S]*?PRIMARY KEY \(run_id\)/);
-    assert.match(sql, /REFERENCES run_statistics \(run_id\) ON DELETE RESTRICT/);
-    assert.match(sql, /DEFAULT 'client_reported'/);
-    assert.match(sql, /is_ranked TINYINT UNSIGNED NOT NULL DEFAULT 0/);
-    assert.match(sql, /FOREIGN KEY \(player_id, identity_id\)/);
-    assert.doesNotMatch(sql, /^\s*(DROP|TRUNCATE|DELETE|UPDATE)\s/im);
-    assert.match(fs.readFileSync(path.join(root, 'database/.htaccess'), 'utf8'), /Require all denied/);
+test('czysty schemat zawiera tylko sesje, partie z wynikami i limity', () => {
+    const migrations = fs.readdirSync('netlify/database/migrations');
+    assert.deepEqual(migrations, ['0001_initial.sql', '0002_map_sizes.sql']);
+    const mapMigration = fs.readFileSync('netlify/database/migrations/0002_map_sizes.sql', 'utf8');
+    assert.match(mapMigration, /DEFAULT 'normal'/);
+    assert.doesNotMatch(mapMigration, /\b(DROP|TRUNCATE|DELETE)\b/);
+    const sql = fs.readFileSync('netlify/database/migrations/0001_initial.sql', 'utf8');
+    assert.deepEqual([...sql.matchAll(/^CREATE TABLE (\w+)/gm)].map(match => match[1]), ['game_sessions', 'game_runs', 'api_rate_limits']);
+    assert.match(sql, /REFERENCES game_sessions\(id\)/);
+    assert.match(sql, /UNIQUE \(session_id, client_run_id\)/);
+    assert.match(sql, /summary JSONB/);
+    assert.doesNotMatch(sql, /\b(DROP|TRUNCATE|ENUM|UNSIGNED)\b/);
 });
 
-test('reguły SQL zgadzają się ze stawkami i cenami trybu serwerowego', () => {
-    const rules = JSON.parse(sql.match(/\n    '(\{[\s\S]*?\})'\n\);/)[1]);
-    const context = vm.createContext({ window: { localStorage: { getItem: () => null } } });
-    vm.runInContext(fs.readFileSync(path.join(root, 'js/config.js'), 'utf8'), context);
-    const config = JSON.parse(vm.runInContext('JSON.stringify(GAME_CONFIG)', context));
-    assert.deepEqual(rules.scoring, config.scoring);
-    assert.deepEqual(rules.waves, config.waves);
-    assert.deepEqual(rules.shopItems, JSON.parse(vm.runInContext('JSON.stringify(serverShopItems)', context)));
-    assert.equal(config.scoring.enemies.normal, 20);
-    assert.equal(config.scoring.enemies.boss, 35);
-    assert.equal(config.scoring.resources.tree, 12);
-    const images = JSON.parse(vm.runInContext('JSON.stringify(itemImages)', context));
-    for (const image of Object.values(images)) assert.ok(fs.existsSync(path.join(root, image)), image);
+test('publiczny build nie zawiera backendu, migracji ani kopii', () => {
+    const build = fs.readFileSync('build-static.cjs', 'utf8');
+    assert.match(build, /\['assets', 'js'\]/);
+    const config = fs.readFileSync('netlify.toml', 'utf8');
+    assert.doesNotMatch(config, /\.php|\/api\/v1/);
+    assert.match(config, /included_files/);
 });

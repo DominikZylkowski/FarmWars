@@ -1,4 +1,16 @@
 // ------------------------- Konfiguracja gry -------------------------
+const MAP_SIZES = Object.freeze(Object.fromEntries([
+    ['normal', 'Normalna', 5, 10], ['large', 'Duża', 6, 12],
+    ['veryLarge', 'Bardzo duża', 7, 14], ['huge', 'Ogromna', 8, 16],
+    ['gigantic', 'Gigantyczna', 10, 20]
+].map(([id, name, rows, columns]) => [id, Object.freeze({ id, name, rows, columns,
+    resourceMultiplier: rows * columns / 50, enemyMultiplier: rows / 5 })])));
+let activeMapId = 'normal';
+function getMapDefinition(id = activeMapId) {
+    if (!Object.hasOwn(MAP_SIZES, id)) throw new TypeError('Nieznana wielkość mapy.');
+    return MAP_SIZES[id];
+}
+
 const GAME_CONFIG = {
     rulesetId: 'farmwars-1',
     freeLocalPurchases: false,
@@ -6,8 +18,8 @@ const GAME_CONFIG = {
     removalRefundRate: 0.25,
     preparationSeconds: 120,
     gameSpeeds: Object.freeze([0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3]),
-    rows: 5,
-    columns: 10,
+    get rows() { return getMapDefinition().rows; },
+    get columns() { return getMapDefinition().columns; },
     tileClassNames: ['game-tile--light', 'game-tile--dark'],
     baseGrassCount: 6,
     grassPerSpawn: 2,
@@ -66,13 +78,19 @@ function createGameState() {
     const prepTime = GAME_CONFIG.preparationSeconds;
     const timedStoneDeposits = Math.ceil(prepTime * 1000 / GAME_CONFIG.spawnIntervals.stone) - 1;
     return {
+        mapId: activeMapId,
+        mapRows: GAME_CONFIG.rows,
+        mapColumns: GAME_CONFIG.columns,
+        resourceSpawnRemainders: { grass: 0, stone: 0 },
         gameStarted: false,
         level: 1,
         seedCount: 0,
         stoneCount: 0,
         woodCount: 0,
         prepTime,
-        firstWaveStoneBonus: Math.max(0, GAME_CONFIG.firstWaveStoneLimit - GAME_CONFIG.baseStoneCount - timedStoneDeposits),
+        firstWaveStoneBonus: Math.max(0, Math.round(GAME_CONFIG.firstWaveStoneLimit * getMapDefinition().resourceMultiplier) -
+            Math.round(GAME_CONFIG.baseStoneCount * getMapDefinition().resourceMultiplier) -
+            Math.floor(timedStoneDeposits * getMapDefinition().resourceMultiplier)),
         gamePaused: true,
         gameEnded: false,
         isInvasionActive: false,
@@ -144,12 +162,6 @@ const shopItems = {
     quarry: { stone: 30, wood: 50 }
 };
 
-const serverShopItems = {
-    cannon: { wood: 20, stone: 15 },
-    seedling: { seeds: 1 },
-    woodFence: { wood: 10 },
-    stoneWall: { stone: 12 }
-};
 
 GAME_CONFIG.hpColors = {
     high: '#2ecc71',   

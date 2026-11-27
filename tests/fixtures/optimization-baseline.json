@@ -1,0 +1,505 @@
+{
+  "sourceHash": "51fdb5052d3656230b00f9d350950a3387ef1aae2aef5e3ac2e8de4b644d1e40",
+  "rows": [
+    {
+      "mapId": "normal",
+      "speed": 0.75,
+      "hashes": [
+        "91ef6f6311629824b19cc7b9c5d238a7e308910bd37eb4214af2ce5aa389c93b",
+        "971c2f47369032dc4d751d66c21ef3da7698955312e8ff59db319f36d6dab6f5",
+        "2e9e5717c09e7bbbdf0a4088eb5fdedf533e3d1840f5998914dc67e1c6270a2a",
+        "181fc282bebb66a6e56f190de626776dfb3e76a9b5768435a495674be505dd34"
+      ]
+    },
+    {
+      "mapId": "normal",
+      "speed": 1,
+      "hashes": [
+        "2abd304dc453bc082c91de27a74ed85e88e52f88fe649048fe24a01d276ff348",
+        "bc1860999df0f2d13e1a44e735467872cbe09ac96949d3aecb444ed17c442217",
+        "8112eb00938f66a41a968014ad8b89fe4b25deda66cb3d702e7e7788996a8d1b",
+        "de0626f2f7b9dac3b462730cdd9f53ac7caf8418ea315a228a8d3253312a57a1"
+      ]
+    },
+    {
+      "mapId": "normal",
+      "speed": 1.25,
+      "hashes": [
+        "3967bb7173b4cb979e7c3cd36f9389b4a81608bec06781086fe33f58bc676a00",
+        "88becc2b2f97cfb041e306436ff86f202bb7d1abcd33f9822eec9160e9ffe1a4",
+        "639cefe349ae3220a54d3050e398acf11bf022ca7cb1e2dbcb5d58cdc1c0bc80",
+        "3f797a7e8bee417be0a11adc3bb47286738c3e5fda94204e765f448e40dd2b63"
+      ]
+    },
+    {
+      "mapId": "normal",
+      "speed": 1.5,
+      "hashes": [
+        "a1c4308c72435c1891ceba9503b76a12c0f95bcc3345ad372419a6b38dc82a34",
+        "276493fd29abfa30c04b159864d552e9e2aca62cb212be41084cc100a3094a57",
+        "afa1906f27d0b340b2836b265959005337984f3d265e3681879d1bae57eef5dc",
+        "cd9028e8365cbb487c98c5349d4e8ede476b21157008747678fdbf14841d14b7"
+      ]
+    },
+    {
+      "mapId": "normal",
+      "speed": 1.75,
+      "hashes": [
+        "f706191630d05f634b771f991f4486089a162afe68a5d5da8f785d8107d9ebde",
+        "063236d62a5f6586fb72f2e6c3a7d40051a7a38e6a9a7d8ec14b07b80d8bf9f8",
+        "b15cde85121f785a89ea523b4a6bdca61c2910ef9372c77e902c9a5f5c0306f0",
+        "8b9cbe325766f4e7c8e824e74ddf6e846843abdd08fb24be007f3558a936d1c2"
+      ]
+    },
+    {
+      "mapId": "normal",
+      "speed": 2,
+      "hashes": [
+        "90da37cb3efd994754f380f161e023b1488bb8deeb891f91f2206f0c1b0083c0",
+        "12c65ea7cccc0768a60d16c626ddbd42e50f56462452baff7b87105169fa6435",
+        "373c0f3a06f4aa46e609ef05bce115dd9033270f1f8a51f67383644e96059b74",
+        "8a50cfd76e2485e3bb692b707be796ba4678f2fb1fd1b43a05f9131f012b5308"
+      ]
+    },
+    {
+      "mapId": "normal",
+      "speed": 2.25,
+      "hashes": [
+        "e7c310ee59a77e5860868359b9df44f3a8ea8b8b90eb97fdbf1ff16006302cfa",
+        "515bc2963978ddfb7075619b66b276bd379f6d7fc88992358df1ecdc6a7e7853",
+        "8daa86f8b643fa23c1821a7f9d633a8465f7759d96d044def0b0027682bab962",
+        "f9dac631c547490d81db1ee526c57b132187576b06f22f38b2428c3fecdf6f15"
+      ]
+    },
+    {
+      "mapId": "normal",
+      "speed": 2.5,
+      "hashes": [
+        "9aff44f5c11fff289590450dfde5d7a2e17f264223cb6ed07d5f54226a5b5d5e",
+        "2af600e172c4185cb3726261c8249ef215023cdea3ab54b2c88e278314dbeda0",
+        "5ebbe6cff058f2cc7370289f04db02adbd178dd88c74fc6f56a0d5ddf8e04618",
+        "585dfa440823f8df0ed2a3d99d35c82d03d59a8d105d8d7621883c69b590c8f5"
+      ]
+    },
+    {
+      "mapId": "normal",
+      "speed": 2.75,
+      "hashes": [
+        "e778ebf91c9ef4cc60dd2f9260040be8166963aa888b65bca9c0801219ebccc4",
+        "b3d450dd7bd197fc18974376d66778351422cd8e989c5300ece32ee55f0b6a1c",
+        "165de35126525391d1318acfdf845bbabaf46c376d0ad81e633e8f48713ae265",
+        "3adcb4d06d82c5bd02e77e69d1cb81acda48115cb952ec6e5cb63f1a89f253d9"
+      ]
+    },
+    {
+      "mapId": "normal",
+      "speed": 3,
+      "hashes": [
+        "6abc38aef9d870dca14bd040b158b65c0eb20474a0f7e3bfd5f6580bc6bb4498",
+        "e8f38d8ca7ade036da79bf94e518b0d365931ae0c77849d8ceba23777ab4bde6",
+        "cee0c2a931390f205cd4a769bdc94dee17ff8ad7aa0f2f053a0cb956fcec640b",
+        "9dd28cc598cdd4d198aba041e739d5efa890b36fc608692323b9206121ccce30"
+      ]
+    },
+    {
+      "mapId": "large",
+      "speed": 0.75,
+      "hashes": [
+        "90194191ea3343d39a13c144c41b92941f71e001e49be14972d99d48b55caf5c",
+        "5742bb3798915fadeb5665a292d86a74ceed6f7738de8a54f9dc75eb0f297413",
+        "ffc62f1814165a855864401876661f0a948b643e347f1e1128692bf4f4ef2d3b",
+        "541dc9b4d2a9dcd188d09e08fb86aa028f38d025b47ee92b16391332e1b0f899"
+      ]
+    },
+    {
+      "mapId": "large",
+      "speed": 1,
+      "hashes": [
+        "52dd69e3785ca8abd43bc7a5ea83896fcc78ba5e29f2d95361e733f3f9fe7650",
+        "08ff7acb95e1995b817acfcc12d69418d7a53d5452c839a07de786febffb48ed",
+        "48c413416cfb45190db489e5c14e0e4b5ba8768d4bef5cb3bd85d35fc932e3ac",
+        "9bb7fd1b9934bd1d463b4426c931493d09b38cd8c3c85a159e43a64b2bd983b3"
+      ]
+    },
+    {
+      "mapId": "large",
+      "speed": 1.25,
+      "hashes": [
+        "c4b903436ea6ec6fa6f51313ecbf3a76f134f5018c86c926cd96e23763d36ec4",
+        "ed485f18d68b21980747712354cf30a33ddeba7ce23851d82997b23483bdf14c",
+        "718ff79264e164c1b3b6a230421eca0461b3382b7ae5c452e3a0f5feaadb6fa0",
+        "324b1cffaff94d7969da09cfcf04f298bf2a6a03c0ad63056c845b46c4d59e54"
+      ]
+    },
+    {
+      "mapId": "large",
+      "speed": 1.5,
+      "hashes": [
+        "5f16c0884539e86dac263f1bed62a2274ea8416442cc27d35507b316a4d28b2b",
+        "151fc33b451319dc1b96b677b51a9605ed06d88ab4dd50c8209ad08be00778a7",
+        "744d3fb762d7ae922e2853ce95bb4054fafcdc29010c5a9da128ef71841e1f24",
+        "d2281116030a32275f0caf202da48ab8f2984589a65f4aa17e7beb81f0c1c4cb"
+      ]
+    },
+    {
+      "mapId": "large",
+      "speed": 1.75,
+      "hashes": [
+        "ccf4d908097f4ff5c5dea257f090ecc69d39f73fdc67b1d1aab267fdf4e973df",
+        "6c96707493389e7d38860b639f3bde7842eed05d0f017050efceecfceb22d703",
+        "ce9ac9406d72e10b2deb9a40e0cc00be8f0921a54a230edd29f808b5599a538a",
+        "eaf752c4aea8806bc6077bb653b381f753772973e70a9121f849e34214e5d60b"
+      ]
+    },
+    {
+      "mapId": "large",
+      "speed": 2,
+      "hashes": [
+        "8048e5c370ef09c3e3dbf6567fed5cb996ed2be77f73b0f11821bbe5678b54d2",
+        "a423e25c9afe5b698077fa4bbcde7f55198460979fadaf93f41af03e1cde9a9e",
+        "cb6dd0136badf4add506802064fc37db944bfe1c57b801b424e376791551f679",
+        "fa5123b9e0ae28732c5ed9919bc89710f11afc1fc792d4e300335a02063e0934"
+      ]
+    },
+    {
+      "mapId": "large",
+      "speed": 2.25,
+      "hashes": [
+        "eb6c11084bb4fe3b3b18e88b60961e94de792d32ac1a24cae8191b0f397375ac",
+        "437667a36c1c5920ea7eb37de446fb74753175a267c267202dd6657ab4e9fcb7",
+        "6827be777d96ff028568098e5911968db6b8cdd687dac3e480475bc2f811b3c9",
+        "ab38ab371c8b4427b94384a497ebb8747f3b04327a8f8c3368293889491a3b42"
+      ]
+    },
+    {
+      "mapId": "large",
+      "speed": 2.5,
+      "hashes": [
+        "ce0e85a8b6beb009a9279534aa70beb0b7c63d7e7f4557e88eabbfa7103179f1",
+        "f8c38203a8d44dd07008626ef6cd7c9666cf064b444a46e8002f744b6467a678",
+        "8adc0b7b4d969c02d949196fde2df639ba5c0aa6c667879346eaae9407932f3b",
+        "aaff27b9ca86cc17f85eb15a8f5d1e917eca3c4239e80600b3276eff9b4bfdbd"
+      ]
+    },
+    {
+      "mapId": "large",
+      "speed": 2.75,
+      "hashes": [
+        "f76021a87ef6af4e0bde10bc2f9635d5597a2634ba4aea1c7bccb4a1b4eb34c2",
+        "50d7cc8e1914ea1baa77df878a7fab13ce00dea5c4e6c1be529604f918b5025e",
+        "0af543951e88c799527f3876d07540d78c4c5bfb5a7ced69f528bbb852858d44",
+        "d3778cea9d9db7a06939dff5007d8ea6d866b7c1fbe3161d224142b0e349db5d"
+      ]
+    },
+    {
+      "mapId": "large",
+      "speed": 3,
+      "hashes": [
+        "417b6a8c08c325c0f8c5d4d1b8e0ed35096ead2c73ac8493230e7ddc94eea4c2",
+        "c997971707e6a9d55070d30ee1d045c381fbf23a1140dfe02304aa5e243ac540",
+        "a63bf03db80f4e869a92764843f00650e724d4e24c9c4fe89fd084b31c709d9a",
+        "6968cb859cc4a0f4abe2ba99518276b85f82ee43ae9d208441c513b16a4d86b6"
+      ]
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 0.75,
+      "hashes": [
+        "ca07e48d13fe2d1e4e38ff1efa9c877a219cb67765f239324f23f4c0cef33679",
+        "1b97273d0795e579228227176936307654e91e8668203ddb68a6b4fc4c5c6a76",
+        "1f5c89384ebd2b6f73535909556dd39d5d0ad6843e68abfc44c436e23ebda0f5",
+        "349d27395f3e4218d28c7bbbfb7dbe5c4c2b1859a8637ed16a07195bc4d24e47"
+      ]
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 1,
+      "hashes": [
+        "2138d2d6a8dc5c523a6bdbeee12e744a027e1be7303872163f74352be231940a",
+        "f01e4383d73ad5ca264935688040cdb3037072acb6e8319d51a8806234cfcc12",
+        "b1a847da20a8ad2ddc641ffc131643949e40ceffdf742898eed68c464e323b4e",
+        "6f16c34f25782167dc5d52c43cf3f287e4eea9977075cf8bc153595738157ba5"
+      ]
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 1.25,
+      "hashes": [
+        "381f4d7a41e0a61e3a0912ff9bba469d99aacad15151fa3e25dafca2c0cc901b",
+        "c8ffe3313d5670899207983a0e8c69e47669a77de71d5d12b246a14a610589fc",
+        "41805f0f01a91b0d7e156d5a0413b92bc17473c842ec988639bbbfad4af95479",
+        "f06a4cd490b03918f8826cc67c4c2fb046e3e6385022a390fc9e57bc0b58296d"
+      ]
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 1.5,
+      "hashes": [
+        "aabfac188e343a290e7159e37bf2f28b56994b5fdb9d05fd83ea2625887b7608",
+        "3c621749ed0a3574fb8925168b135c8eca496ae70358412af3a4eb113e44eeb5",
+        "e29ccf9e2e3b3b1ccde85bb192eb061829ccff91d8cddd17c0dc3eec52bdb6cf",
+        "446881dce6fced78597f69454f43c47abe5d7baf5e5733b772fe7d8cd45451fd"
+      ]
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 1.75,
+      "hashes": [
+        "ea29fb7c638535ddf2cdb98a3d6b875edf9106e21121adf015eef9bcaa98be83",
+        "66bd51131db1c9564c0b31460a742a57dd4942fd702e975980eb7be5bfcb4aa8",
+        "72de7641e82fa038284aa78b02f30cee3f5b249d15331e5d006e908f1b7af1c4",
+        "c2341c9a74e30cf0608fbbe03a872788f04b76cff5834d1a5f8322a4a938fe37"
+      ]
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 2,
+      "hashes": [
+        "7f95d2b2476f75340603ea747fc9dce798ef2b12e804f8625baa8539aadcb148",
+        "da9da78a46859b81287ced214ff911c1bb02e34d4d6f203f6d1c09eacf03418e",
+        "0a6605fd499efa2424fc4db6d8f6f5011db25db7cf83eef092248457482b4a6a",
+        "8b24f5129035c630311ce12d5c0316cc99d3c929b64c4be66de234dc1bea7d14"
+      ]
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 2.25,
+      "hashes": [
+        "90a605017fc429ca03fbb869c33a598145a88218dd7c91594d40175b66fb21b6",
+        "e2b12a8f21f68b9a8518ba6578608dbb5718f3c33aee11a08f059b5243f5fca4",
+        "5df3b1c113ff6922a4229a9a7b3a627a671b9d66ae0ac9403bf778e93a4ec522",
+        "b74879ff2164d7280e425b83eb5fef31a504c0c36fe2688275c53ceed7c8c709"
+      ]
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 2.5,
+      "hashes": [
+        "7ae3d8f4c6d84b38e4f9c6352a74f08aa7ef65d94a69390b298fbfeb4a3ef563",
+        "dcacb0b84e9860ea01e4a97c504b63efe4970632420bb5cae9047151a6a4f348",
+        "e098ceef88cf02d3aa039bfa9b12a44baac5ff0ec8f4f42a69c0be3345850d54",
+        "75c9e3b739320ee8fa3ee2b038828217d5640b3cf4323f2d74378105c78db363"
+      ]
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 2.75,
+      "hashes": [
+        "85b12f40b3317c42d23f7d76aff11021a4079a6a008633af35945552dd4e9c39",
+        "a3962b41905bf322b540fdc8d2d507e08f88a62089df838f53a19a415bc1d181",
+        "7fddd55133d2a7f5dfb22ebfc5942947b5109fe3b5fe52363d8183135968533f",
+        "f6553ec86fdee0f70b79020f9f14ba24a49d20aa4e56c1fd66fe72bc044c7398"
+      ]
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 3,
+      "hashes": [
+        "a9229bcd9e93e1b9f6ef57c6a91fc6d1246d87961712a9162eb96800fd1f6f05",
+        "bf88b5289c0041d7a03f88c4863553a94493c1f23c2398c19334f0b8549c392f",
+        "61f527b060ab017e2f5def513b697b8424c54ce4a05ea8d2f2464f5f1d894be1",
+        "55da3ccd0b862337cd52ffdf8ebf89dea6fe451e44c946e379dc746d9d862aa3"
+      ]
+    },
+    {
+      "mapId": "huge",
+      "speed": 0.75,
+      "hashes": [
+        "67f9ff1f22ae11ba29a39941e2c676c349e5b31bba57c9f4a89ae5514178b64b",
+        "58a01ba22950f6369c273053412187008e65053f3ef9978862fcfe36c75720e3",
+        "7ebf5600ebd78237e5105d58c7d6ea37e8ac63034c3593315f7b0d659e97d323",
+        "702e5f14e9a67ca9e7d5db3b3bdbdb9335f22b4b91769b82784fe49e76960fb7"
+      ]
+    },
+    {
+      "mapId": "huge",
+      "speed": 1,
+      "hashes": [
+        "2c915c8004e58f2cfe065acab266db796aa7cecd87e330d160ba5c6baa5ff3a4",
+        "e8c074d9d398a3e2e2b3a30c755c2cdfdd7711015914ed3704c8fab2dbcbc7b7",
+        "bdaa76190891bd38da093794bd6bf0a935964952aaa5f7fb22de22b6db6bf45f",
+        "a5038890fd4cb28793ece5839d1ad62a4a924b0102fc03e75fd1bf386ae29e66"
+      ]
+    },
+    {
+      "mapId": "huge",
+      "speed": 1.25,
+      "hashes": [
+        "f940e8cc367c608278dd0d0b3a5b24ba8334c3218014d0771b22e9769d9ee094",
+        "4959432c6e140dd4b0f5aebe769d04b2b0d113918085b575ceb7c7692d49d43b",
+        "47165cd3ce441679a0069029f32a6b5eaf9016f972c8a1565367ce71c3fb1150",
+        "a60ef827efd12ccd31923b453b595625dd6852be9643f9f6b499f0b75701ae88"
+      ]
+    },
+    {
+      "mapId": "huge",
+      "speed": 1.5,
+      "hashes": [
+        "a051654523bb175f57a9706bc7e6db40122bb271a8ec62a4b8c0773f742b7c96",
+        "9bc527a45ab520b293ec30249924ee1efe4d3617de8129901db82116d44089c0",
+        "49e79a923b39413dd7095b5d13bf5d9cb1dc06f92c93662c1af26884fe9f1c47",
+        "375caf65d534b72ef48ffb0df0cd50e331194df119cc6e2a5d631a56ac4d0755"
+      ]
+    },
+    {
+      "mapId": "huge",
+      "speed": 1.75,
+      "hashes": [
+        "68f5700fd92a286cbecb89f501ea1dec8c8a1a107295efb06716a4668613d1d7",
+        "c667e3dccd5e20a54739ccbd3d04794c253dc79472e91c0b03627452c0ed31dc",
+        "08edc1fbd15635666fab3c093abc10678c21d4a252ef683de2f2d6d4928a4eb4",
+        "d9b5a1ee17414de598d168ec55c534ee662d242482e215b4098f7aae7bb9b7c2"
+      ]
+    },
+    {
+      "mapId": "huge",
+      "speed": 2,
+      "hashes": [
+        "45b98b46ea5de4a5d9f7f4fc7f6e328e5122951f8ffadce70db280938ed99b7a",
+        "ffa68b59984169027611987a1702fbe078c6f5176c2b369bc341eaa92c75fda7",
+        "bb40510f54ec2bd3f8047bda15407fcd92fc434e55ed68b29842360783d51855",
+        "2882ab687e9e537748c98faf6abc5ab73b15a8792ee0ac19e06d60e272e5a42d"
+      ]
+    },
+    {
+      "mapId": "huge",
+      "speed": 2.25,
+      "hashes": [
+        "f117eb940f819447a7ec3bde1e010c6ccd872c4608e9246ebb216b0d63e6606e",
+        "ee32f880e12cf6548ba1dde8211298a620d2ccae02e3aa3b49f0bf98bef585a0",
+        "0f991e4abfd3476260b91bce1776e6b7d5c933312982e25a2c22d829dc297387",
+        "2561fa1d6c215700d0398decfd7d89fc6a30b36575f6f108b4b1809aaed0d475"
+      ]
+    },
+    {
+      "mapId": "huge",
+      "speed": 2.5,
+      "hashes": [
+        "3962f4249c3d8f9d173a1d1f7b509d6b6f49257fbdf2ca7c6302c03844f3f96e",
+        "01ba769e54c4f6e14e785a624e514af899d40563b5ca320340af8aa1ce5ee325",
+        "8d04a87fe446bc469fdf7944140853845906eace6d749476dff96ce428563f6c",
+        "71bcf9743307a551e53b82233d7b61a617fa455a316519744867b52519902964"
+      ]
+    },
+    {
+      "mapId": "huge",
+      "speed": 2.75,
+      "hashes": [
+        "4ecae84208f585c94ed9ff0d8a1726b714c07c35c0e28b21d182325b84c7ba91",
+        "50f244adb54eab0083d6ab5be87a1c01bbcfb48e6d867ffc9328c173aa00ea4e",
+        "28f8c27fc9aa9cc5372732f7ee7c5a47826a07352f8cb018189557085f8e3548",
+        "5de7de54f3a4a08fdeb6f55cbd0b8859210ba6cc39b5c817edcd735938b7da61"
+      ]
+    },
+    {
+      "mapId": "huge",
+      "speed": 3,
+      "hashes": [
+        "e9d5a792f5ba7445df73977b3b994245d60c4fe4e1f67386d410578619ed4b25",
+        "b0984f8295806837f51f1f5d5cb48077242939fd34df5a3a60798b59dc969b9b",
+        "db8e88a99b21be3d76a2014103acd8fc06cd97a301819d0d83eff2e563fbdd8a",
+        "e33466dc4000ce6a99553f29be3c4d597597561e0ab2cd0919a6b3a315e75663"
+      ]
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 0.75,
+      "hashes": [
+        "bdac864bb442ef9f49eff9cf98d2b715c6be11d05b2adc8434291b6e83e4a4e8",
+        "3d85f0c34ed39ce7a0ca92350cc26738b8187c864324b622ce3e3b61acdc69a0",
+        "c52b59082f93e93c0c232389255cd31b6f18100f80f4dcc449cda56b38d8532e",
+        "4a99ad68c517bdd2fb70c0f9507dfecf485c7f94a2ea641b8d99b8df17ca5827"
+      ]
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 1,
+      "hashes": [
+        "31b35fd690cd2e90ea23a4f1f8551c785ca570a094c5cd77e6dd39dc7e56e554",
+        "678a315d04a71e64a1ea8a91610e0fba1f621fd8c5be861c0492989c2b0b123e",
+        "9cb33c0150fbd86b87523ae7ad638e7e6dbe7d8ea3defb6d413258b84bbd7f3c",
+        "77e4b455f0ab3c22e1c3d491c76e04d67403645407bbd806f33ea44a5134fe7e"
+      ]
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 1.25,
+      "hashes": [
+        "67c87b22730d4fc604474a9ce548e36b59a661f520d65af5c5b1cb8e6f662652",
+        "9ee2c518a4e952b45ffc9451ce733ca2cdc5bff24ec3335655df398984946e36",
+        "0c67c66f019779c1ee38bbad4fad1ce49f96aeb6e84ff2e871ab4ea10994d4e5",
+        "fb570d93f5a419d17cb8d5f7448bbfbb8b3a1ffe6acc582ae7a3f18d92ef9095"
+      ]
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 1.5,
+      "hashes": [
+        "76be2437fda3dafe7528ab9f1b35d61b17ae9d1d17d81b75f4e393d2c01a7d41",
+        "ba885582bde4eeb9638fc50b3b6745cd3737312dde8311c6fc1b0554ba2283dd",
+        "cbbfe5b185adfc74d8528d6700683e746130afe6fc04b86e4772eacb4109067d",
+        "aab45252c60687d8a00dcc4a529bb4a501dab5fcd87d8068f76adc86ee6294c1"
+      ]
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 1.75,
+      "hashes": [
+        "c9437beff4b60dc0e43b6a0cb1887437926ada46b678ae86ee3886ba25c9f76a",
+        "6c3ae0c489a857607e2c8063e7fc7255b672a266aa84c709d11052cacf4a5982",
+        "b0081c4a64b3ffd0114e912070fad2f066c207dc1777c92cddfe3ae54dd6f2ac",
+        "fd72d4befca672e58561f39bc7f2f3c95f2616336dfd789f5659d2e1b96387c4"
+      ]
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 2,
+      "hashes": [
+        "04b7f7ef4851c63d45a15d36beccf8dbaa34e81619a6fd92600e4ef707786fca",
+        "a7e38f03058c66d245e9c9b0e7784244f411fbcc455e09cbabd55a3a2f103ae7",
+        "820037eac6411f105f067d1454cea52691236aec9317b146ff51ad43b839bd87",
+        "aead2af0e17cc72507bee0118c36e3efd9238ccf03ff851b98ad4d70feef5295"
+      ]
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 2.25,
+      "hashes": [
+        "14f9ec43ac81548f1a4c108a1480cadc2c8abc0b295d400dbd197dea23927af2",
+        "aa6839e2b2c9b370dcd8804e1dbba6bbcf288638e19ea77053c7c1168a28d424",
+        "82fb01d63fbaf8f4616fa2c02eb048d3bf7bc764011c0d81db8d5762dda0fa3b",
+        "5060a4bb4f8b17bdb0490b49fe0309daab8da56fc6159181c2e8e09e6c63c83f"
+      ]
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 2.5,
+      "hashes": [
+        "2dd1fd131dba24fe0a860d69074ca783f9bcecbd748ddf58259925f79eeeb07e",
+        "aa11dd83341b5bbbdecb408806f2e5c706795315fa41dc365da6824faae9b7a4",
+        "a18ee169bf9d37e67b2d6e218a4e1e1d9a0fda13209facddcfc80cce7d57b2bb",
+        "5b069d2343f5ee0cf2433b8e423792a8aee0e83d34fbde1a656cbf7ef6dbbf44"
+      ]
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 2.75,
+      "hashes": [
+        "3b816c1d3db05b96d9886a2ed2c0c499bf37f37232d13d9624959e2252204429",
+        "4735b4b78e92f7b36bef10ac0a0f1ec7a7e735f7a68c6cadbfb235d1d8ac6e53",
+        "6c4989fbe4ee764fd23a847d2b1c992143698d90bcc29b21e084acf0f4645406",
+        "e215408ef7aaee5e34a8b6a86d57a8e7e31f7d79c085a8a88ffef7c0a1cccf8d"
+      ]
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 3,
+      "hashes": [
+        "e570d4e497efe3dbf7eb0c28aef7645a7a9a33c69ac50ebb3969248e3fa46edf",
+        "0daefbfbea08c79aa2da89adeb70c9efbf6372d8579a43c595710b1a89562d51",
+        "4d52e7059c3e8ec3a4020d32fb32911edda13e582a33df5d7bcbceb1034817cd",
+        "6b697b82695dc2da35cc1c6c69182c3783b33513de0c7cf32912f5c38325eb9e"
+      ]
+    }
+  ]
+}

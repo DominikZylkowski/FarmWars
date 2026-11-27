@@ -40,7 +40,7 @@ test('dotknięcie każdego przedmiotu podświetla wolne pola i pozwala go postaw
         const balance = game.run('gameState.seedCount + gameState.woodCount + gameState.stoneCount');
         game.run('handleGridClick({ target: { closest: () => tileViews[tapPlot.id].element } });');
         assert.equal(game.run('gameState.seedCount + gameState.woodCount + gameState.stoneCount'), balance);
-        const saved = JSON.parse(game.storage.get('farmwarsLocalGame'));
+        const saved = JSON.parse(game.storage.get('farmwarsGameV2'));
         assert.equal(saved.state.tiles[game.run('tapPlot.id')].object.type, item);
         button.onclick();
         assert.equal(button.getAttribute('aria-pressed'), 'false');

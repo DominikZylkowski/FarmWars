@@ -65,7 +65,7 @@ async function showRanking() {
     title.textContent = 'Ranking';
     const description = document.createElement('p');
     description.textContent = onlineRanking
-        ? 'Prywatne wyniki tej sesji. Wyniki zgłoszone przez przeglądarkę pozostają niezweryfikowane.'
+        ? 'Prywatne wyniki tej sesji. Punkty zweryfikowane przez serwer gry.'
         : 'Najlepszy wynik każdego lokalnego profilu. Wygrane i przegrane razem.';
     const content = document.createElement('div');
     content.className = 'ranking__content';
@@ -74,60 +74,80 @@ async function showRanking() {
     content.setAttribute('aria-label', 'Tabela rankingu. Na małych ekranach przewiń w poziomie.');
     content.textContent = 'Wczytywanie…';
     const close = createRankingButton('ZAMKNIJ', () => dialog.close());
-    dialog.append(title, description, content, close);
+    const mapFilter = document.createElement('select');
+    mapFilter.id = 'rankingMapFilter';
+    mapFilter.setAttribute('aria-label', 'Wielkość mapy w rankingu');
+    for (const map of Object.values(MAP_SIZES)) {
+        const option = document.createElement('option');
+        option.value = map.id;
+        option.textContent = map.name + ' · ' + map.rows + ' × ' + map.columns;
+        mapFilter.appendChild(option);
+    }
+    mapFilter.value = activeMapId;
+    const mapLabel = document.createElement('label');
+    mapLabel.htmlFor = mapFilter.id;
+    mapLabel.textContent = 'Wielkość mapy';
+    dialog.append(title, description, mapLabel, mapFilter, content, close);
     dialog.addEventListener('close', () => dialog.remove());
     dialog.addEventListener('keydown', event => event.stopPropagation());
     document.body.appendChild(dialog);
     dialog.showModal();
-    try {
-        const results = await rankingRepository.getLeaderboard();
-        content.replaceChildren();
-        if (!results.length) {
-            content.textContent = 'Brak zapisanych wyników. Zapisz wynik po zakończeniu gry.';
-            return;
-        }
-        const table = document.createElement('table');
-        const header = document.createElement('tr');
-        for (const text of ['Miejsce', 'Gracz', 'Punkty', 'Wynik gry', 'Data']) {
-            const cell = document.createElement('th');
-            cell.scope = 'col';
-            cell.textContent = text;
-            header.appendChild(cell);
-        }
-        const head = document.createElement('thead');
-        head.appendChild(header);
-        const body = document.createElement('tbody');
-        let previousScore = null;
-        let place = 0;
-        results.forEach((result, index) => {
-            if (result.totalScore !== previousScore) place = index + 1;
-            previousScore = result.totalScore;
-            const row = document.createElement('tr');
-            row.dataset.place = String(place);
-            for (const value of [place, result.nickname, `${formatScore(result.totalScore)} pkt`,
-                result.status === 'won' ? 'Wygrana' : 'Przegrana', new Date(result.finishedAt).toLocaleString('pl-PL')]) {
-                const cell = document.createElement('td');
-                cell.textContent = value;
-                if (row.children.length === 0) {
-                    const badge = document.createElement('span');
-                    badge.className = 'ranking__place';
-                    badge.textContent = value;
-                    cell.textContent = '';
-                    cell.appendChild(badge);
-                } else if (row.children.length === 3) {
-                    const badge = document.createElement('span');
-                    badge.className = `ranking__status${result.status === 'won' ? ' ranking__status--won' : ''}`;
-                    badge.textContent = value;
-                    cell.textContent = '';
-                    cell.appendChild(badge);
-                }
-                row.appendChild(cell);
+    let requestVersion = 0;
+    async function refreshRanking() {
+        const version = ++requestVersion;
+        try {
+            const results = await rankingRepository.getLeaderboard(mapFilter.value);
+            if (version !== requestVersion) return;
+            content.replaceChildren();
+            if (!results.length) {
+                content.textContent = 'Brak zapisanych wyników. Zapisz wynik po zakończeniu gry.';
+                return;
             }
-            body.appendChild(row);
-        });
-        table.append(head, body);
-        content.appendChild(table);
-    } catch (error) {
-        content.textContent = error.message;
+            const table = document.createElement('table');
+            const header = document.createElement('tr');
+            for (const text of ['Miejsce', 'Gracz', 'Punkty', 'Wynik gry', 'Data']) {
+                const cell = document.createElement('th');
+                cell.scope = 'col';
+                cell.textContent = text;
+                header.appendChild(cell);
+            }
+            const head = document.createElement('thead');
+            head.appendChild(header);
+            const body = document.createElement('tbody');
+            let previousScore = null;
+            let place = 0;
+            results.forEach((result, index) => {
+                if (result.totalScore !== previousScore) place = index + 1;
+                previousScore = result.totalScore;
+                const row = document.createElement('tr');
+                row.dataset.place = String(place);
+                for (const value of [place, result.nickname, `${formatScore(result.totalScore)} pkt`,
+                    result.status === 'won' ? 'Wygrana' : 'Przegrana', new Date(result.finishedAt).toLocaleString('pl-PL')]) {
+                    const cell = document.createElement('td');
+                    cell.textContent = value;
+                    if (row.children.length === 0) {
+                        const badge = document.createElement('span');
+                        badge.className = 'ranking__place';
+                        badge.textContent = value;
+                        cell.textContent = '';
+                        cell.appendChild(badge);
+                    } else if (row.children.length === 3) {
+                        const badge = document.createElement('span');
+                        badge.className = `ranking__status${result.status === 'won' ? ' ranking__status--won' : ''}`;
+                        badge.textContent = value;
+                        cell.textContent = '';
+                        cell.appendChild(badge);
+                    }
+                    row.appendChild(cell);
+                }
+                body.appendChild(row);
+            });
+            table.append(head, body);
+            content.appendChild(table);
+        } catch (error) {
+            if (version === requestVersion) content.textContent = error.message;
+        }
     }
+    mapFilter.onchange = refreshRanking;
+    await refreshRanking();
 }

@@ -1,12 +1,55 @@
 {
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "devDependencies": {
-    "sass": "^1.98.0"
+    "@electric-sql/pglite": "^0.2.17",
+    "@netlify/database-dev": "^1.0.2",
+    "esbuild": "0.28.1",
+    "miniflare": "5.20261123.1-beta",
+    "netlify-cli": "^27.20.1",
+    "playwright-core": "^1.65.1",
+    "sass": "^1.98.0",
+    "wrangler": "^4.168.0"
   },
   "scripts": {
-    "build": "node build-static.cjs && sass --no-source-map styles/scss/main.scss dist/styles/css/main.css",
-    "test": "node --test tests/score.test.cjs tests/ranking.test.cjs tests/runtime.test.cjs tests/security.test.cjs tests/schema.test.cjs tests/speed.test.cjs tests/ranking-http.test.cjs tests/game-engine.test.cjs tests/economy-client.test.cjs",
+    "build": "npm run build:engine && node build-static.cjs && sass --no-source-map styles/scss/main.scss dist/styles/css/main.css",
+    "test": "node --test tests/score.test.cjs tests/ranking.test.cjs tests/runtime.test.cjs tests/security.test.cjs tests/schema.test.cjs tests/speed.test.cjs tests/ranking-http.test.cjs tests/game-engine.test.cjs tests/replay-client.test.cjs tests/maps.test.mjs tests/maps-api.test.mjs tests/optimization.test.mjs",
     "test:balance": "node --test tests/balance.test.cjs",
+    "test:netlify": "node --test tests/netlify.test.mjs",
+    "test:netlify:http": "node --test tests/netlify-http.test.mjs",
+    "dev": "node scripts/dev.mjs",
     "sass-compile": "sass styles/scss:styles/css",
-    "watch": "sass --watch styles/scss:styles/css"
+    "watch": "sass --watch styles/scss:styles/css",
+    "build:engine": "node scripts/build-engine.mjs",
+    "pretest": "npm run build:engine",
+    "pretest:netlify": "npm run build:engine",
+    "pretest:netlify:http": "npm run build:engine",
+    "predev": "npm run build:engine",
+    "test:hosting": "node scripts/build-engine.mjs && node --test tests/hosting.test.mjs",
+    "dev:cloudflare": "npm run build && node scripts/dev-cloudflare.mjs",
+    "deploy:cloudflare": "npm run build && node scripts/cloudflare-config.mjs && wrangler deploy --config wrangler.deploy.jsonc",
+    "check:cloudflare": "npm run build && wrangler deploy --dry-run",
+    "test:free": "node scripts/build-engine.mjs && node --test tests/free-plan.test.mjs",
+    "test:performance": "node scripts/build-engine.mjs && node scripts/benchmark-free.mjs",
+    "test:free:http": "node --test tests/free-http.test.mjs",
+    "dev:cloudflare:prototype": "npm run build && node scripts/dev-cloudflare.mjs --config wrangler.prototype.jsonc --port 8788",
+    "check:cloudflare:prototype": "npm run build && wrangler deploy --dry-run --config wrangler.prototype.jsonc",
+    "test:durable": "node scripts/build-engine.mjs && node --test tests/durable.test.mjs",
+    "test:durable:http": "node scripts/build-engine.mjs && node --test tests/durable-http.test.mjs",
+    "test:durable:performance": "npm run test:performance && node --test tests/durable-performance.test.mjs",
+    "test:migration": "node --test tests/migration-audit.test.mjs",
+    "database:compare": "node scripts/compare-databases.mjs",
+    "test:prototype:remote": "node scripts/build-engine.mjs && node --test tests/prototype-remote.test.mjs",
+    "test:maps": "node scripts/build-engine.mjs && node --test tests/maps.test.mjs tests/maps-api.test.mjs",
+    "test:maps:browser": "npm run build && node tests/maps-browser.mjs",
+    "test:maps:http": "node scripts/build-engine.mjs && node --test tests/maps-http.test.mjs",
+    "test:optimization": "node scripts/build-engine.mjs && node --test tests/optimization.test.mjs",
+    "test:performance:matrix": "npm run build && node tests/performance-matrix.mjs",
+    "test:performance:replays": "node scripts/build-engine.mjs && node tests/replay-performance-matrix.mjs"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.4",
+    "pg": "^8.23.1"
   }
 }

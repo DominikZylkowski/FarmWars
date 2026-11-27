@@ -68,7 +68,7 @@ context.document = {
     querySelectorAll: () => [],
     createElement: () => ({ style: {} })
 };
-for (const file of ['runtime.js', 'game_model.js', 'war_logic.js', 'game_view.js', 'economy_client.js', 'main.js']) {
+for (const file of ['runtime.js', 'game_model.js', 'war_logic.js', 'game_view.js', 'replay_client.js', 'main.js']) {
     run(fs.readFileSync(path.join(__dirname, '../js', file), 'utf8'));
 }
 run(`

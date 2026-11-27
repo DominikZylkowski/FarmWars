@@ -14,7 +14,7 @@ Edit styles in `styles/scss/main.scss` and shared design values in `styles/scss/
 - `npm test`: run the default Node.js regression suite.
 - `npm run test:balance`: run full-game economy simulations.
 - `npm run build`: prepare the local-only static game in `dist/`.
-- Open `index.html` in a browser after compilation to play and check changes. Optional PHP modes require Apache/XAMPP and a database; there is no JavaScript bundling step.
+- `npm run dev`: run the game through Netlify Functions with an isolated local PostgreSQL database. There is no frontend JavaScript bundling step.
 
 ## Coding Style & Naming Conventions
 
@@ -24,7 +24,7 @@ Preserve existing DOM IDs and CSS class conventions, including element and modif
 
 ## Testing Guidelines
 
-Tests use Node.js's built-in test runner; no coverage threshold is configured. Run relevant tests, compile changed styles, and manually verify affected gameplay: starting and resuming, Escape pause, resource collection, shop placement, invasion combat, level progression, and viewport resizing. Check the browser console for errors. For persistence changes, verify tutorial and game-speed settings after reloading. PHP validation and engine tests can run separately; database integration tests require an explicitly configured test instance.
+Tests use Node.js's built-in test runner; no coverage threshold is configured. Run relevant tests, compile changed styles, and manually verify affected gameplay: starting and resuming, Escape pause, resource collection, shop placement, invasion combat, level progression, and viewport resizing. Check the browser console for errors. For persistence changes, verify tutorial and game-speed settings after reloading. `npm run test:netlify` checks the current server engine and PostgreSQL; HTTP integration tests require an explicitly configured isolated test instance.
 
 ## Commit & Pull Request Guidelines
 

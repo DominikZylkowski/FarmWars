@@ -1,0 +1,46 @@
+{
+  "measuredAt": "2026-11-27T18:28:49.281Z",
+  "methodology": "One complete legal seed-1 win per map, speed 1; Node CPU excludes HTTP/PostgreSQL, Windows quantization applies.",
+  "measurements": [
+    {
+      "mapId": "normal",
+      "events": 2135,
+      "activeSeconds": 1622.5545454545454,
+      "replayWallMs": 638.8455000000031,
+      "replayCpuMs": 468,
+      "totalScore": 10729
+    },
+    {
+      "mapId": "large",
+      "events": 2796,
+      "activeSeconds": 1729.890909090909,
+      "replayWallMs": 739.3337999999967,
+      "replayCpuMs": 751,
+      "totalScore": 12594
+    },
+    {
+      "mapId": "veryLarge",
+      "events": 3335,
+      "activeSeconds": 1827.25,
+      "replayWallMs": 687.9243999999999,
+      "replayCpuMs": 578,
+      "totalScore": 14518
+    },
+    {
+      "mapId": "huge",
+      "events": 3939,
+      "activeSeconds": 1943.2818181818182,
+      "replayWallMs": 1053.9965999999986,
+      "replayCpuMs": 797,
+      "totalScore": 16463
+    },
+    {
+      "mapId": "gigantic",
+      "events": 5124,
+      "activeSeconds": 2143.25,
+      "replayWallMs": 1699.3431999999957,
+      "replayCpuMs": 1296,
+      "totalScore": 20247
+    }
+  ]
+}

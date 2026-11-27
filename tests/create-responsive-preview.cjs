@@ -108,7 +108,7 @@ window.addEventListener('load', async () => {
     apply('play');
 });`;
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
-    .replace('<head>', `<head><base href="${base}"><meta name="farmwars-local-only" content="true">`)
+    .replace('<head>', `<head><base href="${base}"><meta name="farmwars-visual-test" content="true">`)
     .replace('</head>', `<script>${fixture}</script></head>`);
 const page = `<!doctype html><html lang="pl"><meta charset="utf-8"><title>FarmWars — test rozdzielczości</title>
 <style>body{background:#202a22;color:#fff;font:14px Arial;margin:12px}header{position:sticky;top:0;background:#202a22;padding:8px;z-index:2}button{padding:8px 16px;margin:4px}main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:#344a35;padding:8px}.view{overflow:hidden;position:relative;background:#000}iframe{border:0;transform-origin:top left}.result{white-space:pre-wrap;font-size:12px;color:#f9dc83}h3{margin:4px 0}</style>

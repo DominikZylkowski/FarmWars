@@ -18,7 +18,7 @@ function simulateBalance(seed, options = {}) {
         if (options.treeSeedCosts) {
             GAME_CONFIG.treeUpgradeSeedCosts = options.treeSeedCosts;
         }
-        initializeGameModel(seed, 1700000000000);
+        initializeGameModel(seed, 1700000000000, { mapId: options.mapId ?? 'normal', gameSpeed: options.gameSpeed ?? 1 });
         gameState.gameStarted = true;
         startScore('balance');
         setSimulationPaused(false, 0);
@@ -28,19 +28,26 @@ function simulateBalance(seed, options = {}) {
             seedsAvailable: gameState.tiles.reduce((sum, tile) => sum + (tile.object?.type === 'grass' ? tile.object.size : 0), 0),
             stoneAvailable: gameState.tiles.reduce((sum, tile) => sum + (tile.object?.type === 'stone' ? tile.object.size : 0), 0)
         };
-        const trees = [0, 10, 20, 30, 40];
-        const quarries = [1, 11, 21, 31, 41];
-        const cannons = [2, 3, 12, 13, 22, 23, 32, 33, 42, 43];
-        const walls = [4, 14, 24, 34, 44];
+        const rows = Array.from({ length: GAME_CONFIG.rows }, (_, row) => row * GAME_CONFIG.columns);
+        const trees = rows.map(start => start);
+        const quarries = rows.map(start => start + 1);
+        const cannons = rows.flatMap(start => [start + 2, start + 3]);
+        const walls = rows.map(start => start + 4);
         let firstMax = null;
         let finalPreparation = null;
         let lastPreparation = null;
         let hits = 0;
         const milestones = {};
         const preparations = [];
+        const events = [];
+        function act(action) {
+            const applied = applyGameAction(action);
+            if (applied && options.captureReplay) events.push({ ...action, at: scoreState.activeTimeMs });
+            return applied;
+        }
         function buy(ids, type) {
             for (const id of ids) {
-                if (!gameState.tiles[id].object && placeItem(id, type)) return true;
+                if (!gameState.tiles[id].object && act({ type: 'place', tileId: id, item: type })) return true;
             }
             return false;
         }
@@ -49,7 +56,7 @@ function simulateBalance(seed, options = {}) {
                 (gameState.tiles[a].object?.level ?? 1) - (gameState.tiles[b].object?.level ?? 1));
             for (const id of ordered) {
                 const object = gameState.tiles[id].object;
-                if (object && upgradeBuilding(id, object.id)) return true;
+                if (object && act({ type: 'upgrade', tileId: id, objectId: object.id })) return true;
             }
             return false;
         }
@@ -67,7 +74,7 @@ function simulateBalance(seed, options = {}) {
         function build() {
             for (const id of walls) {
                 const object = gameState.tiles[id].object;
-                if (object && object.hp <= 12.5 && repairBuilding(id, object.id)) return;
+                if (object && object.hp <= 12.5 && act({ type: 'repair', tileId: id, objectId: object.id })) return;
             }
             const economyEnabled = gameState.level >= (options.economyDelayWave ?? 1);
             if (economyEnabled) {
@@ -82,7 +89,7 @@ function simulateBalance(seed, options = {}) {
             if (gameState.gameEnded) break;
             if (real % (options.collectionInterval ?? 1000) === 0) {
                 for (const tile of gameState.tiles) {
-                    if (['grass', 'stone'].includes(tile.object?.type)) collectResource(tile.id);
+                    if (['grass', 'stone'].includes(tile.object?.type)) act({ type: 'collect', tileId: tile.id });
                 }
             }
             if (real % 1000 === 0) {
@@ -94,7 +101,7 @@ function simulateBalance(seed, options = {}) {
                 }
             }
             const enemy = [...gameState.activeEnemies].sort((a, b) => b.offsetX - a.offsetX)[0];
-            if (enemy && real % (options.clickInterval ?? 250) === 0) { damageEnemy(enemy, 2); hits++; }
+            if (enemy && real % (options.clickInterval ?? 250) === 0) { act({ type: 'hit', enemyId: enemy.id }); hits++; }
             if (gameState.gameEnded) break;
             if (!firstMax && isMaxed()) firstMax = report(real);
             if (!gameState.isInvasionActive && !preparations.some(entry => entry.wave === gameState.level)) preparations.push(report(real));
@@ -104,7 +111,8 @@ function simulateBalance(seed, options = {}) {
             }
         }
         JSON.stringify({ seed, status: scoreState.status, initialResources, preparations, firstMax, finalPreparation, lastPreparation, hits, milestones,
-            end: report(currentRealTime) });
+            end: report(currentRealTime),
+            ...(options.captureReplay ? { replay: { events, endMs: scoreState.activeTimeMs }, summary: getScoreSummary() } : {}) });
     `, context));
 }
 

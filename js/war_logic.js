@@ -1,25 +1,40 @@
 // Geometria w pikselach logicznych, zapisana raz na początku partii.
 const COLLISION_GEOMETRY = Object.freeze({ normal: 120, boss: 160, master: 160, projectile: 45, hitInset: 20, contact: 55 });
 const ENEMY_TYPES = ['normal', 'boss', 'master'];
+const enemiesById = new Map();
+let indexedEnemies = null;
+let indexedEnemyCount = -1;
+function findEnemyById(id) {
+    if (indexedEnemies !== gameState.activeEnemies || indexedEnemyCount !== gameState.activeEnemies.length) {
+        indexedEnemies = gameState.activeEnemies;
+        indexedEnemyCount = indexedEnemies.length;
+        enemiesById.clear();
+        for (const enemy of indexedEnemies) enemiesById.set(enemy.id, enemy);
+    }
+    return enemiesById.get(id);
+}
 
 function handleInvasionStart(now = getGameTime()) {
     if (gameState.gamePaused || gameState.gameEnded || gameState.isInvasionActive) return;
     gameState.isInvasionActive = true;
     gameState.enemiesDefeated = 0;
     const wave = GAME_CONFIG.waves[gameState.level];
-    const queue = [...Array(wave.normal).fill('normal'), ...Array(wave.boss).fill('boss')];
+    const multiplier = getMapDefinition().enemyMultiplier;
+    const queue = [...Array(Math.round(wave.normal * multiplier)).fill('normal'), ...Array(Math.round(wave.boss * multiplier)).fill('boss')];
     // Jawna kolejność losowań, niezależna od implementacji Array.sort().
     for (let i = queue.length - 1; i > 0; i--) {
         const index = Math.floor(gameRandom() * (i + 1));
         [queue[i], queue[index]] = [queue[index], queue[i]];
     }
     const firstBossWave = Object.keys(GAME_CONFIG.waves).find(level => GAME_CONFIG.waves[level].boss > 0);
-    const masterCount = Math.max(0, gameState.level - firstBossWave);
+    const masterCount = Math.round(Math.max(0, gameState.level - firstBossWave) * multiplier);
     for (let i = 0; i < masterCount; i++) {
         queue.splice(Math.floor(gameRandom() * (queue.length + 1)), 0, 'master');
     }
     gameState.totalEnemiesInWave = queue.length;
-    scheduleGameTask('wave', Math.max(500, 3000 - gameState.level * 200), true, { queue, spawned: 0 }, now);
+    const data = { queue, spawned: 0 };
+    if (activeMapId !== 'normal') data.rowOffset = Math.floor(gameRandom() * GAME_CONFIG.rows);
+    scheduleGameTask('wave', Math.max(500, 3000 - gameState.level * 200), true, data, now);
 }
 
 function spawnEnemy(row, type) {
@@ -50,8 +65,11 @@ function damageEnemy(enemy, amount) {
     return true;
 }
 
+const occupiedRows = new Set();
+const projectileEnemyRows = [];
 function updateCannons(now = getGameTime()) {
-    const occupiedRows = new Set(gameState.activeEnemies.map(enemy => enemy.row));
+    occupiedRows.clear();
+    for (const enemy of gameState.activeEnemies) occupiedRows.add(enemy.row);
     for (const tile of gameState.tiles) {
         const cannon = tile.object;
         if (cannon?.type === 'cannon' && occupiedRows.has(tile.row) && now - cannon.lastShot >= 1000) {
@@ -71,33 +89,72 @@ function fireCannon(tile) {
     });
 }
 
-function projectileHitsEnemy(projectile, enemy, tileWidth) {
+function projectileBounds(projectile, tileWidth) {
     // Obrócony kwadrat pocisku dawał prostokąt AABB w getBoundingClientRect().
     const angle = projectile.xOffset * 2 * Math.PI / 180;
     const diameter = projectile.diameter === undefined ? COLLISION_GEOMETRY.projectile : projectile.diameter * tileWidth;
     const halfProjectile = diameter / 2 * (Math.abs(Math.cos(angle)) + Math.abs(Math.sin(angle)));
+    const projectileX = (projectile.column + (projectile.originX ?? 0.5)) * tileWidth + projectile.xOffset;
+    return { left: projectileX - halfProjectile, right: projectileX + halfProjectile };
+}
+
+function projectileHitsEnemy(projectile, enemy, tileWidth, bounds = projectileBounds(projectile, tileWidth)) {
     const halfEnemy = COLLISION_GEOMETRY[enemy.type] / 2;
     const enemyX = (GAME_CONFIG.columns - 0.5) * tileWidth - enemy.offsetX;
-    const projectileX = (projectile.column + (projectile.originX ?? 0.5)) * tileWidth + projectile.xOffset;
-    return projectileX + halfProjectile >= enemyX - halfEnemy + COLLISION_GEOMETRY.hitInset &&
-        projectileX - halfProjectile <= enemyX + halfEnemy;
+    return bounds.right >= enemyX - halfEnemy + COLLISION_GEOMETRY.hitInset && bounds.left <= enemyX + halfEnemy;
 }
 
 function updateProjectiles(delta = 1 / 60) {
     const { columnPitch, projectileLimit } = gameState.geometry;
-    const enemiesByRow = Array.from({ length: GAME_CONFIG.rows }, () => []);
-    for (const enemy of gameState.activeEnemies) enemiesByRow[enemy.row].push(enemy);
+    const { rows, columns, projectileSpeed } = GAME_CONFIG;
+    const enemyOrigin = (columns - 0.5) * columnPitch;
+    const movement = projectileSpeed * delta * 60;
+    const enemiesByRow = projectileEnemyRows;
+    for (let row = 0; row < rows; row++) {
+        const lane = enemiesByRow[row] ??= { enemies: [], left: [], right: [], minLeft: Infinity, maxRight: -Infinity };
+        lane.enemies.length = lane.left.length = lane.right.length = 0;
+        lane.minLeft = Infinity;
+        lane.maxRight = -Infinity;
+    }
+    for (const enemy of gameState.activeEnemies) {
+        const lane = enemiesByRow[enemy.row];
+        const half = COLLISION_GEOMETRY[enemy.type] / 2;
+        const x = enemyOrigin - enemy.offsetX;
+        const left = x - half + COLLISION_GEOMETRY.hitInset;
+        const right = x + half;
+        lane.enemies.push(enemy);
+        lane.left.push(left);
+        lane.right.push(right);
+        if (left < lane.minLeft) lane.minLeft = left;
+        if (right > lane.maxRight) lane.maxRight = right;
+    }
     for (let i = gameState.activeProjectiles.length - 1; i >= 0; i--) {
         const projectile = gameState.activeProjectiles[i];
-        projectile.xOffset += GAME_CONFIG.projectileSpeed * delta * 60;
-        const enemy = enemiesByRow[projectile.row].find(candidate =>
-            candidate.hp > 0 && projectileHitsEnemy(projectile, candidate, columnPitch)
-        );
+        projectile.xOffset += movement;
+        const lane = enemiesByRow[projectile.row];
+        const x = (projectile.column + (projectile.originX ?? 0.5)) * columnPitch + projectile.xOffset;
+        let enemy;
+        if (lane.enemies.length) {
+            const angle = projectile.xOffset * 2 * Math.PI / 180;
+            const diameter = projectile.diameter === undefined ? COLLISION_GEOMETRY.projectile : projectile.diameter * columnPitch;
+            const half = diameter / 2 * (Math.abs(Math.cos(angle)) + Math.abs(Math.sin(angle)));
+            const left = x - half, right = x + half;
+            if (right >= lane.minLeft && left <= lane.maxRight) {
+                // Kolejność kandydatów pozostaje kolejnością spawnu, także przy nakładaniu wrogów.
+                for (let j = 0; j < lane.enemies.length; j++) {
+                    const candidate = lane.enemies[j];
+                    if (candidate.hp > 0 && right >= lane.left[j] && left <= lane.right[j]) {
+                        enemy = candidate;
+                        break;
+                    }
+                }
+            }
+        }
         if (enemy) {
             damageEnemy(enemy, projectile.damage ?? GAME_CONFIG.cannonDamage);
             if (!gameState.isInvasionActive || gameState.gameEnded) return;
         }
-        if (enemy || (projectile.column + (projectile.originX ?? 0.5)) * columnPitch + projectile.xOffset > projectileLimit) {
+        if (enemy || x > projectileLimit) {
             gameState.activeProjectiles.splice(i, 1);
         }
     }
@@ -113,7 +170,7 @@ function stopEnemyAttack(enemy) {
 }
 
 function attackTile(enemyId, tileId, timerId, now) {
-    const enemy = gameState.activeEnemies.find(candidate => candidate.id === enemyId);
+    const enemy = findEnemyById(enemyId);
     const tile = gameState.tiles[tileId];
     if (!gameState.isInvasionActive || !enemy || !tile.object) {
         if (enemy) stopEnemyAttack(enemy);
@@ -134,9 +191,10 @@ function attackTile(enemyId, tileId, timerId, now) {
 function updateGameLoop(delta, now = getGameTime()) {
     if (gameState.gamePaused || gameState.gameEnded || !gameState.isInvasionActive) return;
     const width = gameState.geometry.tileWidth;
+    const columns = GAME_CONFIG.columns;
     const contact = Math.min(COLLISION_GEOMETRY.contact, width / 2);
     for (const enemy of gameState.activeEnemies) {
-        const rowStart = enemy.row * GAME_CONFIG.columns;
+        const rowStart = enemy.row * columns;
         if (enemy.attackTimer !== null) {
             if (gameState.tiles[rowStart + enemy.currentCol].object) continue;
             stopEnemyAttack(enemy);
@@ -144,7 +202,7 @@ function updateGameLoop(delta, now = getGameTime()) {
 
         const speed = enemy.type === 'normal' ? GAME_CONFIG.enemySpeed : GAME_CONFIG.bossSpeed;
         enemy.offsetX += speed * delta * 60;
-        const newCol = GAME_CONFIG.columns - 1 - Math.floor((enemy.offsetX + contact) / width);
+        const newCol = columns - 1 - Math.floor((enemy.offsetX + contact) / width);
         if (newCol < 0) {
             gameOver();
             return;
@@ -153,7 +211,7 @@ function updateGameLoop(delta, now = getGameTime()) {
             const tile = gameState.tiles[rowStart + col];
             if (!tile.object) continue;
             enemy.currentCol = col;
-            enemy.offsetX = Math.max(0, (GAME_CONFIG.columns - 1 - col) * width - contact);
+            enemy.offsetX = Math.max(0, (columns - 1 - col) * width - contact);
             enemy.attackTimer = scheduleGameTask('attack', enemy.type === 'normal' ? 1200 : 2500, true,
                 { enemyId: enemy.id, tileId: tile.id }, now);
             break;

@@ -1,0 +1,757 @@
+{
+  "rulesBefore": "51fdb5052d3656230b00f9d350950a3387ef1aae2aef5e3ac2e8de4b644d1e40",
+  "rulesAfter": "ce52301ba27451d09cf967c34806d0c03415383e6dc7fbba2da426676c23766c",
+  "rows": [
+    {
+      "mapId": "normal",
+      "speed": 0.75,
+      "events": 2462,
+      "status": "won",
+      "totalScore": 10727,
+      "before": {
+        "wallMs": 264.5697,
+        "cpuMs": 344
+      },
+      "after": {
+        "wallMs": 194.67200000000003,
+        "cpuMs": 282
+      }
+    },
+    {
+      "mapId": "normal",
+      "speed": 1,
+      "events": 2135,
+      "status": "won",
+      "totalScore": 10729,
+      "before": {
+        "wallMs": 235.83090000000038,
+        "cpuMs": 250
+      },
+      "after": {
+        "wallMs": 155.78300000000036,
+        "cpuMs": 157
+      }
+    },
+    {
+      "mapId": "normal",
+      "speed": 1.25,
+      "events": 1934,
+      "status": "won",
+      "totalScore": 10746,
+      "before": {
+        "wallMs": 227.82120000000032,
+        "cpuMs": 266
+      },
+      "after": {
+        "wallMs": 178.54889999999978,
+        "cpuMs": 203
+      }
+    },
+    {
+      "mapId": "normal",
+      "speed": 1.5,
+      "events": 1743,
+      "status": "won",
+      "totalScore": 10751,
+      "before": {
+        "wallMs": 212.22620000000006,
+        "cpuMs": 204
+      },
+      "after": {
+        "wallMs": 149.8823000000002,
+        "cpuMs": 156
+      }
+    },
+    {
+      "mapId": "normal",
+      "speed": 1.75,
+      "events": 1673,
+      "status": "won",
+      "totalScore": 10789,
+      "before": {
+        "wallMs": 248.1133000000009,
+        "cpuMs": 250
+      },
+      "after": {
+        "wallMs": 163.47569999999905,
+        "cpuMs": 172
+      }
+    },
+    {
+      "mapId": "normal",
+      "speed": 2,
+      "events": 1576,
+      "status": "won",
+      "totalScore": 10808,
+      "before": {
+        "wallMs": 244.1296000000002,
+        "cpuMs": 250
+      },
+      "after": {
+        "wallMs": 167.00740000000042,
+        "cpuMs": 157
+      }
+    },
+    {
+      "mapId": "normal",
+      "speed": 2.25,
+      "events": 505,
+      "status": "lost",
+      "totalScore": 1886,
+      "before": {
+        "wallMs": 56.4979000000003,
+        "cpuMs": 78
+      },
+      "after": {
+        "wallMs": 30.201600000000326,
+        "cpuMs": 31
+      }
+    },
+    {
+      "mapId": "normal",
+      "speed": 2.5,
+      "events": 658,
+      "status": "lost",
+      "totalScore": 2754,
+      "before": {
+        "wallMs": 80.61080000000038,
+        "cpuMs": 79
+      },
+      "after": {
+        "wallMs": 57.0033999999996,
+        "cpuMs": 62
+      }
+    },
+    {
+      "mapId": "normal",
+      "speed": 2.75,
+      "events": 437,
+      "status": "lost",
+      "totalScore": 1713,
+      "before": {
+        "wallMs": 52.8768,
+        "cpuMs": 62
+      },
+      "after": {
+        "wallMs": 25.080900000000838,
+        "cpuMs": 16
+      }
+    },
+    {
+      "mapId": "normal",
+      "speed": 3,
+      "events": 438,
+      "status": "lost",
+      "totalScore": 1725,
+      "before": {
+        "wallMs": 51.92569999999978,
+        "cpuMs": 47
+      },
+      "after": {
+        "wallMs": 22.916300000000774,
+        "cpuMs": 31
+      }
+    },
+    {
+      "mapId": "large",
+      "speed": 0.75,
+      "events": 3250,
+      "status": "won",
+      "totalScore": 12583,
+      "before": {
+        "wallMs": 315.1251000000011,
+        "cpuMs": 328
+      },
+      "after": {
+        "wallMs": 225.42439999999988,
+        "cpuMs": 218
+      }
+    },
+    {
+      "mapId": "large",
+      "speed": 1,
+      "events": 2796,
+      "status": "won",
+      "totalScore": 12594,
+      "before": {
+        "wallMs": 327.5681999999979,
+        "cpuMs": 328
+      },
+      "after": {
+        "wallMs": 234.65439999999944,
+        "cpuMs": 234
+      }
+    },
+    {
+      "mapId": "large",
+      "speed": 1.25,
+      "events": 2474,
+      "status": "won",
+      "totalScore": 12598,
+      "before": {
+        "wallMs": 339.8423999999977,
+        "cpuMs": 344
+      },
+      "after": {
+        "wallMs": 242.72950000000128,
+        "cpuMs": 250
+      }
+    },
+    {
+      "mapId": "large",
+      "speed": 1.5,
+      "events": 2236,
+      "status": "won",
+      "totalScore": 12613,
+      "before": {
+        "wallMs": 346.9498999999996,
+        "cpuMs": 360
+      },
+      "after": {
+        "wallMs": 277.2044999999998,
+        "cpuMs": 266
+      }
+    },
+    {
+      "mapId": "large",
+      "speed": 1.75,
+      "events": 2060,
+      "status": "won",
+      "totalScore": 12630,
+      "before": {
+        "wallMs": 355.61179999999877,
+        "cpuMs": 359
+      },
+      "after": {
+        "wallMs": 245.40889999999854,
+        "cpuMs": 250
+      }
+    },
+    {
+      "mapId": "large",
+      "speed": 2,
+      "events": 1930,
+      "status": "won",
+      "totalScore": 12664,
+      "before": {
+        "wallMs": 362.1142,
+        "cpuMs": 358
+      },
+      "after": {
+        "wallMs": 247.80019999999786,
+        "cpuMs": 250
+      }
+    },
+    {
+      "mapId": "large",
+      "speed": 2.25,
+      "events": 1835,
+      "status": "won",
+      "totalScore": 12700,
+      "before": {
+        "wallMs": 369.008799999996,
+        "cpuMs": 375
+      },
+      "after": {
+        "wallMs": 256.96889999999985,
+        "cpuMs": 250
+      }
+    },
+    {
+      "mapId": "large",
+      "speed": 2.5,
+      "events": 1684,
+      "status": "won",
+      "totalScore": 12716,
+      "before": {
+        "wallMs": 418.4834000000046,
+        "cpuMs": 437
+      },
+      "after": {
+        "wallMs": 249.89560000000347,
+        "cpuMs": 250
+      }
+    },
+    {
+      "mapId": "large",
+      "speed": 2.75,
+      "events": 582,
+      "status": "lost",
+      "totalScore": 2154,
+      "before": {
+        "wallMs": 71.60459999999875,
+        "cpuMs": 78
+      },
+      "after": {
+        "wallMs": 42.33949999999459,
+        "cpuMs": 46
+      }
+    },
+    {
+      "mapId": "large",
+      "speed": 3,
+      "events": 810,
+      "status": "lost",
+      "totalScore": 3355,
+      "before": {
+        "wallMs": 142.3159999999989,
+        "cpuMs": 141
+      },
+      "after": {
+        "wallMs": 84.49469999999565,
+        "cpuMs": 79
+      }
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 0.75,
+      "events": 3876,
+      "status": "won",
+      "totalScore": 14520,
+      "before": {
+        "wallMs": 426.3067999999985,
+        "cpuMs": 437
+      },
+      "after": {
+        "wallMs": 303.8830999999991,
+        "cpuMs": 297
+      }
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 1,
+      "events": 3335,
+      "status": "won",
+      "totalScore": 14518,
+      "before": {
+        "wallMs": 459.77320000000327,
+        "cpuMs": 454
+      },
+      "after": {
+        "wallMs": 310.107600000003,
+        "cpuMs": 312
+      }
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 1.25,
+      "events": 2941,
+      "status": "won",
+      "totalScore": 14522,
+      "before": {
+        "wallMs": 457.8680999999997,
+        "cpuMs": 469
+      },
+      "after": {
+        "wallMs": 332.96519999999873,
+        "cpuMs": 328
+      }
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 1.5,
+      "events": 2665,
+      "status": "won",
+      "totalScore": 14536,
+      "before": {
+        "wallMs": 510.01840000000084,
+        "cpuMs": 500
+      },
+      "after": {
+        "wallMs": 334.68009999999776,
+        "cpuMs": 344
+      }
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 1.75,
+      "events": 2462,
+      "status": "won",
+      "totalScore": 14555,
+      "before": {
+        "wallMs": 501.46369999999297,
+        "cpuMs": 500
+      },
+      "after": {
+        "wallMs": 348.88559999999416,
+        "cpuMs": 343
+      }
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 2,
+      "events": 2308,
+      "status": "won",
+      "totalScore": 14579,
+      "before": {
+        "wallMs": 503.0449000000008,
+        "cpuMs": 500
+      },
+      "after": {
+        "wallMs": 340.521799999995,
+        "cpuMs": 344
+      }
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 2.25,
+      "events": 2172,
+      "status": "won",
+      "totalScore": 14628,
+      "before": {
+        "wallMs": 515.2789000000048,
+        "cpuMs": 516
+      },
+      "after": {
+        "wallMs": 346.3775000000023,
+        "cpuMs": 344
+      }
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 2.5,
+      "events": 2047,
+      "status": "won",
+      "totalScore": 14634,
+      "before": {
+        "wallMs": 562.9900999999954,
+        "cpuMs": 562
+      },
+      "after": {
+        "wallMs": 359.17170000000624,
+        "cpuMs": 359
+      }
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 2.75,
+      "events": 1960,
+      "status": "won",
+      "totalScore": 14677,
+      "before": {
+        "wallMs": 532.5688000000082,
+        "cpuMs": 532
+      },
+      "after": {
+        "wallMs": 378.7451000000001,
+        "cpuMs": 375
+      }
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 3,
+      "events": 1829,
+      "status": "won",
+      "totalScore": 14631,
+      "before": {
+        "wallMs": 527.3808999999892,
+        "cpuMs": 531
+      },
+      "after": {
+        "wallMs": 352.8168999999907,
+        "cpuMs": 359
+      }
+    },
+    {
+      "mapId": "huge",
+      "speed": 0.75,
+      "events": 4549,
+      "status": "won",
+      "totalScore": 16449,
+      "before": {
+        "wallMs": 550.5320999999967,
+        "cpuMs": 547
+      },
+      "after": {
+        "wallMs": 419.7133000000031,
+        "cpuMs": 421
+      }
+    },
+    {
+      "mapId": "huge",
+      "speed": 1,
+      "events": 3939,
+      "status": "won",
+      "totalScore": 16463,
+      "before": {
+        "wallMs": 607.3990999999951,
+        "cpuMs": 609
+      },
+      "after": {
+        "wallMs": 425.7033999999985,
+        "cpuMs": 437
+      }
+    },
+    {
+      "mapId": "huge",
+      "speed": 1.25,
+      "events": 3492,
+      "status": "won",
+      "totalScore": 16463,
+      "before": {
+        "wallMs": 628.8171000000002,
+        "cpuMs": 625
+      },
+      "after": {
+        "wallMs": 443.8445000000065,
+        "cpuMs": 438
+      }
+    },
+    {
+      "mapId": "huge",
+      "speed": 1.5,
+      "events": 3172,
+      "status": "won",
+      "totalScore": 16480,
+      "before": {
+        "wallMs": 651.2744000000093,
+        "cpuMs": 641
+      },
+      "after": {
+        "wallMs": 472.84560000000056,
+        "cpuMs": 468
+      }
+    },
+    {
+      "mapId": "huge",
+      "speed": 1.75,
+      "events": 2922,
+      "status": "won",
+      "totalScore": 16506,
+      "before": {
+        "wallMs": 661.899900000004,
+        "cpuMs": 672
+      },
+      "after": {
+        "wallMs": 444.5274000000063,
+        "cpuMs": 453
+      }
+    },
+    {
+      "mapId": "huge",
+      "speed": 2,
+      "events": 2726,
+      "status": "won",
+      "totalScore": 16534,
+      "before": {
+        "wallMs": 668.7658999999985,
+        "cpuMs": 672
+      },
+      "after": {
+        "wallMs": 462.33060000000114,
+        "cpuMs": 468
+      }
+    },
+    {
+      "mapId": "huge",
+      "speed": 2.25,
+      "events": 2532,
+      "status": "won",
+      "totalScore": 16540,
+      "before": {
+        "wallMs": 673.9380999999994,
+        "cpuMs": 672
+      },
+      "after": {
+        "wallMs": 461.6391000000003,
+        "cpuMs": 469
+      }
+    },
+    {
+      "mapId": "huge",
+      "speed": 2.5,
+      "events": 890,
+      "status": "lost",
+      "totalScore": 2670,
+      "before": {
+        "wallMs": 146.6481000000058,
+        "cpuMs": 140
+      },
+      "after": {
+        "wallMs": 101.76009999999951,
+        "cpuMs": 94
+      }
+    },
+    {
+      "mapId": "huge",
+      "speed": 2.75,
+      "events": 2261,
+      "status": "won",
+      "totalScore": 16537,
+      "before": {
+        "wallMs": 716.4425999999949,
+        "cpuMs": 704
+      },
+      "after": {
+        "wallMs": 498.90140000000247,
+        "cpuMs": 500
+      }
+    },
+    {
+      "mapId": "huge",
+      "speed": 3,
+      "events": 848,
+      "status": "lost",
+      "totalScore": 2786,
+      "before": {
+        "wallMs": 128.83580000000075,
+        "cpuMs": 125
+      },
+      "after": {
+        "wallMs": 95.33109999999579,
+        "cpuMs": 94
+      }
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 0.75,
+      "events": 5918,
+      "status": "won",
+      "totalScore": 20237,
+      "before": {
+        "wallMs": 944.8657999999996,
+        "cpuMs": 954
+      },
+      "after": {
+        "wallMs": 659.2472000000125,
+        "cpuMs": 656
+      }
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 1,
+      "events": 5124,
+      "status": "won",
+      "totalScore": 20247,
+      "before": {
+        "wallMs": 1072.7421000000031,
+        "cpuMs": 1078
+      },
+      "after": {
+        "wallMs": 708.4660999999905,
+        "cpuMs": 718
+      }
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 1.25,
+      "events": 4586,
+      "status": "won",
+      "totalScore": 20258,
+      "before": {
+        "wallMs": 1128.684500000003,
+        "cpuMs": 1125
+      },
+      "after": {
+        "wallMs": 733.5334000000148,
+        "cpuMs": 735
+      }
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 1.5,
+      "events": 4132,
+      "status": "won",
+      "totalScore": 20258,
+      "before": {
+        "wallMs": 1137.665100000013,
+        "cpuMs": 1125
+      },
+      "after": {
+        "wallMs": 754.9848000000056,
+        "cpuMs": 734
+      }
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 1.75,
+      "events": 3790,
+      "status": "won",
+      "totalScore": 20275,
+      "before": {
+        "wallMs": 1177.6081999999878,
+        "cpuMs": 1171
+      },
+      "after": {
+        "wallMs": 763.7393000000156,
+        "cpuMs": 766
+      }
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 2,
+      "events": 3546,
+      "status": "won",
+      "totalScore": 20300,
+      "before": {
+        "wallMs": 1183.4196999999986,
+        "cpuMs": 1187
+      },
+      "after": {
+        "wallMs": 800.1107999999949,
+        "cpuMs": 797
+      }
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 2.25,
+      "events": 3333,
+      "status": "won",
+      "totalScore": 20304,
+      "before": {
+        "wallMs": 1198.3257000000158,
+        "cpuMs": 1188
+      },
+      "after": {
+        "wallMs": 798.7161999999953,
+        "cpuMs": 781
+      }
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 2.5,
+      "events": 3182,
+      "status": "won",
+      "totalScore": 20321,
+      "before": {
+        "wallMs": 1218.056499999977,
+        "cpuMs": 1218
+      },
+      "after": {
+        "wallMs": 827.0487999999896,
+        "cpuMs": 828
+      }
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 2.75,
+      "events": 3043,
+      "status": "won",
+      "totalScore": 20337,
+      "before": {
+        "wallMs": 1232.9271000000008,
+        "cpuMs": 1250
+      },
+      "after": {
+        "wallMs": 817.8325000000186,
+        "cpuMs": 813
+      }
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 3,
+      "events": 2936,
+      "status": "won",
+      "totalScore": 20362,
+      "before": {
+        "wallMs": 1242.9795999999915,
+        "cpuMs": 1235
+      },
+      "after": {
+        "wallMs": 818.658299999981,
+        "cpuMs": 813
+      }
+    }
+  ],
+  "methodology": "Same complete legal seed-1 replay per map/speed. Median of 3 native Node verifications per version, alternating execution order. No HTTP/DB. All summary fields except runId/finishedAt compared. No scene cheats."
+}

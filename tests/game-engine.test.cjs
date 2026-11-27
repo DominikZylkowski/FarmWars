@@ -424,9 +424,9 @@ test('projekcja DOM po przywróceniu pokazuje model, a dane wizualne nie steruj�
     assert.equal(game.frames.size, 1);
 });
 
-test('formularz końcowy przekazuje do PHP podsumowanie v3 i identyfikator partii', async () => {
+test('formularz końcowy przekazuje rejestr akcji i identyfikator partii', async () => {
     const calls = [];
-    const responses = { session: { csrf: 'token' }, start: { runId: 'server-id' }, result: { saved: true },
+    const responses = { session: { csrf: 'token' }, start: { runId: 'server-id', seed: 42, gameSpeed: 1.5 }, result: { saved: true },
         history: { results: [], nextOffset: null } };
     const game = createGame({ gameSpeed: '1.5' }, {
         location: new URL('http://localhost/farmwars/'),
@@ -436,7 +436,8 @@ test('formularz końcowy przekazuje do PHP podsumowanie v3 i identyfikator parti
             return { ok: true, json: async () => responses[action] };
         }
     });
-    game.start();
+    await game.run('handleStartButton()');
+    game.run('finishTutorial()');
     game.advance(2000);
     game.run('gameOver(); renderGameState();');
     const form = game.document.getElementById('endScreen').querySelector('form');
@@ -449,7 +450,7 @@ test('formularz końcowy przekazuje do PHP podsumowanie v3 i identyfikator parti
     assert.equal(game.summary().schemaVersion, 3);
     assert.equal(game.summary().points.time, 3);
     assert.deepEqual(JSON.parse(result.options.body), {
-        runId: 'server-id', nickname: 'Ogrodnik', summary: game.summary()
+        runId: 'server-id', nickname: 'Ogrodnik', replay: { events: [], endMs: game.summary().activeTimeSeconds * 1000 }
     });
 });
 

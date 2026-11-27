@@ -6,3 +6,15 @@ npm-debug.log
 *.css.map
 .vscode
 .idea
+/.netlify/
+/private-backups/
+/.env
+/.env.*
+!/.env.example
+*.dump
+/server/generated/
+/.wrangler/
+/.dev.vars
+/.dev.vars.*
+/wrangler.deploy.jsonc
+/wrangler.prototype.deploy.jsonc

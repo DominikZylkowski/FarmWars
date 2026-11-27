@@ -6,6 +6,7 @@ let simulatedUntil = 0;
 let gameEpochMs = 0;
 let nextGameTimerId = 0;
 const gameTimers = new Map();
+let nextTimerDue = Infinity;
 
 function getGameTime(now = currentRealTime) {
     return gameElapsedMs + (gameResumedAt === null ? 0 : (now - gameResumedAt) * getEffectiveGameSpeed());
@@ -27,6 +28,7 @@ function changeGameSpeed(speed, now) {
 function scheduleGameTask(type, delay, repeat = false, data = null, from = getGameTime()) {
     const id = ++nextGameTimerId;
     gameTimers.set(id, { type, due: from + delay, interval: repeat ? delay : 0, data });
+    nextTimerDue = Math.min(nextTimerDue, from + delay);
     return id;
 }
 
@@ -35,9 +37,17 @@ function cancelGameTask(id) {
 }
 
 function runGameTimers(now) {
+    if (nextTimerDue > now + 0.000001) return;
+    nextTimerDue = Infinity;
     for (const [id, timer] of gameTimers) {
-        if (timer.due > now + 0.000001) continue;
-        if (timer.interval) timer.due += timer.interval;
+        if (timer.due > now + 0.000001) {
+            nextTimerDue = Math.min(nextTimerDue, timer.due);
+            continue;
+        }
+        if (timer.interval) {
+            timer.due += timer.interval;
+            nextTimerDue = Math.min(nextTimerDue, timer.due);
+        }
         else gameTimers.delete(id);
         switch (timer.type) {
             case 'growth': updateTreeGrowth(now); break;
@@ -48,15 +58,16 @@ function runGameTimers(now) {
                 break;
             case 'grass':
                 if (!gameState.isInvasionActive) {
-                    for (let i = 0; i < GAME_CONFIG.grassPerSpawn; i++) spawnRandomResource('grass');
+                    spawnResourceBatch('grass', GAME_CONFIG.grassPerSpawn);
                 }
                 break;
             case 'stone':
-                if (!gameState.isInvasionActive) spawnRandomResource(timer.type);
+                if (!gameState.isInvasionActive) spawnResourceBatch(timer.type, 1);
                 break;
             case 'wave': {
                 const { queue, spawned } = timer.data;
-                spawnEnemy(Math.floor(gameRandom() * GAME_CONFIG.rows), queue[spawned]);
+                spawnEnemy(activeMapId === 'normal' ? Math.floor(gameRandom() * GAME_CONFIG.rows) :
+                    (spawned + timer.data.rowOffset) % GAME_CONFIG.rows, queue[spawned]);
                 if (++timer.data.spawned >= queue.length) cancelGameTask(id);
                 break;
             }
@@ -73,10 +84,11 @@ function advanceGameTo(now) {
         return;
     }
     const target = getGameTime(now);
+    const effectiveSpeed = getEffectiveGameSpeed();
     while (simulatedUntil + SIMULATION_STEP_MS <= target + 0.000001 && !gameState.gamePaused && !gameState.gameEnded) {
         simulatedUntil += SIMULATION_STEP_MS;
         // Moment zdarzenia wynika z kroku, bez względu na częstotliwość renderowania.
-        currentRealTime = gameResumedAt + (simulatedUntil - gameElapsedMs) / getEffectiveGameSpeed();
+        currentRealTime = gameResumedAt + (simulatedUntil - gameElapsedMs) / effectiveSpeed;
         runGameTimers(simulatedUntil);
         updateGameLoop(SIMULATION_STEP_MS / 1000, simulatedUntil);
     }
@@ -116,7 +128,11 @@ function exportGameState() {
 }
 
 function isSnapshotBoardValid(state) {
-    if (!Array.isArray(state?.tiles) || state.tiles.length !== GAME_CONFIG.rows * GAME_CONFIG.columns ||
+    const mapId = state?.mapId ?? 'normal';
+    const map = Object.hasOwn(MAP_SIZES, mapId) ? MAP_SIZES[mapId] : null;
+    if (!map || (state.mapRows !== undefined && state.mapRows !== map.rows) ||
+        (state.mapColumns !== undefined && state.mapColumns !== map.columns)) return false;
+    if (!Array.isArray(state?.tiles) || state.tiles.length !== map.rows * map.columns ||
         !Array.isArray(state.activeEnemies) || !Array.isArray(state.activeProjectiles) ||
         !Number.isInteger(state.level) || !Object.hasOwn(GAME_CONFIG.waves, state.level)) return false;
 
@@ -127,15 +143,15 @@ function isSnapshotBoardValid(state) {
         return true;
     }
     function inRow(entity) {
-        return Number.isInteger(entity.row) && entity.row >= 0 && entity.row < GAME_CONFIG.rows;
+        return Number.isInteger(entity.row) && entity.row >= 0 && entity.row < map.rows;
     }
     function inColumn(column) {
-        return Number.isInteger(column) && column >= 0 && column < GAME_CONFIG.columns;
+        return Number.isInteger(column) && column >= 0 && column < map.columns;
     }
 
     return state.tiles.every((tile, index) => {
-        if (tile?.id !== index || tile.row !== Math.floor(index / GAME_CONFIG.columns) ||
-            tile.column !== index % GAME_CONFIG.columns) return false;
+        if (tile?.id !== index || tile.row !== Math.floor(index / map.columns) ||
+            tile.column !== index % map.columns) return false;
         const object = tile.object;
         if (object === null) return true;
         if (!hasUniqueId(object) || !Number.isFinite(object.hp)) return false;
@@ -162,17 +178,18 @@ function isSnapshotBoardValid(state) {
                 GAME_CONFIG.cannonDamagePerLevel.includes(projectile.damage))));
 }
 
-function isSnapshotTaskValid(entry) {
+function isSnapshotTaskValid(entry, map = getMapDefinition()) {
     if (!Array.isArray(entry) || !Number.isSafeInteger(entry[0]) || !entry[1]) return false;
     const { type, due, interval, data } = entry[1];
     if (!Number.isFinite(due) || !Number.isFinite(interval) || interval < 0) return false;
     if (type === 'attack') {
         return Number.isSafeInteger(data?.enemyId) && Number.isInteger(data.tileId) &&
-            data.tileId >= 0 && data.tileId < GAME_CONFIG.rows * GAME_CONFIG.columns;
+            data.tileId >= 0 && data.tileId < map.rows * map.columns;
     }
     if (type === 'wave') {
         return Array.isArray(data?.queue) && data.queue.every(enemy => ENEMY_TYPES.includes(enemy)) &&
-            Number.isInteger(data.spawned) && data.spawned >= 0 && data.spawned < data.queue.length;
+            Number.isInteger(data.spawned) && data.spawned >= 0 && data.spawned < data.queue.length &&
+            (map.id === 'normal' || (Number.isInteger(data.rowOffset) && data.rowOffset >= 0 && data.rowOffset < map.rows));
     }
     return ['growth', 'preparation', 'grass', 'stone'].includes(type);
 }
@@ -183,6 +200,7 @@ function restoreGameState(snapshot, now = 0) {
     }
     const copy = JSON.parse(JSON.stringify(snapshot));
     const { state, score, scored, clock, timers } = copy;
+    const map = MAP_SIZES[state?.mapId ?? 'normal'];
     if (!Number.isFinite(now) || !isSnapshotBoardValid(state) ||
         !GAME_CONFIG.gameSpeeds.includes(state.gameSpeed) || !Number.isFinite(state.geometry?.tileWidth) ||
         state.geometry.tileWidth <= 0 || !Number.isFinite(state.geometry.columnPitch) ||
@@ -196,10 +214,18 @@ function restoreGameState(snapshot, now = 0) {
         clock.simulatedUntil < 0 || clock.elapsed + 0.000001 < clock.simulatedUntil || !Number.isFinite(clock.wallTime) ||
         !Number.isSafeInteger(copy.randomState) || copy.randomState < 1 || copy.randomState > 4294967295 ||
         !Number.isSafeInteger(copy.nextEntityId) || !Number.isSafeInteger(copy.nextGameTimerId) ||
-        !timers.every(isSnapshotTaskValid)) {
+        !timers.every(entry => isSnapshotTaskValid(entry, map)) ||
+        (state.resourceSpawnRemainders !== undefined && (!state.resourceSpawnRemainders ||
+            !['grass', 'stone'].every(type => Number.isInteger(state.resourceSpawnRemainders[type]) &&
+                state.resourceSpawnRemainders[type] >= 0 && state.resourceSpawnRemainders[type] < 50)))) {
         throw new TypeError('Nieprawidłowy zapis gry.');
     }
 
+    activeMapId = map.id;
+    state.mapId = map.id;
+    state.mapRows = map.rows;
+    state.mapColumns = map.columns;
+    state.resourceSpawnRemainders ??= { grass: 0, stone: 0 };
     // Older saves stored screen pixels. Keep positions within fields while moving
     // them to the same logical units used by new games on every screen size.
     const oldWidth = state.geometry.tileWidth;
@@ -234,6 +260,10 @@ function restoreGameState(snapshot, now = 0) {
     nextEntityId = copy.nextEntityId;
     nextGameTimerId = copy.nextGameTimerId;
     gameTimers.clear();
-    for (const [id, timer] of timers) gameTimers.set(id, timer);
+    nextTimerDue = Infinity;
+    for (const [id, timer] of timers) {
+        gameTimers.set(id, timer);
+        nextTimerDue = Math.min(nextTimerDue, timer.due);
+    }
     recordGameSpeedChange(getEffectiveGameSpeed());
 }

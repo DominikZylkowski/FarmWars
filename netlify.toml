@@ -1,3 +1,21 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  included_files = ["js/config.js", "js/runtime.js", "js/score.js", "js/game_model.js", "js/war_logic.js"]
+
+[dev]
+  publish = "dist"
+  port = 8888
+
+[[redirects]]
+  from = "/api/ranking"
+  to = "/.netlify/functions/api"
+  status = 200
+  force = true

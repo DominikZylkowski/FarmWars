@@ -1,0 +1,107 @@
+[
+  {
+    "suite": "test",
+    "exitCode": 0,
+    "seconds": 26.9975498,
+    "tail": "✔ 2× skaluje przygotowanie, wzrost, zasoby, spawn, ostrzał i pociski (828.652ms)\r\n✔ suwak aktualizuje opis, przedział, topbar, CSS i zapis preferencji (183.2722ms)\r\n✔ koniec gry zamraża oba czasy i historię, a zapis zachowuje pełne statystyki (212.3231ms)\r\n✔ walidacja odrzuca historię niezgodną z czasem i końcowym mnożnikiem (50.9464ms)\r\n✔ natywny pojedynczy suwak ma skok 0,25 i responsywne style dotyku oraz klawiatury (2.086ms)\r\nℹ tests 90\r\nℹ suites 0\r\nℹ pass 90\r\nℹ fail 0\r\nℹ cancelled 0\r\nℹ skipped 0\r\nℹ todo 0\r\nℹ duration_ms 25210.5643\r\n"
+  },
+  {
+    "suite": "test:balance",
+    "exitCode": 0,
+    "seconds": 19.0254668,
+    "tail": "✔ rozwinięta gospodarka umożliwia pełne ulepszenie przed ostatnią walką (9542.393ms)\r\nℹ Pełny układ przed 10. falą: 10/10; bez przetrzymywania przeciwników.\r\n✔ odkładanie inwestycji w produkcję do 3. fali nadal opóźnia pełny rozwój (8620.7343ms)\r\nℹ Pełny układ przy opóźnionej gospodarce: 10/10.\r\nℹ Mediana czasu pełnego rozwoju: 1256 s przy wczesnych inwestycjach, 1410 s przy opóźnionych.\r\nℹ tests 2\r\nℹ suites 0\r\nℹ pass 2\r\nℹ fail 0\r\nℹ cancelled 0\r\nℹ skipped 0\r\nℹ todo 0\r\nℹ duration_ms 18280.84\r\n"
+  },
+  {
+    "suite": "test:netlify",
+    "exitCode": 0,
+    "seconds": 6.0904908,
+    "tail": "✔ pełna legalna strategia wygrywa 10 fal i jest odtwarzana z identycznym wynikiem (1304.0064ms)\r\n✔ fałszywy wynik, nielegalne akcje i przyspieszenie czasu nie przechodzą weryfikacji (73.5809ms)\r\n✔ prawdziwy rejestr przeglądarki przechodzi replay po pauzie, zmianie szybkości i przeładowaniu (363.9897ms)\r\nFarmWars API: błąd usługi UNKNOWN\r\n✔ PostgreSQL i HTTP: sesje, CSRF, replay, retry, historia, izolacja i awaria (2106.6754ms)\r\nℹ tests 5\r\nℹ suites 0\r\nℹ pass 5\r\nℹ fail 0\r\nℹ cancelled 0\r\nℹ skipped 0\r\nℹ todo 0\r\nℹ duration_ms 4274.2113\r\n"
+  },
+  {
+    "suite": "test:hosting",
+    "exitCode": 0,
+    "seconds": 3.7468282,
+    "tail": "FarmWars API: błąd usługi UNKNOWN\r\n✔ oba adaptery współdzielą PostgreSQL, sesje, CSRF, reguły, wynik i idempotencję (2173.2554ms)\r\n✔ Workers kieruje API przed assets i bezpiecznie obsługuje awarię bazy (2.1846ms)\r\n✔ Hyperdrive: transakcja, rollback i zamknięcie połączenia (1.8538ms)\r\n✔ lokalny emulator Workers serializuje transakcje i zwalnia blokadę po błędzie (126.7423ms)\r\nℹ tests 4\r\nℹ suites 0\r\nℹ pass 4\r\nℹ fail 0\r\nℹ cancelled 0\r\nℹ skipped 0\r\nℹ todo 0\r\nℹ duration_ms 2744.1829\r\n"
+  },
+  {
+    "suite": "test:durable",
+    "exitCode": 0,
+    "seconds": 3.6782395,
+    "tail": "✔ router przekazuje strumień bez parsowania, zachowuje origin/cookie i nadpisuje podszyte IP (43.8321ms)\r\nFarmWars API: błąd usługi UNKNOWN\r\nFarmWars API: błąd usługi UNKNOWN\r\n✔ Durable Object i Netlify: wspólne dane, restart, CSRF, oszustwa, retry, limity i awaria (2349.2269ms)\r\n✔ prototyp ma osobną nazwę, SQLite namespace, brak CPU Paid i brak automatycznej publikacji (4.9796ms)\r\nℹ tests 3\r\nℹ suites 0\r\nℹ pass 3\r\nℹ fail 0\r\nℹ cancelled 0\r\nℹ skipped 0\r\nℹ todo 0\r\nℹ duration_ms 2774.9251\r\n"
+  },
+  {
+    "suite": "test:migration",
+    "exitCode": 0,
+    "seconds": 3.4377255,
+    "tail": "\r\n> test:migration\r\n> node --test tests/migration-audit.test.mjs\r\n\r\n✔ audyt migracji zachowuje źródło i wykrywa zmianę dowolnego rekordu (2385.025ms)\r\nℹ tests 1\r\nℹ suites 0\r\nℹ pass 1\r\nℹ fail 0\r\nℹ cancelled 0\r\nℹ skipped 0\r\nℹ todo 0\r\nℹ duration_ms 2628.9149\r\n"
+  },
+  {
+    "suite": "test:free",
+    "exitCode": 0,
+    "seconds": 0.9883286,
+    "tail": "\r\n✔ konfiguracja Free nie wymaga podwyższonego CPU ani płatnych usług (2.181ms)\r\n✔ Free prowadzi do gry lokalnej i zachowuje pozostałe parametry URL (32.6808ms)\r\n✔ Free nie akceptuje ani nie oznacza niezbadanych wyników jako zweryfikowane (2.4901ms)\r\n✔ szybsza walidacja zachowuje zamknięty schemat i odrzuca pola dziedziczone (0.841ms)\r\nℹ tests 4\r\nℹ suites 0\r\nℹ pass 4\r\nℹ fail 0\r\nℹ cancelled 0\r\nℹ skipped 0\r\nℹ todo 0\r\nℹ duration_ms 161.7384\r\n"
+  },
+  {
+    "suite": "test:durable:http",
+    "exitCode": 0,
+    "seconds": 12.4427402,
+    "tail": "> test:durable:http\r\n> node scripts/build-engine.mjs && node --test tests/durable-http.test.mjs\r\n\r\nFarmWars API: błąd usługi UNKNOWN\r\n✔ workerd: prawdziwy DO, Hyperdrive lokalnie, wygrana, oszustwa, współbieżność i restart (10150.6008ms)\r\nℹ tests 1\r\nℹ suites 0\r\nℹ pass 1\r\nℹ fail 0\r\nℹ cancelled 0\r\nℹ skipped 0\r\nℹ todo 0\r\nℹ duration_ms 11292.1863\r\n"
+  },
+  {
+    "suite": "test:durable:performance",
+    "exitCode": 0,
+    "seconds": 11.2407663,
+    "tail": "{\"scenario\":\"stress\",\"roundtripWallMs\":23.11700000000019,\"result\":{\"sqlite\":1,\"buildings\":50,\"enemies\":77,\"projectiles\":55,\"checkpointBytes\":27003,\"equal\":true}}\r\n{\"scenario\":\"history\",\"roundtripWallMs\":115.05459999999994,\"result\":{\"sqlite\":1,\"entries\":20001,\"checkpointBytes\":1244165}}\r\n{\"scenario\":\"quiet-1h\",\"roundtripWallMs\":49.60789999999997,\"result\":{\"sqlite\":1,\"buildings\":17,\"enemies\":0,\"projectiles\":0,\"activeTimeMs\":3600000}}\r\n{\"scenario\":\"quiet-24h\",\"roundtripWallMs\":867.4191999999998,\"result\":{\"sqlite\":1,\"buildings\":17,\"enemies\":0,\"projectiles\":0,\"activeTimeMs\":86400000}}\r\n✔ lokalny DO: pełna wygrana, 50 budynków/77 przeciwników, checkpointy i 24 h symulacji (2571.3606ms)\r\nℹ tests 1\r\nℹ suites 0\r\nℹ pass 1\r\nℹ fail 0\r\nℹ cancelled 0\r\nℹ skipped 0\r\nℹ todo 0\r\nℹ duration_ms 3220.751\r\n"
+  },
+  {
+    "suite": "test:maps:browser",
+    "exitCode": 1,
+    "seconds": 117.8335337,
+    "tail": "\r\n\r\n> build:engine\r\n> node scripts/build-engine.mjs\r\n\r\n{\"mapId\":\"normal\",\"fps\":85.8969236916724,\"frames\":215,\"elapsedMs\":2502.9999999970196,\"heapPeak\":19864711,\"projectilesPeak\":95,\"enemies\":77,\"buildings\":50,\"mainThreadTaskMs\":1348.76,\"browserCpuMs\":5385.791000000001,\"workingSetBytes\":840699904,\"jsHeapBytes\":15338292,\"replayCpuMs\":47,\"replayWallMs\":24.03359999999884,\"syntheticEngineCpuMs\":47,\"syntheticEngineWallMs\":49.493099999999686,\"projectileLayerPixelEquality\":true}\r\nnode:internal/modules/run_main:107\r\n    triggerUncaughtException(\r\n    ^\r\n\r\n[RangeError: Array buffer allocation failed]\r\n\r\nNode.js v24.14.0\r\n"
+  },
+  {
+    "suite": "test:prototype:remote",
+    "exitCode": 0,
+    "seconds": 1.7798371,
+    "tail": "\r\n> test:prototype:remote\r\n> node scripts/build-engine.mjs && node --test tests/prototype-remote.test.mjs\r\n\r\n﹣ Cloudflare Free QA: rzeczywisty start, upływ czasu, legalny zapis i retry (2.7326ms) # SKIP\r\nℹ tests 1\r\nℹ suites 0\r\nℹ pass 0\r\nℹ fail 0\r\nℹ cancelled 0\r\nℹ skipped 1\r\nℹ todo 0\r\nℹ duration_ms 267.8805\r\n"
+  },
+  {
+    "suite": "check:cloudflare",
+    "exitCode": 0,
+    "seconds": 11.3245393,
+    "tail": "> node scripts/build-engine.mjs\r\n\r\n\r\n ⛅️ wrangler 4.168.0 (update available 4.169.0)\r\n───────────────────────────────────────────────\r\n✨ Read 70 files from the assets directory C:\\Users\\zylko\\Desktop\\Gra w HTML\\dist\r\nTotal Upload: 0.92 KiB / gzip: 0.54 KiB\r\nYour Worker has access to the following bindings:\r\nBinding                                                Resource               \r\nenv.HYPERDRIVE (00000000000000000000000000000000)      Hyperdrive Config      \r\nenv.ASSETS                                             Assets                 \r\n\r\n--dry-run: exiting now.\r\n"
+  },
+  {
+    "suite": "check:cloudflare:prototype",
+    "exitCode": 0,
+    "seconds": 8.9823563,
+    "tail": "\r\n\r\n ⛅️ wrangler 4.168.0 (update available 4.169.0)\r\n───────────────────────────────────────────────\r\n✨ Read 70 files from the assets directory C:\\Users\\zylko\\Desktop\\Gra w HTML\\dist\r\nTotal Upload: 262.90 KiB / gzip: 58.06 KiB\r\nYour Worker has access to the following bindings:\r\nBinding                                                      Resource               \r\nenv.REPLAY_VERIFIERS (ReplayVerifier)                        Durable Object         \r\nenv.HYPERDRIVE (00000000000000000000000000000000)            Hyperdrive Config      \r\nenv.ASSETS                                                   Assets                 \r\n\r\n--dry-run: exiting now.\r\n"
+  },
+  {
+    "suite": "test:maps:browser final (without rejected layer)",
+    "exitCode": 0,
+    "notes": "15 layouts, ranking filter, phones/tablets, console checks passed. Performance from this run is under external load; excluded from paired comparison."
+  },
+  {
+    "suite": "test:maps:http localhost",
+    "exitCode": 0,
+    "pass": 1
+  },
+  {
+    "suite": "test:netlify:http localhost",
+    "exitCode": 0,
+    "pass": 1
+  },
+  {
+    "suite": "test:free:http localhost",
+    "exitCode": 0,
+    "pass": 1
+  },
+  {
+    "suite": "npm test final",
+    "exitCode": 0,
+    "pass": 90,
+    "fail": 0,
+    "durationMs": 69295.0257
+  }
+]

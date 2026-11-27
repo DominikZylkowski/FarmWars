@@ -70,6 +70,9 @@ function validateSpeedStatistics(summary) {
 }
 
 function validateScoreSummary(summary) {
+    const map = getMapDefinition(summary?.mapId ?? 'normal');
+    if ((summary.mapRows !== undefined && summary.mapRows !== map.rows) ||
+        (summary.mapColumns !== undefined && summary.mapColumns !== map.columns)) throw new Error('Nieprawidłowe wymiary mapy.');
     if (!isRecord(summary) || !['won', 'lost'].includes(summary.status) || !isRankingId(summary.runId) ||
         typeof summary.finishedAt !== 'string' || !Number.isFinite(Date.parse(summary.finishedAt)) ||
         new Date(summary.finishedAt).toISOString() !== summary.finishedAt) {
@@ -110,6 +113,7 @@ function validateScoreSummary(summary) {
     // Zamknięta lista pól; nie kopiujemy dowolnych właściwości przekazanych przez wywołującego.
     return JSON.parse(JSON.stringify({
         schemaVersion: summary.schemaVersion, rulesetId: summary.rulesetId,
+        mapId: map.id, mapRows: map.rows, mapColumns: map.columns,
         runId: summary.runId, finishedAt: summary.finishedAt, totalScore: summary.totalScore,
         activeTimeSeconds: summary.activeTimeSeconds, itemsCrafted: summary.itemsCrafted,
         enemiesDefeated: summary.enemiesDefeated, resourcesCollected: summary.resourcesCollected,
@@ -154,8 +158,8 @@ function readRankingData() {
 }
 
 const rankingRepository = {
-    startRun(clientRunId) {
-        return onlineRanking?.register(clientRunId);
+    startRun(clientRunId, gameSpeed = 1, mapId = 'normal') {
+        return onlineRanking?.register(clientRunId, gameSpeed, mapId);
     },
     async getLastNickname() {
         if (onlineRanking) return onlineRanking.getLastNickname();
@@ -185,13 +189,19 @@ const rankingRepository = {
     },
 
     async getHistory() {
-        return onlineRanking ? onlineRanking.getHistory() : readRankingData().results;
+        if (onlineRanking) return onlineRanking.getHistory();
+        return readRankingData().results.map(result => {
+            const map = getMapDefinition(result.mapId ?? 'normal');
+            return { ...result, mapId: map.id, mapRows: map.rows, mapColumns: map.columns };
+        });
     },
 
-    async getLeaderboard() {
+    async getLeaderboard(mapId = activeMapId) {
+        getMapDefinition(mapId);
         const best = new Map();
-        for (const result of await this.getHistory()) {
-            const key = result.validationLevel === 'server_simulated' ? `online:${result.playerId}` : result.playerId;
+        for (const result of await (onlineRanking ? onlineRanking.getHistory(mapId) : this.getHistory())) {
+            if ((result.mapId ?? 'normal') !== mapId) continue;
+            const key = result.playerId;
             const previous = best.get(key);
             if (!previous || result.totalScore > previous.totalScore) best.set(key, result);
         }
@@ -224,16 +234,18 @@ function saveLocalResult(nickname, summary) {
 const onlineRanking = (() => {
     const location = window.location;
     if (!location || !['http:', 'https:'].includes(location.protocol) ||
-        window.document?.head?.querySelector('meta[name="farmwars-local-only"]') ||
-        new URLSearchParams(location.search).get('mode') === 'local') return null;
+        new URL(location.href).searchParams.get('mode') === 'local' ||
+        window.document?.head?.querySelector('meta[name="farmwars-visual-test"]')) return null;
 
     let session;
+    const historyCache = new Map();
     const runs = new Map();
 
-    async function request(action, { body, csrf, offset } = {}) {
-        const url = new URL('./api/index.php', location.href);
+    async function request(action, { body, csrf, offset, mapId } = {}) {
+        const url = new URL('./api/ranking', location.href);
         url.searchParams.set('action', action);
         if (offset !== undefined) url.searchParams.set('offset', offset);
+        if (mapId !== undefined) url.searchParams.set('mapId', mapId);
         const headers = { Accept: 'application/json' };
         if (body !== undefined) headers['Content-Type'] = 'application/json';
         if (csrf) headers['X-CSRF-Token'] = csrf;
@@ -249,7 +261,7 @@ const onlineRanking = (() => {
             });
             data = await response.json();
         } catch {
-            throw new Error('Zapis online jest niedostępny. Spróbuj ponownie lub otwórz grę z ?mode=local.');
+            throw new Error('Zapis online jest niedostępny. Spróbuj ponownie lub otwórz grę z ?mode=local');
         }
         if (!response.ok) throw new Error(data.error || 'Nie udało się wykonać operacji online.');
         return data;
@@ -270,9 +282,9 @@ const onlineRanking = (() => {
         return request(action, { body, csrf });
     }
 
-    function register(clientRunId) {
+    function register(clientRunId, gameSpeed = 1, mapId = 'normal') {
         if (!runs.has(clientRunId)) {
-            runs.set(clientRunId, mutate('start', { clientRunId }).catch(error => {
+            runs.set(clientRunId, mutate('start', { clientRunId, gameSpeed, ...(mapId === 'normal' ? {} : { mapId }) }).catch(error => {
                 runs.delete(clientRunId);
                 throw error;
             }));
@@ -280,15 +292,19 @@ const onlineRanking = (() => {
         return runs.get(clientRunId);
     }
 
-    async function getHistory() {
+    async function getHistory(mapId) {
+        const key = mapId ?? 'all';
+        const cached = historyCache.get(key);
+        if (cached && Date.now() - cached.at < 30000) return cached.results;
         await getSession();
         const results = [];
         let offset = 0;
         do {
-            const page = await request('history', { offset });
+            const page = await request('history', { offset, mapId });
             results.push(...page.results);
             offset = page.nextOffset;
         } while (offset !== null);
+        historyCache.set(key, { results, at: Date.now() });
         return results;
     }
 
@@ -296,13 +312,14 @@ const onlineRanking = (() => {
         register,
         getHistory,
         async getLastNickname() {
-            await getSession();
-            const { results } = await request('history');
+            const results = await getHistory();
             return results[0]?.nickname || '';
         },
         async saveResult(nickname, summary) {
-            const { runId } = await register(summary.runId);
-            return mutate('result', { runId, nickname, summary });
+            const payload = replaySession.payload();
+            const saved = await mutate('result', { ...payload, nickname });
+            historyCache.clear();
+            return saved;
         }
     };
 })();

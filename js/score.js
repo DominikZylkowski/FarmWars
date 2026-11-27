@@ -104,6 +104,9 @@ function getScoreSummary() {
     updateScoreTime(typeof currentRealTime === 'number' ? currentRealTime : performance.now());
     return {
         schemaVersion: 3,
+        mapId: activeMapId,
+        mapRows: GAME_CONFIG.rows,
+        mapColumns: GAME_CONFIG.columns,
         runId: scoreState.runId,
         rulesetId: scoreState.rulesetId,
         finishedAt: scoreState.finishedAt,

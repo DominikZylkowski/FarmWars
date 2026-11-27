@@ -17,12 +17,12 @@ test('adapter HTTP rejestruje partię raz i odczytuje wszystkie strony prywatnej
     const ranking = createAdapter('http://localhost/farmwars/', async (url, options) => {
         const action = url.searchParams.get('action');
         calls.push(action);
-        assert.equal(url.pathname, '/farmwars/api/index.php');
+        assert.equal(url.pathname, '/farmwars/api/ranking');
         assert.equal(options.credentials, 'same-origin');
         if (action === 'session') return { ok: true, json: async () => ({ csrf: 'token' }) };
         if (action === 'start') {
             assert.equal(options.headers['X-CSRF-Token'], 'token');
-            assert.deepEqual(JSON.parse(options.body), { clientRunId: 'client' });
+            assert.deepEqual(JSON.parse(options.body), { clientRunId: 'client', gameSpeed: 1 });
             return { ok: true, json: async () => ({ runId: 'server' }) };
         }
         const offset = Number(url.searchParams.get('offset'));
@@ -44,7 +44,11 @@ test('adapter ponawia połączenie po awarii i pomija API w trybie lokalnym', as
     });
     await assert.rejects(ranking.startRun('client'), /Zapis online jest niedostępny/);
     assert.equal((await ranking.startRun('client')).runId, 'server');
-    for (const url of ['http://localhost/farmwars/?mode=local', 'file:///farmwars/index.html']) {
+    for (const url of [
+        'file:///farmwars/index.html',
+        'http://localhost/farmwars/?mode=local',
+        'https://example.com/?other=1&mode=local#game'
+    ]) {
         const local = createAdapter(url, () => assert.fail('Tryb lokalny wywołał API'));
         assert.equal(local.startRun('client'), undefined);
     }

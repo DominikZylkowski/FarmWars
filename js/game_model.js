@@ -35,9 +35,6 @@ function isTileOccupied(tile, includeEnemies = true) {
 }
 
 function getShopCost(item) {
-    if (typeof serverGame !== 'undefined' && serverGame) {
-        return Object.hasOwn(serverShopItems, item) ? serverShopItems[item] : null;
-    }
     if (!Object.hasOwn(shopItems, item)) return null;
     return GAME_CONFIG.freeLocalPurchases ? {} : shopItems[item];
 }
@@ -134,11 +131,19 @@ function spawnRandomResource(type) {
 }
 
 function spawnInitialResources() {
-    for (let i = 0; i < GAME_CONFIG.baseGrassCount; i++) spawnRandomResource('grass');
-    for (let i = 0; i < GAME_CONFIG.baseStoneCount; i++) spawnRandomResource('stone');
+    for (let i = 0; i < Math.round(GAME_CONFIG.baseGrassCount * getMapDefinition().resourceMultiplier); i++) spawnRandomResource('grass');
+    for (let i = 0; i < Math.round(GAME_CONFIG.baseStoneCount * getMapDefinition().resourceMultiplier); i++) spawnRandomResource('stone');
+}
+
+function spawnResourceBatch(type, baseCount) {
+    const remainders = gameState.resourceSpawnRemainders;
+    const credits = (remainders[type] || 0) + baseCount * GAME_CONFIG.rows * GAME_CONFIG.columns;
+    remainders[type] = credits % 50;
+    for (let i = 0; i < Math.floor(credits / 50); i++) spawnRandomResource(type);
 }
 
 function initializeGameModel(seed, epochMs, preferences = {}) {
+    activeMapId = getMapDefinition(preferences.mapId ?? 'normal').id;
     pendingProduction.wood = 0;
     pendingProduction.stone = 0;
     Object.assign(gameState, createGameState(), {
@@ -156,6 +161,7 @@ function initializeGameModel(seed, epochMs, preferences = {}) {
     seedGameRandom(seed);
     gameEpochMs = epochMs;
     gameState.tiles = createBoardModel();
+    gameState.geometry.projectileLimit = GAME_CONFIG.columns * 100;
     spawnInitialResources();
     scheduleGameTask('growth', 100, true);
     scheduleGameTask('preparation', 1000, true);
@@ -252,7 +258,7 @@ function applyGameAction(action) {
         case 'upgrade': return upgradeBuilding(action.tileId, action.objectId);
         case 'repair': return repairBuilding(action.tileId, action.objectId);
         case 'remove': return removeBuilding(action.tileId);
-        case 'hit': return damageEnemy(gameState.activeEnemies.find(enemy => enemy.id === action.enemyId), 2);
+        case 'hit': return damageEnemy(findEnemyById(action.enemyId), 2);
         default: return false;
     }
 }

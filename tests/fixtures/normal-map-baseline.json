@@ -1,0 +1,2353 @@
+{
+  "samples": [
+    {
+      "seed": 1,
+      "tiles": [
+        {
+          "id": 0,
+          "row": 0,
+          "column": 0,
+          "object": {
+            "id": 1,
+            "type": "grass",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 1,
+          "row": 0,
+          "column": 1,
+          "object": {
+            "id": 8,
+            "type": "stone",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 2,
+          "row": 0,
+          "column": 2,
+          "object": {
+            "id": 13,
+            "type": "stone",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 3,
+          "row": 0,
+          "column": 3,
+          "object": {
+            "id": 16,
+            "type": "stone",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 4,
+          "row": 0,
+          "column": 4,
+          "object": {
+            "id": 17,
+            "type": "stone",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 5,
+          "row": 0,
+          "column": 5,
+          "object": {
+            "id": 10,
+            "type": "stone",
+            "size": 3,
+            "hp": 0
+          }
+        },
+        {
+          "id": 6,
+          "row": 0,
+          "column": 6,
+          "object": null
+        },
+        {
+          "id": 7,
+          "row": 0,
+          "column": 7,
+          "object": {
+            "id": 4,
+            "type": "grass",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 8,
+          "row": 0,
+          "column": 8,
+          "object": null
+        },
+        {
+          "id": 9,
+          "row": 0,
+          "column": 9,
+          "object": null
+        },
+        {
+          "id": 10,
+          "row": 1,
+          "column": 0,
+          "object": null
+        },
+        {
+          "id": 11,
+          "row": 1,
+          "column": 1,
+          "object": {
+            "id": 9,
+            "type": "stone",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 12,
+          "row": 1,
+          "column": 2,
+          "object": null
+        },
+        {
+          "id": 13,
+          "row": 1,
+          "column": 3,
+          "object": null
+        },
+        {
+          "id": 14,
+          "row": 1,
+          "column": 4,
+          "object": {
+            "id": 15,
+            "type": "stone",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 15,
+          "row": 1,
+          "column": 5,
+          "object": null
+        },
+        {
+          "id": 16,
+          "row": 1,
+          "column": 6,
+          "object": null
+        },
+        {
+          "id": 17,
+          "row": 1,
+          "column": 7,
+          "object": {
+            "id": 12,
+            "type": "stone",
+            "size": 3,
+            "hp": 0
+          }
+        },
+        {
+          "id": 18,
+          "row": 1,
+          "column": 8,
+          "object": null
+        },
+        {
+          "id": 19,
+          "row": 1,
+          "column": 9,
+          "object": null
+        },
+        {
+          "id": 20,
+          "row": 2,
+          "column": 0,
+          "object": null
+        },
+        {
+          "id": 21,
+          "row": 2,
+          "column": 1,
+          "object": null
+        },
+        {
+          "id": 22,
+          "row": 2,
+          "column": 2,
+          "object": null
+        },
+        {
+          "id": 23,
+          "row": 2,
+          "column": 3,
+          "object": {
+            "id": 5,
+            "type": "grass",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 24,
+          "row": 2,
+          "column": 4,
+          "object": null
+        },
+        {
+          "id": 25,
+          "row": 2,
+          "column": 5,
+          "object": null
+        },
+        {
+          "id": 26,
+          "row": 2,
+          "column": 6,
+          "object": null
+        },
+        {
+          "id": 27,
+          "row": 2,
+          "column": 7,
+          "object": {
+            "id": 3,
+            "type": "grass",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 28,
+          "row": 2,
+          "column": 8,
+          "object": null
+        },
+        {
+          "id": 29,
+          "row": 2,
+          "column": 9,
+          "object": {
+            "id": 11,
+            "type": "stone",
+            "size": 3,
+            "hp": 0
+          }
+        },
+        {
+          "id": 30,
+          "row": 3,
+          "column": 0,
+          "object": null
+        },
+        {
+          "id": 31,
+          "row": 3,
+          "column": 1,
+          "object": {
+            "id": 2,
+            "type": "grass",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 32,
+          "row": 3,
+          "column": 2,
+          "object": {
+            "id": 6,
+            "type": "grass",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 33,
+          "row": 3,
+          "column": 3,
+          "object": {
+            "id": 14,
+            "type": "stone",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 34,
+          "row": 3,
+          "column": 4,
+          "object": null
+        },
+        {
+          "id": 35,
+          "row": 3,
+          "column": 5,
+          "object": null
+        },
+        {
+          "id": 36,
+          "row": 3,
+          "column": 6,
+          "object": null
+        },
+        {
+          "id": 37,
+          "row": 3,
+          "column": 7,
+          "object": {
+            "id": 7,
+            "type": "stone",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 38,
+          "row": 3,
+          "column": 8,
+          "object": null
+        },
+        {
+          "id": 39,
+          "row": 3,
+          "column": 9,
+          "object": null
+        },
+        {
+          "id": 40,
+          "row": 4,
+          "column": 0,
+          "object": null
+        },
+        {
+          "id": 41,
+          "row": 4,
+          "column": 1,
+          "object": null
+        },
+        {
+          "id": 42,
+          "row": 4,
+          "column": 2,
+          "object": null
+        },
+        {
+          "id": 43,
+          "row": 4,
+          "column": 3,
+          "object": null
+        },
+        {
+          "id": 44,
+          "row": 4,
+          "column": 4,
+          "object": null
+        },
+        {
+          "id": 45,
+          "row": 4,
+          "column": 5,
+          "object": null
+        },
+        {
+          "id": 46,
+          "row": 4,
+          "column": 6,
+          "object": null
+        },
+        {
+          "id": 47,
+          "row": 4,
+          "column": 7,
+          "object": null
+        },
+        {
+          "id": 48,
+          "row": 4,
+          "column": 8,
+          "object": null
+        },
+        {
+          "id": 49,
+          "row": 4,
+          "column": 9,
+          "object": null
+        }
+      ],
+      "randomState": 2889104680,
+      "waves": [
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "boss",
+          "master",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "boss",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "master",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "boss"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "master",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "boss",
+          "master",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "boss",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "master",
+          "boss",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "boss",
+          "master",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "boss",
+          "master",
+          "boss",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "master",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "master",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "boss",
+          "master",
+          "normal",
+          "boss",
+          "normal",
+          "master",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal"
+        ]
+      ]
+    },
+    {
+      "seed": 42,
+      "tiles": [
+        {
+          "id": 0,
+          "row": 0,
+          "column": 0,
+          "object": {
+            "id": 1,
+            "type": "grass",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 1,
+          "row": 0,
+          "column": 1,
+          "object": null
+        },
+        {
+          "id": 2,
+          "row": 0,
+          "column": 2,
+          "object": null
+        },
+        {
+          "id": 3,
+          "row": 0,
+          "column": 3,
+          "object": null
+        },
+        {
+          "id": 4,
+          "row": 0,
+          "column": 4,
+          "object": null
+        },
+        {
+          "id": 5,
+          "row": 0,
+          "column": 5,
+          "object": null
+        },
+        {
+          "id": 6,
+          "row": 0,
+          "column": 6,
+          "object": {
+            "id": 2,
+            "type": "grass",
+            "size": 3,
+            "hp": 0
+          }
+        },
+        {
+          "id": 7,
+          "row": 0,
+          "column": 7,
+          "object": {
+            "id": 9,
+            "type": "stone",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 8,
+          "row": 0,
+          "column": 8,
+          "object": {
+            "id": 16,
+            "type": "stone",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 9,
+          "row": 0,
+          "column": 9,
+          "object": null
+        },
+        {
+          "id": 10,
+          "row": 1,
+          "column": 0,
+          "object": null
+        },
+        {
+          "id": 11,
+          "row": 1,
+          "column": 1,
+          "object": null
+        },
+        {
+          "id": 12,
+          "row": 1,
+          "column": 2,
+          "object": null
+        },
+        {
+          "id": 13,
+          "row": 1,
+          "column": 3,
+          "object": null
+        },
+        {
+          "id": 14,
+          "row": 1,
+          "column": 4,
+          "object": null
+        },
+        {
+          "id": 15,
+          "row": 1,
+          "column": 5,
+          "object": null
+        },
+        {
+          "id": 16,
+          "row": 1,
+          "column": 6,
+          "object": null
+        },
+        {
+          "id": 17,
+          "row": 1,
+          "column": 7,
+          "object": null
+        },
+        {
+          "id": 18,
+          "row": 1,
+          "column": 8,
+          "object": null
+        },
+        {
+          "id": 19,
+          "row": 1,
+          "column": 9,
+          "object": null
+        },
+        {
+          "id": 20,
+          "row": 2,
+          "column": 0,
+          "object": {
+            "id": 13,
+            "type": "stone",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 21,
+          "row": 2,
+          "column": 1,
+          "object": {
+            "id": 8,
+            "type": "stone",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 22,
+          "row": 2,
+          "column": 2,
+          "object": null
+        },
+        {
+          "id": 23,
+          "row": 2,
+          "column": 3,
+          "object": null
+        },
+        {
+          "id": 24,
+          "row": 2,
+          "column": 4,
+          "object": null
+        },
+        {
+          "id": 25,
+          "row": 2,
+          "column": 5,
+          "object": {
+            "id": 12,
+            "type": "stone",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 26,
+          "row": 2,
+          "column": 6,
+          "object": {
+            "id": 15,
+            "type": "stone",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 27,
+          "row": 2,
+          "column": 7,
+          "object": null
+        },
+        {
+          "id": 28,
+          "row": 2,
+          "column": 8,
+          "object": null
+        },
+        {
+          "id": 29,
+          "row": 2,
+          "column": 9,
+          "object": null
+        },
+        {
+          "id": 30,
+          "row": 3,
+          "column": 0,
+          "object": null
+        },
+        {
+          "id": 31,
+          "row": 3,
+          "column": 1,
+          "object": null
+        },
+        {
+          "id": 32,
+          "row": 3,
+          "column": 2,
+          "object": null
+        },
+        {
+          "id": 33,
+          "row": 3,
+          "column": 3,
+          "object": {
+            "id": 6,
+            "type": "grass",
+            "size": 3,
+            "hp": 0
+          }
+        },
+        {
+          "id": 34,
+          "row": 3,
+          "column": 4,
+          "object": {
+            "id": 7,
+            "type": "stone",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 35,
+          "row": 3,
+          "column": 5,
+          "object": {
+            "id": 5,
+            "type": "grass",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 36,
+          "row": 3,
+          "column": 6,
+          "object": {
+            "id": 14,
+            "type": "stone",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 37,
+          "row": 3,
+          "column": 7,
+          "object": {
+            "id": 11,
+            "type": "stone",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 38,
+          "row": 3,
+          "column": 8,
+          "object": null
+        },
+        {
+          "id": 39,
+          "row": 3,
+          "column": 9,
+          "object": null
+        },
+        {
+          "id": 40,
+          "row": 4,
+          "column": 0,
+          "object": {
+            "id": 10,
+            "type": "stone",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 41,
+          "row": 4,
+          "column": 1,
+          "object": null
+        },
+        {
+          "id": 42,
+          "row": 4,
+          "column": 2,
+          "object": {
+            "id": 4,
+            "type": "grass",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 43,
+          "row": 4,
+          "column": 3,
+          "object": null
+        },
+        {
+          "id": 44,
+          "row": 4,
+          "column": 4,
+          "object": {
+            "id": 3,
+            "type": "grass",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 45,
+          "row": 4,
+          "column": 5,
+          "object": null
+        },
+        {
+          "id": 46,
+          "row": 4,
+          "column": 6,
+          "object": null
+        },
+        {
+          "id": 47,
+          "row": 4,
+          "column": 7,
+          "object": {
+            "id": 17,
+            "type": "stone",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 48,
+          "row": 4,
+          "column": 8,
+          "object": null
+        },
+        {
+          "id": 49,
+          "row": 4,
+          "column": 9,
+          "object": null
+        }
+      ],
+      "randomState": 1510144494,
+      "waves": [
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "master",
+          "normal",
+          "master",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master"
+        ],
+        [
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "boss",
+          "master",
+          "master",
+          "normal",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "boss",
+          "boss",
+          "master",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "boss"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "master",
+          "normal",
+          "boss",
+          "master",
+          "boss",
+          "normal",
+          "normal",
+          "master",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "boss",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal"
+        ]
+      ]
+    },
+    {
+      "seed": 12345,
+      "tiles": [
+        {
+          "id": 0,
+          "row": 0,
+          "column": 0,
+          "object": null
+        },
+        {
+          "id": 1,
+          "row": 0,
+          "column": 1,
+          "object": {
+            "id": 9,
+            "type": "stone",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 2,
+          "row": 0,
+          "column": 2,
+          "object": null
+        },
+        {
+          "id": 3,
+          "row": 0,
+          "column": 3,
+          "object": null
+        },
+        {
+          "id": 4,
+          "row": 0,
+          "column": 4,
+          "object": {
+            "id": 11,
+            "type": "stone",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 5,
+          "row": 0,
+          "column": 5,
+          "object": {
+            "id": 10,
+            "type": "stone",
+            "size": 3,
+            "hp": 0
+          }
+        },
+        {
+          "id": 6,
+          "row": 0,
+          "column": 6,
+          "object": null
+        },
+        {
+          "id": 7,
+          "row": 0,
+          "column": 7,
+          "object": {
+            "id": 6,
+            "type": "grass",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 8,
+          "row": 0,
+          "column": 8,
+          "object": {
+            "id": 3,
+            "type": "grass",
+            "size": 3,
+            "hp": 0
+          }
+        },
+        {
+          "id": 9,
+          "row": 0,
+          "column": 9,
+          "object": null
+        },
+        {
+          "id": 10,
+          "row": 1,
+          "column": 0,
+          "object": null
+        },
+        {
+          "id": 11,
+          "row": 1,
+          "column": 1,
+          "object": {
+            "id": 14,
+            "type": "stone",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 12,
+          "row": 1,
+          "column": 2,
+          "object": null
+        },
+        {
+          "id": 13,
+          "row": 1,
+          "column": 3,
+          "object": null
+        },
+        {
+          "id": 14,
+          "row": 1,
+          "column": 4,
+          "object": null
+        },
+        {
+          "id": 15,
+          "row": 1,
+          "column": 5,
+          "object": {
+            "id": 7,
+            "type": "stone",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 16,
+          "row": 1,
+          "column": 6,
+          "object": null
+        },
+        {
+          "id": 17,
+          "row": 1,
+          "column": 7,
+          "object": null
+        },
+        {
+          "id": 18,
+          "row": 1,
+          "column": 8,
+          "object": null
+        },
+        {
+          "id": 19,
+          "row": 1,
+          "column": 9,
+          "object": null
+        },
+        {
+          "id": 20,
+          "row": 2,
+          "column": 0,
+          "object": null
+        },
+        {
+          "id": 21,
+          "row": 2,
+          "column": 1,
+          "object": null
+        },
+        {
+          "id": 22,
+          "row": 2,
+          "column": 2,
+          "object": {
+            "id": 12,
+            "type": "stone",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 23,
+          "row": 2,
+          "column": 3,
+          "object": null
+        },
+        {
+          "id": 24,
+          "row": 2,
+          "column": 4,
+          "object": null
+        },
+        {
+          "id": 25,
+          "row": 2,
+          "column": 5,
+          "object": {
+            "id": 16,
+            "type": "stone",
+            "size": 3,
+            "hp": 0
+          }
+        },
+        {
+          "id": 26,
+          "row": 2,
+          "column": 6,
+          "object": {
+            "id": 5,
+            "type": "grass",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 27,
+          "row": 2,
+          "column": 7,
+          "object": null
+        },
+        {
+          "id": 28,
+          "row": 2,
+          "column": 8,
+          "object": null
+        },
+        {
+          "id": 29,
+          "row": 2,
+          "column": 9,
+          "object": null
+        },
+        {
+          "id": 30,
+          "row": 3,
+          "column": 0,
+          "object": null
+        },
+        {
+          "id": 31,
+          "row": 3,
+          "column": 1,
+          "object": null
+        },
+        {
+          "id": 32,
+          "row": 3,
+          "column": 2,
+          "object": {
+            "id": 2,
+            "type": "grass",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 33,
+          "row": 3,
+          "column": 3,
+          "object": {
+            "id": 8,
+            "type": "stone",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 34,
+          "row": 3,
+          "column": 4,
+          "object": null
+        },
+        {
+          "id": 35,
+          "row": 3,
+          "column": 5,
+          "object": null
+        },
+        {
+          "id": 36,
+          "row": 3,
+          "column": 6,
+          "object": {
+            "id": 13,
+            "type": "stone",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 37,
+          "row": 3,
+          "column": 7,
+          "object": null
+        },
+        {
+          "id": 38,
+          "row": 3,
+          "column": 8,
+          "object": {
+            "id": 1,
+            "type": "grass",
+            "size": 2,
+            "hp": 0
+          }
+        },
+        {
+          "id": 39,
+          "row": 3,
+          "column": 9,
+          "object": {
+            "id": 15,
+            "type": "stone",
+            "size": 1,
+            "hp": 0
+          }
+        },
+        {
+          "id": 40,
+          "row": 4,
+          "column": 0,
+          "object": null
+        },
+        {
+          "id": 41,
+          "row": 4,
+          "column": 1,
+          "object": null
+        },
+        {
+          "id": 42,
+          "row": 4,
+          "column": 2,
+          "object": null
+        },
+        {
+          "id": 43,
+          "row": 4,
+          "column": 3,
+          "object": null
+        },
+        {
+          "id": 44,
+          "row": 4,
+          "column": 4,
+          "object": null
+        },
+        {
+          "id": 45,
+          "row": 4,
+          "column": 5,
+          "object": null
+        },
+        {
+          "id": 46,
+          "row": 4,
+          "column": 6,
+          "object": null
+        },
+        {
+          "id": 47,
+          "row": 4,
+          "column": 7,
+          "object": null
+        },
+        {
+          "id": 48,
+          "row": 4,
+          "column": 8,
+          "object": {
+            "id": 17,
+            "type": "stone",
+            "size": 3,
+            "hp": 0
+          }
+        },
+        {
+          "id": 49,
+          "row": 4,
+          "column": 9,
+          "object": {
+            "id": 4,
+            "type": "grass",
+            "size": 3,
+            "hp": 0
+          }
+        }
+      ],
+      "randomState": 3582651938,
+      "waves": [
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal"
+        ],
+        [
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "master",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "boss",
+          "master",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "boss",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "master",
+          "master",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        [
+          "normal",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "master",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "master",
+          "master",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "boss"
+        ],
+        [
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "master",
+          "boss",
+          "normal",
+          "boss",
+          "boss",
+          "boss",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "master",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "master",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "boss",
+          "master",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "boss",
+          "normal",
+          "normal",
+          "master",
+          "boss",
+          "boss",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ]
+      ]
+    }
+  ],
+  "win": {
+    "status": "won",
+    "totalScore": 10729,
+    "points": {
+      "time": 1784,
+      "items": 200,
+      "enemies": 8685,
+      "resources": 60
+    },
+    "endMs": 1622554.5454545454,
+    "replayHash": "51db958a5b78d39ac181afde1ff5f557e02daf2a3be28399b6df09c536d021f4"
+  }
+}

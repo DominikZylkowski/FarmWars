@@ -1,0 +1,61 @@
+import { executeReplay, rulesVersion, mapDefinitions } from './generated/game-runtime.mjs';
+export { rulesVersion };
+export function serverMap(id = 'normal') {
+    const map = mapDefinitions.find(entry => entry.id === id);
+    if (!map) throw new ApiError(400, 'Nieznana wielkość mapy.');
+    return map;
+}
+export class ApiError extends Error {
+    constructor(status, message, code = 'BAD_REQUEST') {
+        super(message);
+        Object.assign(this, { status, code });
+    }
+}
+
+export function validateReplay(replay, mapId = 'normal') {
+    const map = serverMap(mapId);
+    if (!replay || !Array.isArray(replay.events) || replay.events.length > 20000 ||
+        !Number.isFinite(replay.endMs) || replay.endMs < 0 || replay.endMs > 86400000) {
+        throw new ApiError(400, 'Nieprawidłowy zapis akcji.');
+    }
+    const keys = { collect: ['tileId'], place: ['tileId', 'item'], upgrade: ['tileId', 'objectId'],
+        repair: ['tileId', 'objectId'], remove: ['tileId'], hit: ['enemyId'], speed: ['speed'], secret: [] };
+    let previous = 0;
+    for (const event of replay.events) {
+        if (!event || typeof event.type !== 'string' || !Object.hasOwn(keys, event.type) ||
+            !Object.hasOwn(event, 'at') || !Object.hasOwn(event, 'type') ||
+            !Number.isFinite(event.at) || event.at < previous || event.at > replay.endMs ||
+            Object.keys(event).length !== keys[event.type].length + 2 ||
+            !keys[event.type].every(key => Object.hasOwn(event, key))) {
+            throw new ApiError(400, 'Nieprawidłowa kolejność lub struktura akcji.');
+        }
+        previous = event.at;
+        for (const key of keys[event.type]) {
+            const value = event[key];
+            const valid = key === 'item' ? ['seedling', 'cannon', 'woodFence', 'stoneWall', 'quarry'].includes(value)
+                : key === 'speed' ? [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3].includes(value)
+                    : Number.isSafeInteger(value) && value >= (key === 'tileId' ? 0 : 1) && (key !== 'tileId' || value < map.rows * map.columns);
+            if (!valid) throw new ApiError(400, 'Nieprawidłowy argument akcji.');
+        }
+    }
+}
+
+export function replayResult(run, replay, now = Date.now()) {
+    const map = serverMap(run.map_id ?? 'normal');
+    validateReplay(replay, map.id);
+    const legacyNormal = map.id === 'normal' && run.rules_version === 'f0b6f7d7ddd242dba3afdc4b38bc19c3cada813e11df6055b5c7f75f2664c507';
+    // Równoważność tej konkretnej wersji potwierdzają snapshoty 5 × 10 i pełne replay.
+    const optimizedCompatible = run.rules_version === '51fdb5052d3656230b00f9d350950a3387ef1aae2aef5e3ac2e8de4b644d1e40';
+    if (run.rules_version !== rulesVersion && !legacyNormal && !optimizedCompatible) throw new ApiError(409, 'Reguły tej partii są już nieaktualne. Rozpocznij nową grę.', 'RULES_CHANGED');
+    if (replay.endMs > now - new Date(run.created_at).getTime() + 1000) throw new ApiError(422, 'Czas gry przekracza czas od rozpoczęcia partii.', 'INVALID_REPLAY');
+    let result;
+    try {
+        result = executeReplay(Number(run.seed), Number(run.initial_speed), run.client_run_id, replay, map.id);
+    } catch {
+        throw new ApiError(422, 'Nie udało się zweryfikować przebiegu partii.', 'INVALID_REPLAY');
+    }
+    if (!result) throw new ApiError(422, 'Akcje nie prowadzą do zakończonej rozgrywki.', 'INVALID_REPLAY');
+    const summary = JSON.parse(result);
+    summary.finishedAt = new Date(now).toISOString();
+    return summary;
+}

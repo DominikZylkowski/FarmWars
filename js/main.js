@@ -7,7 +7,73 @@ function updateAppScale() {
 }
 
 function isMobileInterface() {
-    return window.matchMedia?.('(any-pointer: coarse)').matches ?? false;
+    const device = typeof navigator === 'undefined' ? {} : navigator;
+    return /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(device.userAgent || '') ||
+        (/Macintosh/i.test(device.userAgent || '') && device.maxTouchPoints > 1) ||
+        (window.matchMedia?.('(any-pointer: coarse)').matches ?? false);
+}
+
+function isMapMobileDevice() {
+    const device = typeof navigator === 'undefined' ? {} : navigator;
+    return device.userAgentData?.mobile === true || /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(device.userAgent || '') ||
+        (/Macintosh/i.test(device.userAgent || '') && device.maxTouchPoints > 1) ||
+        ((window.matchMedia?.('(any-pointer: coarse)').matches ?? false) &&
+            !(window.matchMedia?.('(any-pointer: fine)').matches ?? false));
+}
+let mapPreparationPending = false;
+function getPreferredMapId() {
+    const stored = safeGetStoredValue('farmwarsMapId');
+    return !isMapMobileDevice() && Object.hasOwn(MAP_SIZES, stored) ? stored : 'normal';
+}
+
+function selectMapSize(id) {
+    if (gameState.gameStarted || mapPreparationPending || (isMapMobileDevice() && id !== 'normal')) return false;
+    getMapDefinition(id);
+    replaySession.clearPrepared();
+    safeSetStoredValue('farmwarsMapId', id);
+    initializeGameModel(Math.floor(Math.random() * 4294967296), Date.now() - performance.now(), {
+        mapId: id, gameSpeed: gameState.gameSpeed
+    });
+    renderBoard();
+    fitBoardToViewport();
+    renderGameState();
+    syncMapChoiceUI();
+    return true;
+}
+
+function syncMapChoiceUI() {
+    const choices = document.getElementById('mapChoices');
+    if (!choices) return;
+    choices.classList.toggle('map-choices--mobile', isMapMobileDevice());
+    for (const button of choices.children) {
+        button.disabled = gameState.gameStarted || mapPreparationPending || (isMapMobileDevice() && button.dataset.mapId !== 'normal');
+        button.setAttribute('aria-pressed', String(button.dataset.mapId === activeMapId));
+    }
+    const notice = document.getElementById('mapMobileNotice');
+    if (notice) notice.hidden = !isMapMobileDevice();
+}
+
+function mountMapChoices() {
+    const choices = document.getElementById('mapChoices');
+    if (!choices) return;
+    choices.replaceChildren();
+    for (const map of Object.values(MAP_SIZES)) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'map-choice';
+        button.dataset.mapId = map.id;
+        const preview = document.createElement('span');
+        preview.className = 'map-choice__preview';
+        preview.style.setProperty('--map-columns', map.columns);
+        preview.style.setProperty('--map-rows', map.rows);
+        preview.setAttribute('aria-hidden', 'true');
+        const label = document.createElement('span');
+        label.textContent = `${map.name} · ${map.rows} × ${map.columns} · ${map.rows * map.columns} pól`;
+        button.append(preview, label);
+        button.onclick = () => selectMapSize(map.id);
+        choices.appendChild(button);
+    }
+    syncMapChoiceUI();
 }
 
 function syncFullscreenButton() {
@@ -62,6 +128,8 @@ function isPortraitBlocked() {
 }
 
 function syncDeviceLayout() {
+    if (isMapMobileDevice() && !gameState.gameStarted && !mapPreparationPending && activeMapId !== 'normal') selectMapSize('normal');
+    syncMapChoiceUI();
     const viewport = window.visualViewport;
     const viewportStyle = document.documentElement?.style;
     viewportStyle?.setProperty('--viewport-height', `${viewport?.height ?? window.innerHeight}px`);
@@ -114,12 +182,14 @@ let removingBuilding = false;
 let draggedItem = null;
 let selectedBuilding = null;
 const SHOP_SHORTCUTS = ['cannon', 'seedling', 'woodFence', 'stoneWall', 'quarry'];
-const LOCAL_GAME_SAVE_KEY = 'farmwarsLocalGame';
+const LOCAL_GAME_SAVE_KEY = 'farmwarsGameV2';
 let nextLocalSaveAt = 0;
 
 function saveLocalGame() {
-    if (serverGame || !gameState.gameStarted) return;
-    safeSetStoredValue(LOCAL_GAME_SAVE_KEY, gameState.gameEnded ? '' : JSON.stringify(exportGameState()));
+    if (!gameState.gameStarted) return;
+    const snapshot = exportGameState();
+    snapshot.verification = replaySession.export();
+    safeSetStoredValue(LOCAL_GAME_SAVE_KEY, gameState.gameEnded ? '' : JSON.stringify(snapshot));
     nextLocalSaveAt = performance.now() + 5000;
 }
 
@@ -147,9 +217,16 @@ function offerLocalGameResume() {
     showSavedGameChoice(() => {
         try {
             const snapshot = JSON.parse(saved);
+            if (isMapMobileDevice() && (snapshot.state?.mapId ?? 'normal') !== 'normal') {
+                const status = document.getElementById('fullscreenStatus');
+                if (status) status.textContent = 'Ten zapis większej mapy można wznowić na komputerze. Zapis został zachowany.';
+                offerLocalGameResume();
+                return;
+            }
             if (!snapshot.state.gameStarted || snapshot.state.gameEnded) throw new TypeError();
             snapshot.state.gamePaused = true;
             restoreGameView(snapshot);
+            replaySession.restore(snapshot.verification);
         } catch {
             safeSetStoredValue(LOCAL_GAME_SAVE_KEY, '');
             handleStartButton();
@@ -172,7 +249,6 @@ function scheduleAppScaleUpdate() {
 
 function setGamePaused(shouldPause, options = {}) {
     if (!shouldPause && (isPortraitBlocked() || document.body?.classList?.contains('fullscreen-entry'))) return;
-    if (serverGame) return serverGame.pause(shouldPause);
     if (gameState.gameEnded) return;
     if (!shouldPause && (!gameState.gameStarted || gameState.tutorialVisible || document.hidden)) return;
     if (gameState.gamePaused === shouldPause) return;
@@ -234,11 +310,11 @@ window.addEventListener('scroll', positionBuildingUpgrade, { capture: true, pass
 window.visualViewport?.addEventListener('resize', scheduleAppScaleUpdate);
 window.visualViewport?.addEventListener('scroll', positionBuildingUpgrade);
 document.addEventListener('visibilitychange', () => {
-    if (!serverGame && document.hidden && gameState.gameStarted && !gameState.gamePaused) setGamePaused(true);
+    if (document.hidden && gameState.gameStarted && !gameState.gamePaused) setGamePaused(true);
     if (document.hidden) saveLocalGame();
 });
 window.addEventListener('pagehide', () => {
-    if (!serverGame && gameState.gameStarted && !gameState.gamePaused) setGamePaused(true);
+    if (gameState.gameStarted && !gameState.gamePaused) setGamePaused(true);
     saveLocalGame();
 });
 
@@ -359,7 +435,7 @@ function renderShopCosts() {
     });
 }
 
-const TUTORIAL_STORAGE_KEY = serverGame ? 'farmwarsTutorialCompleted' : 'farmwarsTutorialCompletedV2';
+const TUTORIAL_STORAGE_KEY = 'farmwarsTutorialCompletedV2';
 const TUTORIAL_STEPS = [
     {
         title: 'Zbieraj surowce',
@@ -367,21 +443,18 @@ const TUTORIAL_STEPS = [
     },
     {
         title: 'Buduj z topbaru',
-        text: `Dotknij lub kliknij przedmiot w sklepie, a następnie podświetlone wolne pole. Ponowne wybranie przedmiotu anuluje budowę. Na komputerze możesz też przeciągać lub używać klawiszy ${serverGame ? '1–4' : '1–5'}. Ceny są pod przyciskami; wybór wymaga odpowiednich surowców.`
+        text: `Dotknij lub kliknij przedmiot w sklepie, a następnie podświetlone wolne pole. Ponowne wybranie przedmiotu anuluje budowę. Na komputerze możesz też przeciągać lub używać klawiszy 1–5. Ceny są pod przyciskami; wybór wymaga odpowiednich surowców.`
     },
-    ...(serverGame ? [{
-        title: 'Zbieraj drewno',
-        text: 'Posadź sadzonkę i poczekaj, aż wyrośnie. Kliknij dojrzałe drzewo, żeby zebrać drewno.'
-    }] : [{
+    {
         title: 'Posadź drzewo',
         text: `${GAME_CONFIG.freeLocalPurchases ? 'Sadzonka jest darmowa.' : `Sadzonka kosztuje ${shopItems.seedling.seeds} nasion.`} Wyrasta po ${GAME_CONFIG.treeGrowthTime / 1000} sekundach czasu gry. Dojrzałe drzewo samo dodaje ${GAME_CONFIG.treeWoodPerLevel[0]} drewna co ${GAME_CONFIG.treeProductionInterval / 1000} sekund. Kliknij drzewo, aby je ulepszyć. Ulepszenia wymagają drewna i nasion.`
     }, {
         title: 'Postaw kamieniołom',
         text: `${GAME_CONFIG.freeLocalPurchases ? 'Kamieniołom jest darmowy.' : `Kamieniołom kosztuje ${shopItems.quarry.stone} kamienia i ${shopItems.quarry.wood} drewna.`} Na poziomie 1 daje ${GAME_CONFIG.quarryStonePerLevel[0]} kamienia co ${GAME_CONFIG.quarryProductionInterval / 1000} sekund. Kliknij kamieniołom lub dojrzałe drzewo, aby je ulepszyć.`
-    }]),
+    },
     {
         title: 'Armaty strzelają same',
-        text: `Armata strzela do robaków w swoim rzędzie.${serverGame ? '' : ' Kliknij armatę, aby ulepszyć ją za kamień do poziomu 5.'} Płoty i murki zatrzymują robaki, a po pierwszym trafieniu potwora zobaczysz pasek życia zaatakowanego obiektu.`
+        text: `Armata strzela do robaków w swoim rzędzie. Kliknij armatę, aby ulepszyć ją za kamień do poziomu 5. Płoty i murki zatrzymują robaki, a po pierwszym trafieniu potwora zobaczysz pasek życia zaatakowanego obiektu.`
     },
     {
         title: 'Wstrzymaj grę',
@@ -448,15 +521,28 @@ function skipTutorial() {
 }
 
 function handleStartButton() {
+    if (!gameState.gameStarted && isMapMobileDevice() && activeMapId !== 'normal') selectMapSize('normal');
     if (isPortraitBlocked()) return;
+    if (!gameState.gameStarted && onlineRanking && !replaySession.ready) {
+        mapPreparationPending = true;
+        syncMapChoiceUI();
+        const button = document.getElementById('startGameButton');
+        if (button) button.disabled = true;
+        return replaySession.prepare().then(() => {
+            mapPreparationPending = false;
+            syncMapChoiceUI();
+            return handleStartButton();
+        }).catch(error => {
+            const status = document.getElementById('fullscreenStatus');
+            if (status) status.textContent = error.message;
+        }).finally(() => { mapPreparationPending = false; syncMapChoiceUI(); if (button) button.disabled = false; });
+    }
     if (!gameState.gameStarted) {
         if (gameState.gameEnded || document.hidden) return;
         captureBoardGeometry();
-        startScore();
-        rankingRepository.startRun(scoreState.runId)?.catch(() => {
-            // Formularz końcowy ponawia rejestrację i pokazuje ewentualny błąd.
-        });
+        startScore(replaySession.clientRunId);
         gameState.gameStarted = true;
+        syncMapChoiceUI();
         updateScoreUI();
         const menu = document.getElementById('gameMenu');
         if (menu) menu.classList.add('is-hidden');
@@ -514,7 +600,7 @@ function updateGameSpeedUI() {
         band.classList[band.dataset.speedLevel === difficulty ? 'add' : 'remove']('is-active');
     });
     const app = document.getElementById('appScale');
-    app?.style.setProperty('--game-speed', String(serverGame ? gameState.gameSpeed : getEffectiveGameSpeed()));
+    app?.style.setProperty('--game-speed', String(getEffectiveGameSpeed()));
     updateTimerUI();
 }
 
@@ -615,7 +701,7 @@ function closeBuildingUpgrade() {
 }
 
 function inspectBuilding(tileId) {
-    if (serverGame || gameState.gamePaused || gameState.gameEnded) return false;
+    if (gameState.gamePaused || gameState.gameEnded) return false;
     const object = gameState.tiles[tileId]?.object;
     if (!getProducerUpgrade(object) && !getFenceRepair(object)) return false;
     if (selectedBuilding?.tileId === tileId && selectedBuilding.objectId === object.id) return true;
@@ -660,8 +746,8 @@ function selectShopItem(item) {
 }
 
 function setGameSpeed(speed) {
-    if (serverGame) return serverGame.speed(speed);
     if (!changeGameSpeed(speed, performance.now())) return false;
+    if (!gameState.gameEnded) replaySession.record({ type: 'speed', speed });
     safeSetStoredValue('gameSpeed', speed);
     updateGameSpeedUI();
     renderGameState();
@@ -762,16 +848,10 @@ function showEndScreen(title, text, color, btnText) {
     score.className = 'end-screen__score';
     score.textContent = `Score: ${formatScore(scoreState.totalScore)} pkt`;
     overlay.append(heading, message, score);
-    if (serverGame?.isOnline) {
-        const saved = document.createElement('p');
-        saved.textContent = 'Wynik zapisany przez serwer w prywatnej historii.';
-        overlay.append(saved, createRankingButton('OTWÓRZ RANKING', showRanking));
-    } else {
-        mountScoreSaveForm(overlay);
-    }
+    mountScoreSaveForm(overlay);
     overlay.append(creator, restartBtn);
     document.body.appendChild(overlay);
-    restartBtn.onclick = serverGame?.isOnline ? serverGame.restart : () => location.reload();
+    restartBtn.onclick = () => location.reload();
 }
 
 // ------------------------- Inicjalizacja i Eventy -------------------------
@@ -800,7 +880,8 @@ function setupFarmSecret() {
         lastClick = now;
         if (clicks < 7) return;
         clicks = 0;
-        if (serverGame || !awardFarmSecretBonus()) return;
+        if (!awardFarmSecretBonus()) return;
+        replaySession.record({ type: 'secret' });
         updateScoreUI();
         saveLocalGame();
         active = true;
@@ -826,9 +907,9 @@ function setupInteraction() {
     setupFarmSecret();
     const removeButton = document.getElementById('removeBuildingButton');
     if (removeButton) {
-        removeButton.hidden = Boolean(serverGame);
+        removeButton.hidden = false;
         const demolitionControl = document.getElementById('demolitionControl');
-        if (demolitionControl) demolitionControl.hidden = Boolean(serverGame);
+        if (demolitionControl) demolitionControl.hidden = false;
         removeButton.onclick = () => {
             if (removeButton.disabled || draggedItem) return;
             removingBuilding = !removingBuilding;
@@ -952,22 +1033,20 @@ function setupInteraction() {
 document.addEventListener('DOMContentLoaded', () => {
     initializeGameModel(Math.floor(Math.random() * 4294967296), Date.now() - performance.now(), {
         gameSpeed: getStoredGameSpeed(),
+        mapId: getPreferredMapId(),
         tutorialCompleted: false
     });
     renderBoard();
     fitBoardToViewport();
     setupInteraction();
+    mountMapChoices();
     const fullscreenButton = document.getElementById('fullscreenButton');
     if (fullscreenButton) fullscreenButton.onclick = toggleFullscreen;
     const fullscreenPrompt = document.getElementById('fullscreenPrompt');
     if (fullscreenPrompt) fullscreenPrompt.onclick = enterFullscreenAfterRotation;
     syncFullscreenButton();
     syncDeviceLayout();
-    if (serverGame) serverGame.setup();
-    else {
-        showServerGameLinks();
-        offerLocalGameResume();
-    }
+    offerLocalGameResume();
     renderGameState();
     scheduleAppScaleUpdate();
     document.fonts?.ready.then(scheduleAppScaleUpdate);
