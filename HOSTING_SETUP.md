@@ -1,5 +1,45 @@
 # FarmWars — prototyp Durable Objects na darmowym planie
 
+## Cloudflare Workers Builds: naprawa błędu 10157
+
+Komunikat `HYPERDRIVE references config 00000000000000000000000000000000`
+oznacza użycie przykładowego ID z szablonu, nie awarię PostgreSQL. Wpis
+`env.HYPERDRIVE (000...)` w logu nie jest ID istniejącego zasobu.
+
+1. W tym samym koncie Cloudflare otwórz **Storage & databases → Hyperdrive**.
+   Otwórz konfigurację wskazującą dotychczasową wspólną bazę i skopiuj jej
+   **Hyperdrive ID** (32 znaki). To nie Account ID, nazwa bindingu ani URL bazy.
+   Jeśli lista jest pusta, utwórz konfigurację Hyperdrive do ISTNIEJĄCEGO
+   PostgreSQL, z wyłączonym query caching. Nie twórz drugiej bazy. Dane połączenia
+   wprowadza się bezpośrednio w Cloudflare, nigdy do repozytorium ani czatu.
+2. Otwórz **Workers & Pages → farmwars → Settings → Build**. Ustaw:
+
+   | Pole | Wartość |
+   | --- | --- |
+   | Production branch | `master` |
+   | Build command | `npm run build` |
+   | Deploy command | `node scripts/cloudflare-config.mjs && npx wrangler deploy --config wrangler.deploy.jsonc` |
+   | Build variable `CLOUDFLARE_HYPERDRIVE_ID` | prawdziwe Hyperdrive ID z kroku 1 |
+
+   Zmienna należy do **Build variables and secrets**, a nie do runtime
+   **Variables & Secrets**. Domyślne `npx wrangler deploy` pomija generator
+   i czyta szablon z zerami. Samo dodanie zmiennej bez zmiany polecenia nie wystarcza.
+3. Zapisz ustawienia i ponów nieudane wdrożenie przez **Retry build**.
+   Cloudflare stosuje przy ponowieniu aktualne ustawienia budowania.
+   `wrangler.deploy.jsonc` jest generowany i ignorowany przez Git.
+
+Workers Builds ma własne uwierzytelnianie wdrożenia. To osobna ścieżka od
+GitHub Actions: nie wymaga kopiowania tokenu Cloudflare do GitHuba, jeśli
+publikacja odbywa się wyłącznie przez Workers Builds. Workflow GitHub Actions
+nadal wymaga dwóch sekretów (`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`)
+i zmiennej (`CLOUDFLARE_HYPERDRIVE_ID`) w ustawieniach repozytorium.
+
+Ta naprawa dotyczy konfiguracji wdrożenia i nie przełącza produkcyjnego Workera
+na prototyp Durable Objects. Nie zmienia trybu gry ani zabezpieczeń.
+
+Źródła: [konfiguracja Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/),
+[Hyperdrive](https://developers.cloudflare.com/hyperdrive/get-started/).
+
 > Aktualizacja: wybór map wymaga `0002_map_sizes.sql` po `0001_initial.sql`.
 > W istniejącej bazie ze schematem 0001 wykonuje się wyłącznie 0002, po
 > sprawdzeniu kopii zapasowej i docelowego środowiska. Migracja przypisuje
