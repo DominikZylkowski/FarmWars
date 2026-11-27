@@ -10,7 +10,7 @@ const source = ['config.js', 'runtime.js', 'score.js', 'game_model.js', 'war_log
 
 test('optymalizacja: identyczny pełny stan sprzed zmiany na 5 mapach × 10 prędkościach', () => {
     const baseline = JSON.parse(readFileSync('tests/fixtures/optimization-baseline.json', 'utf8'));
-    for (const row of baseline.rows) assert.deepEqual(probeRuntime(source, row.mapId, row.speed), row.hashes, `${row.mapId} ${row.speed}`);
+    for (const row of baseline.rows) assert.deepEqual(probeRuntime(source + '\nGAME_CONFIG.enemySpeedIncreasePerRound = 0;', row.mapId, row.speed), row.hashes, `${row.mapId} ${row.speed}`);
 });
 
 test('cache widoków: obrażenia, miganie, ulepszenie, zasoby i wymiana obiektu', () => {

@@ -20,7 +20,7 @@ test('Normalna: identyczne surowce, RNG, wszystkie kolejki fal i pełna wygrana 
         const waves = JSON.parse(engine.run(`JSON.stringify(Array.from({length:10},(_,i)=>{gameState.level=i+1;gameState.isInvasionActive=false;gameTimers.clear();handleInvasionStart();return [...gameTimers.values()].find(t=>t.type==='wave').data.queue;}))`));
         assert.deepEqual(waves, sample.waves);
     }
-    const win = simulateBalance(1, { captureReplay: true });
+    const win = simulateBalance(1, { captureReplay: true, enemySpeedIncreasePerRound: 0 });
     assert.equal(win.status, golden.win.status);
     assert.equal(win.summary.totalScore, golden.win.totalScore);
     assert.deepEqual(win.summary.points, golden.win.points);

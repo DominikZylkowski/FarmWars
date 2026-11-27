@@ -14,6 +14,7 @@ function simulateBalance(seed, options = {}) {
     vm.runInContext(scripts, context);
     return JSON.parse(vm.runInContext(`
         if (options.grassPerSpawn) GAME_CONFIG.grassPerSpawn = options.grassPerSpawn;
+        if (options.enemySpeedIncreasePerRound !== undefined) GAME_CONFIG.enemySpeedIncreasePerRound = options.enemySpeedIncreasePerRound;
         if (options.quarryYield) GAME_CONFIG.quarryStonePerLevel = options.quarryYield;
         if (options.treeSeedCosts) {
             GAME_CONFIG.treeUpgradeSeedCosts = options.treeSeedCosts;

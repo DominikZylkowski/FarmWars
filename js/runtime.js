@@ -221,6 +221,10 @@ function restoreGameState(snapshot, now = 0) {
         throw new TypeError('Nieprawidłowy zapis gry.');
     }
 
+    if (state.enemySpeedIncreasePerRound !== undefined && ![0, GAME_CONFIG.enemySpeedIncreasePerRound].includes(state.enemySpeedIncreasePerRound)) {
+        throw new TypeError('Nieprawidłowa prędkość przeciwników w zapisie.');
+    }
+    state.enemySpeedIncreasePerRound ??= 0;
     activeMapId = map.id;
     state.mapId = map.id;
     state.mapRows = map.rows;

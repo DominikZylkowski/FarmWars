@@ -14,7 +14,7 @@
   },
   "scripts": {
     "build": "npm run build:engine && node build-static.cjs && sass --no-source-map styles/scss/main.scss dist/styles/css/main.css",
-    "test": "node --test tests/score.test.cjs tests/ranking.test.cjs tests/runtime.test.cjs tests/security.test.cjs tests/schema.test.cjs tests/speed.test.cjs tests/ranking-http.test.cjs tests/game-engine.test.cjs tests/replay-client.test.cjs tests/maps.test.mjs tests/maps-api.test.mjs tests/optimization.test.mjs tests/cloudflare-config.test.mjs",
+    "test": "node --test tests/score.test.cjs tests/ranking.test.cjs tests/runtime.test.cjs tests/security.test.cjs tests/schema.test.cjs tests/speed.test.cjs tests/ranking-http.test.cjs tests/game-engine.test.cjs tests/replay-client.test.cjs tests/maps.test.mjs tests/maps-api.test.mjs tests/optimization.test.mjs tests/cloudflare-config.test.mjs tests/enemy-speed.test.mjs",
     "test:balance": "node --test tests/balance.test.cjs",
     "test:netlify": "node --test tests/netlify.test.mjs",
     "test:netlify:http": "node --test tests/netlify-http.test.mjs",

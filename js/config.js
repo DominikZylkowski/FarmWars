@@ -61,6 +61,7 @@ const GAME_CONFIG = {
     },
     enemySpeed: 0.6875,
     bossSpeed: 0.5625,
+    enemySpeedIncreasePerRound: 0.05,
     bossMasterMultiplier: 2.5,
     projectileSpeed: 4, 
     cannonDamage: 3,
@@ -79,6 +80,7 @@ function createGameState() {
     const timedStoneDeposits = Math.ceil(prepTime * 1000 / GAME_CONFIG.spawnIntervals.stone) - 1;
     return {
         mapId: activeMapId,
+        enemySpeedIncreasePerRound: GAME_CONFIG.enemySpeedIncreasePerRound,
         mapRows: GAME_CONFIG.rows,
         mapColumns: GAME_CONFIG.columns,
         resourceSpawnRemainders: { grass: 0, stone: 0 },

@@ -44,6 +44,9 @@ Zbieraj trawę i kamień, sadź drzewa, buduj kamieniołomy i obronę domu.
 Drzewa i kamieniołomy produkują surowce. Producenci i armaty mają pięć poziomów.
 Płoty i murki można naprawiać; rozbiórka zwraca 25% ceny zakupu.
 Dziesięć fal obejmuje zwykłych przeciwników, bossów i coraz liczniejszych Masterów.
+W nowych partiach przeciwnicy od fali 6 poruszają się o 5% bazowej prędkości
+szybciej za każdą kolejną falę (fala 6: +5%, fala 10: +25%). Istniejące zapisy
+i rozpoczęte wcześniej partie online zachowują poprzednią regułę ruchu.
 Działają dotyk, przeciąganie, skróty 1–5, pauza Escape, samouczek i wznowienie zapisu.
 Telefon i tablet wymagają orientacji poziomej.
 

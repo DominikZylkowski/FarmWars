@@ -193,6 +193,7 @@ function updateGameLoop(delta, now = getGameTime()) {
     const width = gameState.geometry.tileWidth;
     const columns = GAME_CONFIG.columns;
     const contact = Math.min(COLLISION_GEOMETRY.contact, width / 2);
+    const speedMultiplier = 1 + Math.max(0, gameState.level - 5) * gameState.enemySpeedIncreasePerRound;
     for (const enemy of gameState.activeEnemies) {
         const rowStart = enemy.row * columns;
         if (enemy.attackTimer !== null) {
@@ -200,7 +201,8 @@ function updateGameLoop(delta, now = getGameTime()) {
             stopEnemyAttack(enemy);
         }
 
-        const speed = enemy.type === 'normal' ? GAME_CONFIG.enemySpeed : GAME_CONFIG.bossSpeed;
+        const baseSpeed = enemy.type === 'normal' ? GAME_CONFIG.enemySpeed : GAME_CONFIG.bossSpeed;
+        const speed = baseSpeed * speedMultiplier;
         enemy.offsetX += speed * delta * 60;
         const newCol = columns - 1 - Math.floor((enemy.offsetX + contact) / width);
         if (newCol < 0) {

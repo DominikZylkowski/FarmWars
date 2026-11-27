@@ -44,13 +44,18 @@ export function replayResult(run, replay, now = Date.now()) {
     const map = serverMap(run.map_id ?? 'normal');
     validateReplay(replay, map.id);
     const legacyNormal = map.id === 'normal' && run.rules_version === 'f0b6f7d7ddd242dba3afdc4b38bc19c3cada813e11df6055b5c7f75f2664c507';
-    // Równoważność tej konkretnej wersji potwierdzają snapshoty 5 × 10 i pełne replay.
-    const optimizedCompatible = run.rules_version === '51fdb5052d3656230b00f9d350950a3387ef1aae2aef5e3ac2e8de4b644d1e40';
+    // Znane stare wersje odtwarzamy ze starym tempem. Klient nie wybiera wariantu.
+    const optimizedCompatible = [
+        '51fdb5052d3656230b00f9d350950a3387ef1aae2aef5e3ac2e8de4b644d1e40',
+        'e1cf15bcc5d705aaf848b8926892029a33994c9c946456c1dd47cbc8dbe47e68',
+        '0fd129190d91557c66e363cef6efce6c262ee34568ba8d426e2a0d0efe046be8'
+    ].includes(run.rules_version);
     if (run.rules_version !== rulesVersion && !legacyNormal && !optimizedCompatible) throw new ApiError(409, 'Reguły tej partii są już nieaktualne. Rozpocznij nową grę.', 'RULES_CHANGED');
     if (replay.endMs > now - new Date(run.created_at).getTime() + 1000) throw new ApiError(422, 'Czas gry przekracza czas od rozpoczęcia partii.', 'INVALID_REPLAY');
     let result;
     try {
-        result = executeReplay(Number(run.seed), Number(run.initial_speed), run.client_run_id, replay, map.id);
+        result = executeReplay(Number(run.seed), Number(run.initial_speed), run.client_run_id, replay, map.id,
+            legacyNormal || optimizedCompatible ? 0 : undefined);
     } catch {
         throw new ApiError(422, 'Nie udało się zweryfikować przebiegu partii.', 'INVALID_REPLAY');
     }
