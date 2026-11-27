@@ -111,6 +111,7 @@ function createGame(storedValues = {}, browser = {}) {
     add('p', 'mobileLaunchStatus', body);
     add('small', 'fullscreenStatus', menu);
     add('div', 'mapChoices', menu);
+    add('select', 'gameModeChoice', menu);
     add('p', 'mapMobileNotice', menu);
     const savedGameChoice = add('section', 'savedGameChoice', menu);
     savedGameChoice.hidden = true;

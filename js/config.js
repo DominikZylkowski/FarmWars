@@ -80,6 +80,7 @@ function createGameState() {
     const timedStoneDeposits = Math.ceil(prepTime * 1000 / GAME_CONFIG.spawnIntervals.stone) - 1;
     return {
         mapId: activeMapId,
+        gameMode: 'standard',
         enemySpeedIncreasePerRound: GAME_CONFIG.enemySpeedIncreasePerRound,
         mapRows: GAME_CONFIG.rows,
         mapColumns: GAME_CONFIG.columns,

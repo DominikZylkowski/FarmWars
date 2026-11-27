@@ -18,7 +18,8 @@ function handleInvasionStart(now = getGameTime()) {
     if (gameState.gamePaused || gameState.gameEnded || gameState.isInvasionActive) return;
     gameState.isInvasionActive = true;
     gameState.enemiesDefeated = 0;
-    const wave = GAME_CONFIG.waves[gameState.level];
+    const wave = GAME_CONFIG.waves[gameState.level] ?? (gameState.gameMode === 'endless'
+        ? { normal: gameState.level * 5, boss: 20 + (gameState.level - 10) * 5 } : null);
     const multiplier = getMapDefinition().enemyMultiplier;
     const queue = [...Array(Math.round(wave.normal * multiplier)).fill('normal'), ...Array(Math.round(wave.boss * multiplier)).fill('boss')];
     // Jawna kolejność losowań, niezależna od implementacji Array.sort().
@@ -41,7 +42,8 @@ function spawnEnemy(row, type) {
     if (gameState.gamePaused || gameState.gameEnded || !gameState.isInvasionActive ||
         !Number.isInteger(row) || row < 0 || row >= GAME_CONFIG.rows || !ENEMY_TYPES.includes(type)) return;
     const baseHp = GAME_CONFIG.hpValues[type === 'normal' ? 'worm' : 'worm_boss'];
-    const hp = type === 'master' ? baseHp * GAME_CONFIG.bossMasterMultiplier : baseHp;
+    const healthMultiplier = gameState.gameMode === 'endless' ? 1 + (gameState.level - 1) * 0.05 : 1;
+    const hp = (type === 'master' ? baseHp * GAME_CONFIG.bossMasterMultiplier : baseHp) * healthMultiplier;
     gameState.activeEnemies.push({
         id: ++nextEntityId, hp, maxHp: hp, offsetX: 0, row, currentCol: GAME_CONFIG.columns - 1,
         attackTimer: null, type
@@ -228,7 +230,7 @@ function handleLevelComplete() {
     if (!gameState.isInvasionActive || gameState.gameEnded) return;
     gameState.isInvasionActive = false;
     clearProjectiles();
-    if (gameState.level >= 10) gameWin();
+    if (gameState.level >= 10 && gameState.gameMode !== 'endless') gameWin();
     else {
         gameState.level++;
         gameState.prepTime = GAME_CONFIG.preparationSeconds;

@@ -70,6 +70,7 @@ function validateSpeedStatistics(summary) {
 }
 
 function validateScoreSummary(summary) {
+    if (summary?.gameMode !== undefined && !['standard', 'endless'].includes(summary.gameMode)) throw new Error('Nieznany tryb gry.');
     const map = getMapDefinition(summary?.mapId ?? 'normal');
     if ((summary.mapRows !== undefined && summary.mapRows !== map.rows) ||
         (summary.mapColumns !== undefined && summary.mapColumns !== map.columns)) throw new Error('Nieprawidłowe wymiary mapy.');
@@ -114,6 +115,7 @@ function validateScoreSummary(summary) {
     return JSON.parse(JSON.stringify({
         schemaVersion: summary.schemaVersion, rulesetId: summary.rulesetId,
         mapId: map.id, mapRows: map.rows, mapColumns: map.columns,
+        gameMode: summary.gameMode ?? 'standard',
         runId: summary.runId, finishedAt: summary.finishedAt, totalScore: summary.totalScore,
         activeTimeSeconds: summary.activeTimeSeconds, itemsCrafted: summary.itemsCrafted,
         enemiesDefeated: summary.enemiesDefeated, resourcesCollected: summary.resourcesCollected,
@@ -158,8 +160,8 @@ function readRankingData() {
 }
 
 const rankingRepository = {
-    startRun(clientRunId, gameSpeed = 1, mapId = 'normal') {
-        return onlineRanking?.register(clientRunId, gameSpeed, mapId);
+    startRun(clientRunId, gameSpeed = 1, mapId = 'normal', gameMode = 'standard') {
+        return onlineRanking?.register(clientRunId, gameSpeed, mapId, gameMode);
     },
     async getLastNickname() {
         if (onlineRanking) return onlineRanking.getLastNickname();
@@ -196,11 +198,12 @@ const rankingRepository = {
         });
     },
 
-    async getLeaderboard(mapId = activeMapId) {
+    async getLeaderboard(mapId = activeMapId, gameMode = gameState.gameMode) {
         getMapDefinition(mapId);
         const best = new Map();
         for (const result of await (onlineRanking ? onlineRanking.getHistory(mapId) : this.getHistory())) {
             if ((result.mapId ?? 'normal') !== mapId) continue;
+            if ((result.gameMode ?? 'standard') !== gameMode) continue;
             const key = result.playerId;
             const previous = best.get(key);
             if (!previous || result.totalScore > previous.totalScore) best.set(key, result);
@@ -282,9 +285,9 @@ const onlineRanking = (() => {
         return request(action, { body, csrf });
     }
 
-    function register(clientRunId, gameSpeed = 1, mapId = 'normal') {
+    function register(clientRunId, gameSpeed = 1, mapId = 'normal', gameMode = 'standard') {
         if (!runs.has(clientRunId)) {
-            runs.set(clientRunId, mutate('start', { clientRunId, gameSpeed, ...(mapId === 'normal' ? {} : { mapId }) }).catch(error => {
+            runs.set(clientRunId, mutate('start', { clientRunId, gameSpeed, ...(mapId === 'normal' ? {} : { mapId }), ...(gameMode === 'standard' ? {} : { gameMode }) }).catch(error => {
                 runs.delete(clientRunId);
                 throw error;
             }));

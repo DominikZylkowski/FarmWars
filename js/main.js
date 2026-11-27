@@ -32,7 +32,7 @@ function selectMapSize(id) {
     replaySession.clearPrepared();
     safeSetStoredValue('farmwarsMapId', id);
     initializeGameModel(Math.floor(Math.random() * 4294967296), Date.now() - performance.now(), {
-        mapId: id, gameSpeed: gameState.gameSpeed
+        mapId: id, gameSpeed: gameState.gameSpeed, gameMode: gameState.gameMode
     });
     renderBoard();
     fitBoardToViewport();
@@ -42,6 +42,11 @@ function selectMapSize(id) {
 }
 
 function syncMapChoiceUI() {
+    const mode = document.getElementById('gameModeChoice');
+    if (mode) {
+        mode.value = gameState.gameMode;
+        mode.disabled = gameState.gameStarted || mapPreparationPending;
+    }
     const choices = document.getElementById('mapChoices');
     if (!choices) return;
     choices.classList.toggle('map-choices--mobile', isMapMobileDevice());
@@ -1040,6 +1045,12 @@ document.addEventListener('DOMContentLoaded', () => {
     fitBoardToViewport();
     setupInteraction();
     mountMapChoices();
+    const modeChoice = document.getElementById('gameModeChoice');
+    if (modeChoice) modeChoice.onchange = () => {
+        if (gameState.gameStarted || mapPreparationPending) return syncMapChoiceUI();
+        gameState.gameMode = modeChoice.value === 'endless' ? 'endless' : 'standard';
+        selectMapSize(activeMapId);
+    };
     const fullscreenButton = document.getElementById('fullscreenButton');
     if (fullscreenButton) fullscreenButton.onclick = toggleFullscreen;
     const fullscreenPrompt = document.getElementById('fullscreenPrompt');

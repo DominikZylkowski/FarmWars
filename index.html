@@ -178,6 +178,11 @@
         <button class="menu__button menu__fullscreen" id="fullscreenButton" type="button" aria-pressed="false" hidden>PEŁNY EKRAN</button>
         <small class="menu__fullscreen-status" id="fullscreenStatus" role="status"></small>
         <section class="map-settings" aria-labelledby="mapSizeQuestion">
+            <label for="gameModeChoice">Tryb gry</label>
+            <select id="gameModeChoice" class="game-mode-choice">
+                <option value="standard">Klasyczny · 10 rund</option>
+                <option value="endless">Bez końca · coraz trudniejsze fale</option>
+            </select>
             <h2 id="mapSizeQuestion">Jaką wielkość mapy chcesz wybrać?</h2>
             <div id="mapChoices" class="map-choices" role="group" aria-labelledby="mapSizeQuestion"></div>
             <p id="mapMobileNotice" hidden>Większe mapy są dostępne wyłącznie na komputerach</p>

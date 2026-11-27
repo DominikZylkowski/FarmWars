@@ -105,6 +105,7 @@ function getScoreSummary() {
     return {
         schemaVersion: 3,
         mapId: activeMapId,
+        gameMode: gameState.gameMode,
         mapRows: GAME_CONFIG.rows,
         mapColumns: GAME_CONFIG.columns,
         runId: scoreState.runId,

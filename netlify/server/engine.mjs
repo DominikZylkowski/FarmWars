@@ -8,11 +8,11 @@ const files = ['config.js', 'runtime.js', 'score.js', 'game_model.js', 'war_logi
 const source = files.map(file => readFileSync(resolve('js', file), 'utf8')).join('\n');
 export const rulesVersion = createHash('sha256').update(source).digest('hex');
 export { ApiError, replayResult, validateReplay } from '../../server/engine.mjs';
-export function createEngine(seed, gameSpeed = 1, runId = 'server-run', mapId = 'normal') {
+export function createEngine(seed, gameSpeed = 1, runId = 'server-run', mapId = 'normal', gameMode = 'standard') {
     const context = vm.createContext({ crypto: { randomUUID }, window: { localStorage: { getItem: () => null } } });
     vm.runInContext(source, context, { timeout: 2000 });
-    context.initial = { seed, gameSpeed, runId, mapId };
-    vm.runInContext(`initializeGameModel(initial.seed, 0, { gameSpeed: initial.gameSpeed, mapId: initial.mapId });
+    context.initial = { seed, gameSpeed, runId, mapId, gameMode };
+    vm.runInContext(`initializeGameModel(initial.seed, 0, { gameSpeed: initial.gameSpeed, mapId: initial.mapId, gameMode: initial.gameMode });
         gameState.gameStarted = true;
         startScore(initial.runId);
         setSimulationPaused(false, 0);`, context);

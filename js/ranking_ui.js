@@ -87,7 +87,19 @@ async function showRanking() {
     const mapLabel = document.createElement('label');
     mapLabel.htmlFor = mapFilter.id;
     mapLabel.textContent = 'Wielkość mapy';
-    dialog.append(title, description, mapLabel, mapFilter, content, close);
+    const modeFilter = document.createElement('select');
+    modeFilter.id = 'rankingModeFilter';
+    for (const [value, text] of [['standard', 'Klasyczny · 10 rund'], ['endless', 'Bez końca']]) {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = text;
+        modeFilter.appendChild(option);
+    }
+    modeFilter.value = gameState.gameMode;
+    const modeLabel = document.createElement('label');
+    modeLabel.htmlFor = modeFilter.id;
+    modeLabel.textContent = 'Tryb gry';
+    dialog.append(title, description, modeLabel, modeFilter, mapLabel, mapFilter, content, close);
     dialog.addEventListener('close', () => dialog.remove());
     dialog.addEventListener('keydown', event => event.stopPropagation());
     document.body.appendChild(dialog);
@@ -96,7 +108,7 @@ async function showRanking() {
     async function refreshRanking() {
         const version = ++requestVersion;
         try {
-            const results = await rankingRepository.getLeaderboard(mapFilter.value);
+            const results = await rankingRepository.getLeaderboard(mapFilter.value, modeFilter.value);
             if (version !== requestVersion) return;
             content.replaceChildren();
             if (!results.length) {
@@ -149,5 +161,6 @@ async function showRanking() {
         }
     }
     mapFilter.onchange = refreshRanking;
+    modeFilter.onchange = refreshRanking;
     await refreshRanking();
 }

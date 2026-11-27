@@ -1,5 +1,5 @@
-import { executeReplay, rulesVersion, mapDefinitions } from './generated/game-runtime.mjs';
-export { rulesVersion };
+import { executeReplay, rulesVersion, endlessRulesVersion, mapDefinitions } from './generated/game-runtime.mjs';
+export { rulesVersion, endlessRulesVersion };
 export function serverMap(id = 'normal') {
     const map = mapDefinitions.find(entry => entry.id === id);
     if (!map) throw new ApiError(400, 'Nieznana wielkość mapy.');
@@ -50,12 +50,15 @@ export function replayResult(run, replay, now = Date.now()) {
         'e1cf15bcc5d705aaf848b8926892029a33994c9c946456c1dd47cbc8dbe47e68',
         '0fd129190d91557c66e363cef6efce6c262ee34568ba8d426e2a0d0efe046be8'
     ].includes(run.rules_version);
-    if (run.rules_version !== rulesVersion && !legacyNormal && !optimizedCompatible) throw new ApiError(409, 'Reguły tej partii są już nieaktualne. Rozpocznij nową grę.', 'RULES_CHANGED');
+    const endless = run.rules_version === endlessRulesVersion;
+    const previousSpeedRules = ['fb5f98c19d93dabaf2172b0cdcf15a27ff8c5e805951da5470edc3170f850668',
+        '9c6b8f7f14ca9259aacdb8638873ab302c7ebff44970f5868f398d1309a3e7a8'].includes(run.rules_version);
+    if (run.rules_version !== rulesVersion && !endless && !previousSpeedRules && !legacyNormal && !optimizedCompatible) throw new ApiError(409, 'Reguły tej partii są już nieaktualne. Rozpocznij nową grę.', 'RULES_CHANGED');
     if (replay.endMs > now - new Date(run.created_at).getTime() + 1000) throw new ApiError(422, 'Czas gry przekracza czas od rozpoczęcia partii.', 'INVALID_REPLAY');
     let result;
     try {
         result = executeReplay(Number(run.seed), Number(run.initial_speed), run.client_run_id, replay, map.id,
-            legacyNormal || optimizedCompatible ? 0 : undefined);
+            legacyNormal || optimizedCompatible ? 0 : undefined, endless ? 'endless' : 'standard');
     } catch {
         throw new ApiError(422, 'Nie udało się zweryfikować przebiegu partii.', 'INVALID_REPLAY');
     }

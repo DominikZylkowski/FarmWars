@@ -19,7 +19,7 @@ function simulateBalance(seed, options = {}) {
         if (options.treeSeedCosts) {
             GAME_CONFIG.treeUpgradeSeedCosts = options.treeSeedCosts;
         }
-        initializeGameModel(seed, 1700000000000, { mapId: options.mapId ?? 'normal', gameSpeed: options.gameSpeed ?? 1 });
+        initializeGameModel(seed, 1700000000000, { mapId: options.mapId ?? 'normal', gameSpeed: options.gameSpeed ?? 1, gameMode: options.gameMode });
         gameState.gameStarted = true;
         startScore('balance');
         setSimulationPaused(false, 0);

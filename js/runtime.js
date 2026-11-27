@@ -134,7 +134,8 @@ function isSnapshotBoardValid(state) {
         (state.mapColumns !== undefined && state.mapColumns !== map.columns)) return false;
     if (!Array.isArray(state?.tiles) || state.tiles.length !== map.rows * map.columns ||
         !Array.isArray(state.activeEnemies) || !Array.isArray(state.activeProjectiles) ||
-        !Number.isInteger(state.level) || !Object.hasOwn(GAME_CONFIG.waves, state.level)) return false;
+        !Number.isSafeInteger(state.level) || state.level < 1 ||
+        (state.gameMode !== 'endless' && !Object.hasOwn(GAME_CONFIG.waves, state.level))) return false;
 
     const ids = new Set();
     function hasUniqueId(entity) {
@@ -200,6 +201,10 @@ function restoreGameState(snapshot, now = 0) {
     }
     const copy = JSON.parse(JSON.stringify(snapshot));
     const { state, score, scored, clock, timers } = copy;
+    if (state && state.gameMode !== undefined && !['standard', 'endless'].includes(state.gameMode)) {
+        throw new TypeError('Nieprawidłowy tryb gry.');
+    }
+    if (state) state.gameMode ??= 'standard';
     const map = MAP_SIZES[state?.mapId ?? 'normal'];
     if (!Number.isFinite(now) || !isSnapshotBoardValid(state) ||
         !GAME_CONFIG.gameSpeeds.includes(state.gameSpeed) || !Number.isFinite(state.geometry?.tileWidth) ||

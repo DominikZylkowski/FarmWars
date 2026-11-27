@@ -24,7 +24,7 @@ export function probeRuntime(source, mapId, speed) {
     for (const time of [100, 500, 1500, 3000]) {
         run(`advanceGameTo(${time})`);
         // Wzorzec sprzed dodania stopniowania nie zawierał pola zgodności starych partii.
-        const snapshot = run('JSON.stringify((()=>{const saved=exportGameState();if(saved.state.enemySpeedIncreasePerRound===0)delete saved.state.enemySpeedIncreasePerRound;return saved;})())');
+        const snapshot = run('JSON.stringify((()=>{const saved=exportGameState();if(saved.state.enemySpeedIncreasePerRound===0)delete saved.state.enemySpeedIncreasePerRound;if(saved.state.gameMode==="standard")delete saved.state.gameMode;return saved;})())');
         hashes.push(createHash('sha256').update(snapshot).digest('hex'));
         // Odtworzenie nie zmienia czasu; wymusza odbudowę cache timerów i encji.
         if (time === 1500) run(`restoreGameState(exportGameState(), ${time})`);

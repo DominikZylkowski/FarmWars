@@ -147,6 +147,7 @@ function initializeGameModel(seed, epochMs, preferences = {}) {
     pendingProduction.wood = 0;
     pendingProduction.stone = 0;
     Object.assign(gameState, createGameState(), {
+        gameMode: preferences.gameMode === 'endless' ? 'endless' : 'standard',
         gameSpeed: GAME_CONFIG.gameSpeeds.includes(preferences.gameSpeed) ? preferences.gameSpeed : 1,
         tutorialCompleted: preferences.tutorialCompleted === true
     });

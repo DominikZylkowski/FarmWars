@@ -13,8 +13,8 @@ const replaySession = (() => {
             const clientRunId = createLocalId('run');
             const speed = gameState.gameSpeed;
             const mapId = activeMapId;
-            pending = rankingRepository.startRun(clientRunId, speed, mapId).then(run => {
-                initializeGameModel(run.seed, Date.now() - performance.now(), { gameSpeed: run.gameSpeed, mapId: run.mapId ?? 'normal' });
+            pending = rankingRepository.startRun(clientRunId, speed, mapId, gameState.gameMode).then(run => {
+                initializeGameModel(run.seed, Date.now() - performance.now(), { gameSpeed: run.gameSpeed, mapId: run.mapId ?? 'normal', gameMode: run.gameMode });
                 data = { clientRunId, runId: run.runId, rulesVersion: run.rulesVersion,
                     mapId: activeMapId, mapRows: GAME_CONFIG.rows, mapColumns: GAME_CONFIG.columns, events: [] };
                 renderBoard();

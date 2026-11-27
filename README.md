@@ -2,7 +2,19 @@
 
 Przed nową grą można wybrać jedną z pięciu map: od Normalnej 5 × 10 do
 Gigantycznej 10 × 20. Telefony i tablety uruchamiają wyłącznie Normalną.
-Rankingi są rozdzielone według mapy. Raport implementacji i pomiarów:
+W menu można też wybrać „Bez końca” dla każdej mapy. Tryb klasyczny nadal
+kończy się po 10 falach. Tryb bez końca trwa do porażki; od fali 11 dodaje co
+rundę 5 zwykłych przeciwników, 5 bossów i jednego Mastera (przed skalowaniem
+mapy). HP wszystkich typów rośnie o 5% wartości bazowej co falę od fali 2;
+prędkość rośnie tak samo jak w trybie klasycznym, od fali 6. Przygotowania,
+ekonomia i nagrody za przeciwników pozostają takie same.
+Rankingi są rozdzielone według mapy i trybu. Tryb przypina serwer przy starcie
+przez osobny hash reguł w istniejącym polu `rules_version`; wynik klienta nie
+może zmienić trybu. Nie wymaga to migracji ani usuwania danych.
+Dotychczasowe limity bezpiecznego zapisu online nadal obowiązują: 24 godziny
+aktywnego czasu partii, 20 000 akcji, limit rozmiaru żądania i czasu weryfikacji.
+„Bez końca” oznacza brak końcowej fali, nie nieograniczony rozmiar replay.
+Raport implementacji i pomiarów map:
 [reports/map-sizes.md](reports/map-sizes.md).
 
 PostgreSQL Netlify wymaga addytywnej migracji `0002_map_sizes.sql`; lokalny

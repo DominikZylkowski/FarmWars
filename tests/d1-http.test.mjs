@@ -11,7 +11,7 @@ import { createD1Access } from '../cloudflare/d1-database.mjs';
 import { createHandler } from '../server/api.mjs';
 const { simulateBalance } = createRequire(import.meta.url)('./balance-simulation.cjs');
 
-test('D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 50 map/prędkości, wygrana, wyścigi i restart', { timeout: 180000 }, async () => {
+test('D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 100 wariantów mapa/prędkość/tryb, wygrana, wyścigi i restart', { timeout: 180000 }, async () => {
     mkdirSync('.wrangler', { recursive: true });
     const persistence = mkdtempSync('.wrangler/d1-http-');
     const bundle = await build({ entryPoints: ['cloudflare/d1-worker.mjs'], bundle: true, format: 'esm', platform: 'node',
@@ -84,12 +84,25 @@ test('D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 50 map/prędkości, wygra
         await mf.dispose(); mf = new Miniflare(convertV4MiniflareOptions(options)); await mf.ready; db = await mf.getD1Database('DB');
         assert.equal((await db.prepare('SELECT count(*) AS count FROM game_sessions').first()).count, 3, 'D1 przeżywa restart runtime');
         assert.equal((await call('result', payload, a)).status, 200, 'Retry po restarcie i utracie odpowiedzi');
+        const endlessRun = await call('start', { clientRunId: 'endless-long', gameMode: 'endless' }, b);
+        assert.equal(endlessRun.status, 200);
+        assert.equal((await call('start', { clientRunId: 'endless-long', gameMode: 'standard' }, b)).status, 409);
+        const longGame = simulateBalance(1, { gameMode: 'endless', captureReplay: true });
+        assert.ok(longGame.end.wave > 10);
+        await db.prepare('UPDATE game_runs SET seed=1,created_at=?1 WHERE id=?2').bind(new Date(Date.now() - 86400000).toISOString(), endlessRun.body.runId).run();
+        const longSaved = await call('result', { runId: endlessRun.body.runId, nickname: 'Endless D1', gameMode: 'standard', replay: longGame.replay }, b);
+        assert.equal(longSaved.status, 200, JSON.stringify(longSaved));
+        const longHistory = await call('history', undefined, b);
+        assert.equal(longHistory.body.results[0].gameMode, 'endless');
+        assert.equal(longHistory.body.results[0].reachedLevel, longGame.end.wave);
+        assert.equal(longHistory.body.results[0].totalScore, longGame.summary.totalScore);
+
         let index = 10;
-        for (const map of mapDefinitions) for (const speed of [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3]) {
+        for (const gameMode of ['standard', 'endless']) for (const map of mapDefinitions) for (const speed of [0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3]) {
             const session = await open(`198.51.100.${index++}`);
-            const registered = await call('start', { clientRunId: 'map', gameSpeed: speed, mapId: map.id }, session);
+            const registered = await call('start', { clientRunId: 'map', gameSpeed: speed, mapId: map.id, gameMode }, session);
             assert.equal(registered.status, 200, JSON.stringify(registered));
-            const engine = createEngine(registered.body.seed, speed, 'map', map.id);
+            const engine = createEngine(registered.body.seed, speed, 'map', map.id, gameMode);
             const score = JSON.parse(engine.run('advanceGameTo(600000); JSON.stringify(getScoreSummary())'));
             await db.prepare('UPDATE game_runs SET created_at=?1 WHERE id=?2').bind(new Date(Date.now() - 86400000).toISOString(), registered.body.runId).run();
             const result = await call('result', { runId: registered.body.runId, nickname: 'Map D1',
@@ -97,6 +110,7 @@ test('D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 50 map/prędkości, wygra
             assert.equal(result.status, 200, JSON.stringify(result));
             const records = await call(`history&mapId=${map.id}`, undefined, session);
             assert.equal(records.body.results[0].mapId, map.id);
+            assert.equal(records.body.results[0].gameMode, gameMode);
             assert.equal(records.body.results[0].totalScore, score.totalScore);
         }
         const limited = await open('192.0.2.252');
@@ -105,7 +119,7 @@ test('D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 50 map/prędkości, wygra
         assert.equal((await mf.dispatchFetch('https://game.test/api/private')).status, 404);
         assert.equal(await (await mf.dispatchFetch('https://game.test/')).text(), 'assets');
         assert.equal((await (await mf.dispatchFetch('https://game.test/__health')).json()).database, 'd1');
-        assert.equal((await db.prepare('SELECT count(*) AS count FROM game_runs WHERE summary IS NOT NULL').first()).count, 52);
+        assert.equal((await db.prepare('SELECT count(*) AS count FROM game_runs WHERE summary IS NOT NULL').first()).count, 103);
         assert.equal(rulesVersion.length, 64);
     } finally {
         if (mf) await mf.dispose();
