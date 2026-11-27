@@ -5,19 +5,21 @@ Gigantycznej 10 × 20. Telefony i tablety uruchamiają wyłącznie Normalną.
 Rankingi są rozdzielone według mapy. Raport implementacji i pomiarów:
 [reports/map-sizes.md](reports/map-sizes.md).
 
-Nowy backend wymaga addytywnej migracji `0002_map_sizes.sql`; lokalny
-`npm run dev` stosuje ją automatycznie. Nie wykonano jej na produkcji.
+PostgreSQL Netlify wymaga addytywnej migracji `0002_map_sizes.sql`; lokalny
+`npm run dev` stosuje ją automatycznie. D1 ma własny schemat w
+`cloudflare/d1/migrations/0001_initial.sql`.
 
 Polska gra tower defense działająca na Netlify i Cloudflare Workers. Frontend to HTML,
-JavaScript i SCSS. Netlify obsługuje pełny backend online. Domyślne wdrożenie
-Cloudflare Free uruchamia grę z zapisem lokalnym: pełny replay online nie ma
-potwierdzonej zgodności z limitem 10 ms CPU. Adapter online i wspólna baza
-pozostają w kodzie, ale nie są domyślnym backendem Cloudflare Free.
+JavaScript i SCSS. Główne wdrożenie Cloudflare Free ma pełny backend online:
+lekki Worker kieruje API do SQLite-backed Durable Object, który wykonuje replay
+i zapisuje wynik w D1 `farmwars`. Nie wymaga Hyperdrive, Neon ani Netlify.
+Adapter Netlify/PostgreSQL pozostaje dostępny osobno; dane nie są automatycznie
+kopiowane pomiędzy D1 a PostgreSQL. Tryb `?mode=local` nadal działa bez backendu.
 Konfiguracja obu hostingów: [HOSTING_SETUP.md](HOSTING_SETUP.md).
 
-Osobny lokalny prototyp pełnego zapisu online: `wrangler.prototype.jsonc` i
-`npm run dev:cloudflare:prototype`. Przenosi weryfikację do SQLite-backed
-Durable Object Free. Nie zastępuje produkcji i nie jest automatycznie publikowany.
+Historyczny prototyp PostgreSQL/Hyperdrive pozostaje w `wrangler.prototype.jsonc`.
+Produkcja D1 korzysta z `wrangler.jsonc`, `npm run dev:cloudflare` i
+`npm run deploy:cloudflare`. Zdalny deploy najpierw stosuje migracje D1.
 
 ## Uruchomienie
 
@@ -26,12 +28,14 @@ Wymagany Node.js >=22.12. W katalogu projektu:
 ```powershell
 npm ci
 npm run build
-npm run dev
+npm run dev:cloudflare
 ```
 
-Otwórz `http://localhost:8888`. Polecenie uruchamia Netlify CLI w trybie offline
-oraz stosuje migrację do jego lokalnej bazy. Dane developerskie pozostają w
-`.netlify/`. Ctrl+C zatrzymuje serwer. Zmiany frontendu wymagają ponownego builda.
+Otwórz `http://localhost:8787`. Polecenie stosuje migrację do lokalnej D1
+i uruchamia lokalny workerd/DO; nie używa produkcyjnej bazy. Dane są w
+`.wrangler/`. Alternatywny `npm run dev` nadal uruchamia Netlify/PostgreSQL
+na `http://localhost:8888`, z danymi w `.netlify/`. Ctrl+C zatrzymuje serwer.
+Zmiany frontendu wymagają ponownego builda.
 `npm run sass-compile` kompiluje SCSS, a `npm run watch` obserwuje style.
 
 ## Rozgrywka
@@ -74,9 +78,9 @@ do prywatnej historii; nie jest to system kont użytkowników.
 - `netlify/functions/api.mjs` — API sesji, startu, wyników i historii.
 - `server/` — wspólne API, odtwarzanie gry, wyniki i transakcje.
 - `netlify/server/` — adapter PostgreSQL Netlify i interfejs diagnostyczny Node.
-- `cloudflare/` — Worker, zasoby statyczne i adapter PostgreSQL przez Hyperdrive.
+- `cloudflare/` — produkcyjny adapter D1/DO oraz historyczny prototyp PG/Hyperdrive.
 - `scripts/build-engine.mjs` — generowanie wspólnego modułu silnika bez eval i VM.
-- `wrangler.jsonc` — konfiguracja Cloudflare Workers i Hyperdrive.
+- `wrangler.jsonc` — produkcyjne Workers, SQLite-backed DO i D1.
 - `netlify/database/migrations/0001_initial.sql` — jedyna migracja początkowa.
 - `styles/scss/`, `assets/` — style i grafiki.
 - `tests/` — regresje mechanik i testy API.

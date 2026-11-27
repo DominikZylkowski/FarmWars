@@ -32,8 +32,13 @@ export async function saveResult(db, owner, input, now = Date.now()) {
         return { saved: true };
     }
     const summary = replayResult(run, input.replay, now);
-    await db.query('UPDATE game_runs SET nickname=$1,summary=$2,result_hash=$3,finished_at=$4 WHERE id=$5',
+    const saved = await db.query('UPDATE game_runs SET nickname=$1,summary=$2,result_hash=$3,finished_at=$4 WHERE id=$5 AND result_hash IS NULL RETURNING result_hash',
         [nickname, summary, digest, new Date(now), input.runId]);
+    // Atomowe zatwierdzenie działa także w D1, bez pozorowania SELECT FOR UPDATE.
+    if (!saved.rows.length) {
+        const current = (await db.query('SELECT result_hash FROM game_runs WHERE id=$1 AND session_id=$2', [input.runId, owner])).rows[0];
+        if (current?.result_hash !== digest) throw new ApiError(409, 'Partia ma już inny zapisany wynik.', 'IDEMPOTENCY_CONFLICT');
+    }
     return { saved: true };
 }
 

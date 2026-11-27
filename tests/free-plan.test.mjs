@@ -5,7 +5,7 @@ import worker from '../cloudflare/free-worker.mjs';
 import { validateReplay } from '../server/engine.mjs';
 
 test('konfiguracja Free nie wymaga podwyższonego CPU ani płatnych usług', () => {
-    const config = readFileSync('wrangler.jsonc', 'utf8');
+    const config = readFileSync('wrangler.legacy-free.jsonc', 'utf8');
     assert.doesNotMatch(config, /"cpu_ms"|"queues"|"containers"/);
     assert.match(config, /"main": "cloudflare\/free-worker.mjs"/);
     assert.match(config, /"binding": "HYPERDRIVE"/);

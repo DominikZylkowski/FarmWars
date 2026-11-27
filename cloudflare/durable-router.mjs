@@ -1,11 +1,12 @@
 // Wyłącznie routing. Bez odczytu JSON, sterownika PostgreSQL i wykonywania gry.
 export const CLIENT_IP_HEADER = 'X-FarmWars-Client-IP';
 
-export default {
+export function createDurableRouter({ healthPath = '/__prototype/health', stage = 'prototype', database = 'postgresql' } = {}) {
+    return {
     async fetch(request, env) {
         const url = new URL(request.url);
-        if (url.pathname === '/__prototype/health' && request.method === 'GET') {
-            return Response.json({ stage: 'prototype', verifier: 'durable-object', database: 'postgresql' },
+        if (url.pathname === healthPath && request.method === 'GET') {
+            return Response.json({ stage, verifier: 'durable-object', database },
                 { headers: { 'Cache-Control': 'no-store' } });
         }
         if (url.pathname === '/api/ranking') {
@@ -33,4 +34,7 @@ export default {
         }
         return env.ASSETS.fetch(request);
     }
-};
+    };
+}
+
+export default createDurableRouter();

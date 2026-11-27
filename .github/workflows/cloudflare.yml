@@ -14,7 +14,6 @@ jobs:
     env:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_HYPERDRIVE_ID: ${{ vars.CLOUDFLARE_HYPERDRIVE_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,7 +24,7 @@ jobs:
         shell: bash
         run: |
           missing=0
-          for name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN CLOUDFLARE_HYPERDRIVE_ID; do
+          for name in CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN; do
             if [ -z "${!name}" ]; then
               echo "::error::Brak ustawienia $name w GitHub Settings > Secrets and variables > Actions."
               missing=1
@@ -40,6 +39,7 @@ jobs:
       - run: npm run test:performance
       - run: npm run test:durable
       - run: npm run test:durable:http
+      - run: npm run test:d1
       - run: node --test tests/durable-performance.test.mjs
       - run: npm run test:migration
       - run: npm run check:cloudflare:prototype

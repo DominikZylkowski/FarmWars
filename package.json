@@ -27,8 +27,8 @@
     "pretest:netlify:http": "npm run build:engine",
     "predev": "npm run build:engine",
     "test:hosting": "node scripts/build-engine.mjs && node --test tests/hosting.test.mjs tests/cloudflare-config.test.mjs",
-    "dev:cloudflare": "npm run build && node scripts/dev-cloudflare.mjs",
-    "deploy:cloudflare": "npm run build && node scripts/cloudflare-config.mjs && wrangler deploy --config wrangler.deploy.jsonc",
+    "dev:cloudflare": "npm run build && wrangler d1 migrations apply DB --local && node scripts/dev-cloudflare.mjs",
+    "deploy:cloudflare": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy",
     "check:cloudflare": "npm run build && wrangler deploy --dry-run",
     "test:free": "node scripts/build-engine.mjs && node --test tests/free-plan.test.mjs",
     "test:performance": "node scripts/build-engine.mjs && node scripts/benchmark-free.mjs",
@@ -46,7 +46,8 @@
     "test:maps:http": "node scripts/build-engine.mjs && node --test tests/maps-http.test.mjs",
     "test:optimization": "node scripts/build-engine.mjs && node --test tests/optimization.test.mjs",
     "test:performance:matrix": "npm run build && node tests/performance-matrix.mjs",
-    "test:performance:replays": "node scripts/build-engine.mjs && node tests/replay-performance-matrix.mjs"
+    "test:performance:replays": "node scripts/build-engine.mjs && node tests/replay-performance-matrix.mjs",
+    "test:d1": "node scripts/build-engine.mjs && node --test tests/d1-http.test.mjs"
   },
   "dependencies": {
     "@netlify/database": "^2.0.4",

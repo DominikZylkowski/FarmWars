@@ -1,17 +1,24 @@
 {
     "$schema": "node_modules/wrangler/config-schema.json",
     "name": "farmwars",
-    "main": "cloudflare/free-worker.mjs",
+    "main": "cloudflare/d1-worker.mjs",
     "compatibility_date": "2026-11-27",
     "compatibility_flags": ["nodejs_compat"],
+    "workers_dev": true,
     "assets": {
         "directory": "./dist",
         "binding": "ASSETS",
-        "run_worker_first": ["/", "/index.html", "/api", "/api/*"]
+        "run_worker_first": ["/api", "/api/*", "/__health"]
     },
-    "hyperdrive": [{
-        "binding": "HYPERDRIVE",
-        // Zastąp identyfikatorem konfiguracji wskazującej ISTNIEJĄCĄ bazę Netlify.
-        "id": "00000000000000000000000000000000"
-    }]
+    "d1_databases": [{
+        "binding": "DB",
+        "database_name": "farmwars",
+        "database_id": "96bf7080-dbd0-4055-a5cd-12a7cfa6b914",
+        "migrations_dir": "cloudflare/d1/migrations"
+    }],
+    "durable_objects": {
+        "bindings": [{ "name": "REPLAY_VERIFIERS", "class_name": "D1ReplayVerifier" }]
+    },
+    "migrations": [{ "tag": "d1-v1", "new_sqlite_classes": ["D1ReplayVerifier"] }],
+    "observability": { "enabled": true }
 }

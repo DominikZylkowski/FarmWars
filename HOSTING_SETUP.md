@@ -1,4 +1,74 @@
-# FarmWars — prototyp Durable Objects na darmowym planie
+# FarmWars — Cloudflare Free: D1 i Durable Objects
+
+## Bieżące wdrożenie: nowa, czysta baza D1
+
+Aktualny `wrangler.jsonc` publikuje **pełne API online**, bez Hyperdrive,
+Neon i Netlify. Baza `farmwars` ma ID `96bf7080-dbd0-4055-a5cd-12a7cfa6b914`
+z panelu właściciela. ID nie jest hasłem. Binding to `DB`; klasa
+`D1ReplayVerifier` używa SQLite-backed Durable Objects z migracją `d1-v1`.
+Router tylko przekazuje żądanie; JSON, sesje, SQL i pełny replay są liczone w DO.
+Nie ustawiono płatnego limitu CPU. Obowiązują limity darmowych planów D1/DO/Workers.
+
+### Ustawienia Workers Builds
+
+**Workers & Pages → farmwars → Settings → Build**:
+
+| Pole | Wartość |
+| --- | --- |
+| Production branch | `master` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler d1 migrations apply DB --remote && npx wrangler deploy` |
+
+Nie dodawaj `CLOUDFLARE_HYPERDRIVE_ID`, połączenia PostgreSQL ani hasła bazy.
+Native Workers Builds korzysta ze swojego uwierzytelniania Cloudflare. Następnie
+wybierz **Retry build**. Jeśli wcześniejszy ręczny token nie ma uprawnień D1,
+konieczne będzie nadanie przez właściciela odpowiedniego dostępu lub użycie
+automatycznego uwierzytelniania Workers Builds — kod nie obchodzi uprawnień.
+
+Przy zwykłym CLI po zalogowaniu: `npm run deploy:cloudflare` buduje pliki,
+stosuje migracje wyłącznie tej D1, a dopiero potem publikuje Workera. Automatyczny
+workflow GitHub wymaga nadal `CLOUDFLARE_ACCOUNT_ID` i `CLOUDFLARE_API_TOKEN`;
+nie jest potrzebny do niezależnego wdrażania przez Workers Builds.
+
+### Tabele i zgodność
+
+`cloudflare/d1/migrations/0001_initial.sql` tworzy wyłącznie `game_sessions`,
+`game_runs` i `api_rate_limits` oraz indeksy. Nie importuje i nie usuwa danych
+Netlify. Pole mapy jest od początku w schemacie D1. Skrypt jest idempotentny,
+więc można zastosować go również w konsoli tej pustej D1; Wrangler prowadzi
+swoją tabelę historii migracji. Nie wklejaj do D1 migracji PostgreSQL.
+
+Wspólne API i silnik są zachowane. D1 tłumaczy parametry na `?N`, daty na ISO
+i JSON na tekst. Każde żądanie korzysta z nowej sesji `first-primary`.
+Nie emuluje transakcji PostgreSQL ani ich rollbacku: start i limity są atomowymi
+upsertami, a wynik jest zatwierdzany przez warunkowe UPDATE (CAS) i sprawdzenie
+hasha przy wyścigu. Zużyte limity pozostają zużyte także po odrzuconej operacji.
+Unikalność, właściciel, CSRF, origin, rozmiar żądania, czas ścienny, wersja reguł,
+pełny replay i zgodność ponowienia są sprawdzane tak jak w adapterze PG.
+
+Netlify Functions oraz konfiguracja PostgreSQL pozostają w repozytorium jako
+osobny adapter; nie są potrzebne Cloudflare i nie wykonano migracji starej bazy.
+Poprzedni wariant wyłącznie lokalny jest w `wrangler.legacy-free.jsonc`.
+Prototyp PG/Hyperdrive pozostaje w `wrangler.prototype.jsonc` i nie jest
+publikowany poleceniem produkcyjnym.
+
+### Uruchomienie i sprawdzenie
+
+- `npm run dev:cloudflare` — lokalna D1 i lokalne DO; bez połączenia z produkcją.
+- `npm run test:d1` — prawdziwy lokalny workerd, D1 i DO: sesje, CSRF, limity,
+  pełna wygrana, 5 map × 10 prędkości, równoczesne zapisy i restart runtime.
+- `npm run check:cloudflare` — build i dry-run, bez publikacji i migracji zdalnej.
+- `GET /__health` — identyfikacja wdrożenia (`database=d1`, `verifier=durable-object`).
+- Otwórz grę bez `?mode=local`, aby korzystać z zapisu online.
+
+Sukces dry-run nie dowodzi utworzenia zdalnych tabel ani poprawnego zapisu online.
+Po publikacji trzeba sprawdzić sesję, start, legalny wynik i odczyt historii
+na rzeczywistej domenie. Wyniki poniższych historycznych etapów nie zastępują
+tego sprawdzenia.
+
+---
+
+## Historia: PostgreSQL/Hyperdrive i prototyp
 
 ## Cloudflare Workers Builds: naprawa błędu 10157
 
