@@ -51,6 +51,13 @@ try {
             const mower = await page.locator('#lawnmowerButton').boundingBox();
             assert.ok(mower.x >= 0 && mower.y >= 0 && mower.x + mower.width <= width && mower.y + mower.height <= height);
             await page.screenshot({ path: 'reports/mobile-ui/mower-' + width + 'x' + height + '.png' });
+            for (let level = 1; level <= 5; level++) {
+                await page.evaluate(level => { gameState.lawnmowerLevel = level; renderGameState(); }, level);
+                await page.waitForFunction(level => {
+                    const image = document.getElementById('lawnmowerImage');
+                    return image.complete && image.naturalWidth > 0 && image.getAttribute('src') === 'assets/images/lawnmower_lvl' + level + '.png';
+                }, level);
+            }
             await page.locator('#closeLawnmowerButton').click();
         }
         for (const mode of ['standard', 'endless']) for (const ending of ['gameOver', 'gameWin']) {

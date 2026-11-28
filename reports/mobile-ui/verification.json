@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-28T18:42:15.862Z",
+  "checkedAt": "2026-11-28T20:02:37.820Z",
   "regression": {
     "passed": 125,
     "failed": 0
@@ -54,10 +54,12 @@
       "seed gain notifications"
     ]
   },
-  "pendingAssets": [
-    "lawnmower_lvl2.png",
-    "lawnmower_lvl3.png",
-    "lawnmower_lvl4.png",
-    "lawnmower_lvl5.png"
+  "pendingAssets": [],
+  "lawnmowerImagesChecked": [
+    1,
+    2,
+    3,
+    4,
+    5
   ]
 }
