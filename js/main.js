@@ -825,12 +825,12 @@ function updateLawnmowerUI() {
     const label = active ? 'Poz. ' + level + ' · ' + GAME_CONFIG.lawnmowerIntervals[level - 1] / 1000 + ' s' : 'Po 3. rundzie';
     const text = document.getElementById('lawnmowerLabel');
     if (text.textContent !== label) text.textContent = label;
-    button.setAttribute('aria-label', active ? 'Kosiarka, poziom ' + level + '. Kliknij, aby ulepszyć.' : 'Kosiarka dostępna po 3. rundzie');
+    button.setAttribute('aria-label', active ? 'Kret, poziom ' + level + '. Kliknij, aby ulepszyć.' : 'Kret dostępny po 3. rundzie');
     const image = document.getElementById('lawnmowerImage');
-    const src = 'assets/images/lawnmower_lvl' + Math.max(1, level) + '.png';
+    const src = 'assets/images/mole_lvl' + Math.max(1, level) + '.png';
     if (image.dataset.level !== String(Math.max(1, level))) {
         image.dataset.level = String(Math.max(1, level));
-        image.onerror = () => { image.onerror = null; image.setAttribute('src', 'assets/images/lawnmower_lvl1.png'); };
+        image.onerror = () => { image.onerror = null; image.setAttribute('src', 'assets/images/mole_lvl1.png'); };
         image.setAttribute('src', src);
     }
     const panel = document.getElementById('lawnmowerPanel');

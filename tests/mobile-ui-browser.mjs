@@ -55,7 +55,7 @@ try {
                 await page.evaluate(level => { gameState.lawnmowerLevel = level; renderGameState(); }, level);
                 await page.waitForFunction(level => {
                     const image = document.getElementById('lawnmowerImage');
-                    return image.complete && image.naturalWidth > 0 && image.getAttribute('src') === 'assets/images/lawnmower_lvl' + level + '.png';
+                    return image.complete && image.naturalWidth > 0 && image.getAttribute('src') === 'assets/images/mole_lvl' + level + '.png';
                 }, level);
             }
             await page.locator('#closeLawnmowerButton').click();
