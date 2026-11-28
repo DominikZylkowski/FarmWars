@@ -600,3 +600,31 @@ test('jeż: pięć grafik i poziomów HP, koszty ulepszeń, naprawy oraz wznowie
     assert.equal(game.run('gameState.tiles[hedgehog.id].object.hp'), 58.5);
     assert.match(game.run('tileViews[hedgehog.id].object.style.backgroundImage'), /hedgehog_lvl_5/);
 });
+
+
+test('Escape i wyjście z pełnego ekranu pauzują raz niezależnie od kolejności zdarzeń', () => {
+    for (const order of ['key-first', 'fullscreen-first']) {
+        const game = createGame(); game.start();
+        game.document.fullscreenElement = new game.Element('html');
+        if (order === 'key-first') game.run("window.onkeydown({key:'Escape',repeat:false});");
+        game.document.fullscreenElement = null;
+        game.run('handleFullscreenChange();');
+        if (order === 'fullscreen-first') game.run("window.onkeydown({key:'Escape',repeat:false});");
+        assert.equal(game.run('gameState.gamePaused'), true);
+        assert.equal(game.document.getElementById('gameMenu').classList.contains('is-hidden'), false);
+        const before = game.summary().totalScore;
+        game.advance(1000);
+        assert.equal(game.summary().totalScore, before);
+        game.run("window.onkeydown({key:'Escape',repeat:false});");
+        assert.equal(game.run('gameState.gamePaused'), false);
+    }
+});
+
+test('wejście w pełny ekran nie pauzuje gry ani nie wznawia istniejącej pauzy', () => {
+    const game = createGame(); game.start();
+    game.document.fullscreenElement = new game.Element('html');
+    game.run('handleFullscreenChange();');
+    assert.equal(game.run('gameState.gamePaused'), false);
+    game.run('setGamePaused(true);handleFullscreenChange();');
+    assert.equal(game.run('gameState.gamePaused'), true);
+});

@@ -306,10 +306,17 @@ function togglePause() {
 
 window.addEventListener('resize', scheduleAppScaleUpdate);
 window.addEventListener('orientationchange', scheduleAppScaleUpdate);
-document.addEventListener('fullscreenchange', () => {
+let fullscreenEscapeGuardUntil = 0;
+function handleFullscreenChange() {
+    if (!document.fullscreenElement) {
+        // Escape może dotrzeć przed fullscreenchange albo już po nim.
+        fullscreenEscapeGuardUntil = performance.now() + 300;
+        if (gameState.gameStarted && !gameState.gameEnded) setGamePaused(true);
+    }
     syncFullscreenButton();
     scheduleAppScaleUpdate();
-});
+}
+document.addEventListener('fullscreenchange', handleFullscreenChange);
 window.matchMedia?.('(any-pointer: coarse)').addEventListener?.('change', scheduleAppScaleUpdate);
 window.addEventListener('scroll', positionBuildingUpgrade, { capture: true, passive: true });
 window.visualViewport?.addEventListener('resize', scheduleAppScaleUpdate);
@@ -1050,6 +1057,11 @@ function setupInteraction() {
     window.onkeydown = (e) => {
         if (e.repeat) return;
         if (e.key === 'Escape' && !gameState.tutorialVisible) {
+            if (performance.now() < fullscreenEscapeGuardUntil) return;
+            if (document.fullscreenElement && gameState.gameStarted && !gameState.gameEnded) {
+                setGamePaused(true);
+                return;
+            }
             if (removingBuilding) {
                 removingBuilding = false;
                 updateVisualHighlights();
