@@ -3124,15 +3124,16 @@ tr[data-place="3"] .ranking__place {
 
 .lawnmower {
   position: absolute;
-  bottom: 8%;
+  top: calc(50% + clamp(28px, 5vw, 100px));
   left: 50%;
   transform: translateX(-50%);
   width: min(110px, 100%);
   min-height: 44px;
   padding: 2px;
-  border: 2px solid #3b4c26;
-  background: #d9d7a1;
-  color: #24351d;
+  border: 0;
+  background: transparent;
+  color: #fff0c2;
+  text-shadow: 1px 1px 0 #2d2518;
   font: inherit;
   font-size: 1rem;
   cursor: pointer;
@@ -3145,6 +3146,10 @@ tr[data-place="3"] .ranking__place {
 }
 .lawnmower span {
   display: block;
+}
+.lawnmower:focus-visible {
+  outline: 2px solid #ffe59c;
+  outline-offset: 2px;
 }
 .lawnmower:disabled {
   filter: grayscale(0.8);
