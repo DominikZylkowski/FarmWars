@@ -73,3 +73,25 @@ test('serwer odtwarza pełną legalną partię z ulepszeniami kosiarki', async (
     assert.equal(summary.totalScore, fixture.summary.totalScore);
     assert.deepEqual(summary.points, fixture.summary.points);
 });
+
+
+test('animacja zbioru jest wyłącznie wizualna, pauzuje i znika po końcu oraz nowej grze', () => {
+    const game = createGame(); game.start();
+    game.run("gameState.level=4;unlockLawnmower();gameState.tiles.forEach(t=>t.object=null);gameState.tiles[24].object=createBoardObject('grass',{hp:1,size:3});collectWithLawnmower();renderGameState();");
+    assert.equal(game.run('gameState.seedCount'), 3);
+    assert.equal(game.run('moleCollectionViews.length'), 1);
+    game.advance(400);
+    const before = game.run('moleCollectionViews[0].mole.style.transform');
+    game.run('setGamePaused(true);');
+    game.advance(5000);
+    assert.equal(game.run('moleCollectionViews[0].mole.style.transform'), before);
+    assert.equal(game.run('gameState.seedCount'), 3);
+    game.run('setGamePaused(false);');
+    game.advance(800);
+    assert.equal(game.run('moleCollectionViews.length'), 0);
+    game.run("gameState.tiles[24].object=createBoardObject('stone',{hp:1,size:2});collectWithLawnmower();renderGameState();gameOver();renderGameState();");
+    assert.equal(game.run('moleCollectionViews.length'), 0);
+    assert.equal(game.run('pendingMoleCollections.length'), 0);
+    game.run('returnToMainMenu();');
+    assert.equal(game.run('moleCollectionViews.length'), 0);
+});

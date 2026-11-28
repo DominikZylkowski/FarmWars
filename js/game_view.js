@@ -11,6 +11,74 @@ const healthValues = new WeakMap();
 const projectileViewPool = [];
 let projectileLayoutKey = '';
 const destructibleItems = new Set(['woodFence', 'stoneWall', 'tree', 'cannon', 'quarry']);
+const pendingMoleCollections = [];
+const moleCollectionViews = [];
+
+// Efekt należy wyłącznie do widoku. Serwer nadal wykonuje niezmieniony zbiór.
+const collectMoleResourceModel = collectWithLawnmower;
+collectWithLawnmower = function () {
+    const deposits = gameState.tiles.filter(tile => ['grass', 'stone'].includes(tile.object?.type))
+        .map(tile => ({ tileId: tile.id, object: tile.object }));
+    collectMoleResourceModel();
+    const collected = deposits.find(entry => gameState.tiles[entry.tileId].object !== entry.object);
+    if (collected) pendingMoleCollections.push({ tileId: collected.tileId, type: collected.object.type,
+        size: collected.object.size, level: gameState.lawnmowerLevel, at: getGameTime() });
+};
+
+function clearMoleCollections() {
+    pendingMoleCollections.length = 0;
+    for (const view of moleCollectionViews) view.element.remove();
+    moleCollectionViews.length = 0;
+}
+
+function renderMoleCollections() {
+    if (gameState.gameEnded || !gameState.gameStarted) return clearMoleCollections();
+    const now = getGameTime();
+    for (const event of pendingMoleCollections.splice(0)) {
+        const duration = Math.min(1100, GAME_CONFIG.lawnmowerIntervals[event.level - 1] * 0.9);
+        if (now - event.at >= duration || gameState.tiles[event.tileId].object) continue;
+        const element = document.createElement('div');
+        element.className = 'mole-collection';
+        element.setAttribute('aria-hidden', 'true');
+        const hole = document.createElement('div');
+        hole.className = 'mole-collection__hole';
+        const dirt = document.createElement('div');
+        dirt.className = 'mole-collection__dirt';
+        const burrow = document.createElement('div');
+        burrow.className = 'mole-collection__burrow';
+        const mole = document.createElement('img');
+        mole.className = 'mole-collection__mole';
+        mole.src = `assets/images/mole_lvl${event.level}.png`;
+        mole.alt = '';
+        burrow.appendChild(mole);
+        const resource = document.createElement('div');
+        resource.className = `game-tile__${event.type} game-tile__${event.type}--size-${event.size} mole-collection__resource`;
+        element.append(hole, dirt, burrow, resource);
+        tileViews[event.tileId].element.appendChild(element);
+        moleCollectionViews.push({ ...event, duration, element, hole, dirt, mole, resource });
+    }
+    for (let i = moleCollectionViews.length - 1; i >= 0; i--) {
+        const view = moleCollectionViews[i];
+        const t = Math.max(0, (now - view.at) / view.duration);
+        if (t >= 1 || gameState.tiles[view.tileId].object) {
+            view.element.remove();
+            moleCollectionViews.splice(i, 1);
+            continue;
+        }
+        const rise = Math.min(1, Math.max(0, (t - 0.08) / 0.3));
+        const sink = Math.min(1, Math.max(0, (t - 0.58) / 0.35));
+        const height = (1 - (1 - rise) ** 3) * (1 - sink ** 2);
+        const pickup = Math.min(1, Math.max(0, (t - 0.35) / 0.35));
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+        view.mole.style.transform = reduced ? 'none' : `translateY(${(1 - height) * 105}%) rotate(${Math.sin(t * Math.PI * 4) * 3 * height}deg)`;
+        view.mole.style.opacity = reduced ? String(1 - sink) : '1';
+        view.hole.style.transform = `scale(${Math.min(1, t * 7) * (1 - Math.max(0, (t - 0.85) / 0.15))})`;
+        view.dirt.style.opacity = String(Math.max(0, 1 - t / 0.45));
+        view.dirt.style.transform = reduced ? 'none' : `translateY(${-Math.sin(t * Math.PI * 3) * 12}%) scale(${0.7 + t * 1.5})`;
+        view.resource.style.transform = reduced ? 'none' : `translate(${pickup * 14}%, ${pickup * 30}%) scale(${1 - pickup * 0.75}) rotate(${-pickup * 18}deg)`;
+        view.resource.style.opacity = String(1 - pickup);
+    }
+}
 
 function scheduleGameFrame() {
     if (gameFrameId !== null || gameState.gamePaused || gameState.gameEnded || document.hidden) return;
@@ -44,6 +112,7 @@ function captureBoardGeometry() {
 }
 
 function renderBoard() {
+    clearMoleCollections();
     const grid = document.getElementById('gameGrid');
     if (!grid) return;
     grid.replaceChildren();
@@ -325,6 +394,7 @@ function renderGameState() {
         updateResourcesUI();
         updateScoreUI();
     }
+    renderMoleCollections();
     updateLawnmowerUI();
     updateVisualHighlights();
     updateBuildingUpgrade();

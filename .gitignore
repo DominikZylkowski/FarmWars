@@ -18,3 +18,5 @@ npm-debug.log
 /.dev.vars.*
 /wrangler.deploy.jsonc
 /wrangler.prototype.deploy.jsonc
+
+/reports/mole-animation/frame-*.png
