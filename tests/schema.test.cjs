@@ -4,7 +4,7 @@ const fs = require('node:fs');
 
 test('czysty schemat zawiera tylko sesje, partie z wynikami i limity', () => {
     const migrations = fs.readdirSync('netlify/database/migrations');
-    assert.deepEqual(migrations, ['0001_initial.sql', '0002_map_sizes.sql']);
+    assert.deepEqual(migrations, ['0001_initial.sql', '0002_map_sizes.sql', '0003_verifications.sql']);
     const mapMigration = fs.readFileSync('netlify/database/migrations/0002_map_sizes.sql', 'utf8');
     assert.match(mapMigration, /DEFAULT 'normal'/);
     assert.doesNotMatch(mapMigration, /\b(DROP|TRUNCATE|DELETE)\b/);

@@ -86,9 +86,10 @@ function simulateBalance(seed, options = {}) {
             if (buy(cannons, 'cannon') || buy(walls, 'stoneWall') || upgrade(cannons)) return;
         }
         let real = 0;
-        for (real = 250; real <= 3600000 && !gameState.gameEnded; real += 250) {
+        for (real = 250; real <= (options.maxRealTimeMs ?? 3600000) && !gameState.gameEnded; real += 250) {
             advanceGameTo(real);
             if (gameState.gameEnded) break;
+            if (real > (options.playUntilMs ?? Infinity)) continue;
             if (real % (options.collectionInterval ?? 1000) === 0) {
                 for (const tile of gameState.tiles) {
                     if (['grass', 'stone'].includes(tile.object?.type)) act({ type: 'collect', tileId: tile.id });

@@ -40,7 +40,9 @@ function mountScoreSaveForm(container) {
         saving = true;
         saveButton.disabled = true;
         try {
-            await rankingRepository.saveResult(input.value, summary);
+            await rankingRepository.saveResult(input.value, summary, percent => {
+                message.textContent = `Sprawdzanie wyniku… ${percent}%`;
+            });
             saved = true;
             input.disabled = true;
             message.textContent = 'Wynik zapisany! Możesz teraz otworzyć ranking.';

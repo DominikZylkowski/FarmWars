@@ -177,10 +177,10 @@ const rankingRepository = {
         return data.players.find(player => player.playerId === data.lastPlayerId)?.nickname || '';
     },
 
-    async saveResult(nickname, summary) {
+    async saveResult(nickname, summary, onProgress = () => {}) {
         nickname = validateNickname(nickname);
         summary = validateScoreSummary(summary);
-        if (onlineRanking) return onlineRanking.saveResult(nickname, summary);
+        if (onlineRanking) return onlineRanking.saveResult(nickname, summary, onProgress);
         const save = () => saveLocalResult(nickname, summary);
         // Web Locks serializuje zapis również między kartami tej samej witryny.
         const write = async () => {
@@ -326,9 +326,13 @@ const onlineRanking = (() => {
             const results = await getHistory();
             return results[0]?.nickname || '';
         },
-        async saveResult(nickname, summary) {
+        async saveResult(nickname, summary, onProgress = () => {}) {
             const payload = replaySession.payload();
-            const saved = await mutate('result', { ...payload, nickname });
+            let saved = await mutate('result', { ...payload, nickname });
+            while (saved.pending) {
+                onProgress(Math.min(99, Math.floor(saved.verifiedMs / saved.endMs * 100)));
+                saved = await mutate('result', { runId: saved.runId, verificationId: saved.verificationId });
+            }
             historyCache.clear();
             return saved;
         }

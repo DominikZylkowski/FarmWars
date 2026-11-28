@@ -30,7 +30,59 @@ stosuje migracje wyłącznie tej D1, a dopiero potem publikuje Workera. Automaty
 workflow GitHub wymaga nadal `CLOUDFLARE_ACCOUNT_ID` i `CLOUDFLARE_API_TOKEN`;
 nie jest potrzebny do niezależnego wdrażania przez Workers Builds.
 
-### Tabele i zgodność
+### Długie partie: zapis 4 h i weryfikacja etapowa
+
+Gra nadal zapisuje akcje w pamięci przeglądarki oraz lokalnym zapisie podczas
+rozgrywki. Przy zapisie końcowego wyniku wysyła replay raz, a nie z każdym ruchem.
+Format `compact-v1` przechowuje dokładne czasy i argumenty w krótkich tablicach;
+nie zaokrągla czasu i nie usuwa akcji. Stary format nadal jest przyjmowany.
+
+Partie z ponad 20 000 akcji lub końcem replay przekraczającym godzinę są
+odtwarzane etapowo. `POST /api/ranking?action=result` zwraca `202` z postępem,
+a klient automatycznie ponawia z `{runId,verificationId}`. Każdy etap ma limit
+4000 akcji i najwyżej 90 000 kroków symulacji również przy 3×. Limit kontrolny
+8 s w silniku nie został podniesiony. Suma całej weryfikacji może potrwać dłużej;
+interfejs pokazuje postęp. Zamknięcie/utrata odpowiedzi serwera nie cofa już
+zatwierdzonych checkpointów. Przy utracie sieci użyj ponownie zapisu na tym samym
+ekranie końcowym; nie zamykaj karty przed komunikatem o zapisaniu wyniku.
+
+Serwer zapisuje wejście i stan w dwóch rekordach pomocniczej tabeli
+`game_verifications`, powiązanych z partią, skrótem wejścia i rewizją CAS.
+Klient nie przesyła ani nie modyfikuje checkpointu. Każda kontynuacja sprawdza
+właściciela, CSRF i hash. Wynik trafia do historii dopiero po pełnej weryfikacji;
+wtedy pomocnicze rekordy są usuwane. Porzucone zadania wygasają po 24 h;
+kolejne długie zapisy sprzątają je małymi partiami. Restart procesu/DO nie usuwa postępu.
+Zwykłe zapisy nadal mają limit 10/min na sesję; uwierzytelnione kontynuacje
+mają oddzielny limit 120/min. Zadanie ma najwyżej 512 etapów.
+
+Addytywne migracje:
+
+- D1: `cloudflare/d1/migrations/0002_verifications.sql`;
+- PostgreSQL: `netlify/database/migrations/0003_verifications.sql`.
+
+`npm run deploy:cloudflare` stosuje migracje D1; `npm run dev` stosuje migracje
+lokalnego PostgreSQL. W istniejącym PostgreSQL zastosuj `0003_verifications.sql`
+kontem uprawnionym do tworzenia tabel. API dodatkowo wykonuje idempotentne
+`CREATE TABLE IF NOT EXISTS` przy pierwszym długim zapisie, co obsługuje także
+istniejącą D1, gdy stary Build używa samego `wrangler deploy`. Nie wymaga nowych
+sekretów, płatnego planu, drugiej bazy ani zmian `wrangler.jsonc`/`netlify.toml`.
+Migracje nie kasują ani nie zmieniają istniejących wyników.
+
+Nadal obowiązują zabezpieczające granice: 200 000 akcji, 24 h aktywnego czasu,
+2 MB całego żądania, 1,9 MB wejścia zadania i 1,9 MB pojedynczego checkpointu.
+Gra bez końca nie oznacza nieograniczonego obciążenia darmowej usługi. Pozostają
+również dobowe limity Free. Nie ma automatycznego kupowania dodatkowych zasobów.
+
+Testy: `npm test`, `npm run test:d1`, `npm run test:hosting`,
+`npm run test:long:http`. Ten ostatni używa niezależnie wygenerowanego, legalnego
+replay 4 h 00 min 29 s na mapie 10 × 20 (43 663 akcje), kontroluje zgodność punktów,
+restart w trakcie, izolację sesji, CSRF i retry. Raport jest w
+`reports/four-hour-online.json`. Czasy HTTP lokalnego workerd nie są pomiarem
+produkcyjnego CPU Cloudflare; panel produkcji musi nadal potwierdzić brak błędów
+1102 przy rzeczywistym ruchu. Domyślny limit CPU DO opisuje
+[dokumentacja Cloudflare](https://developers.cloudflare.com/durable-objects/platform/limits/).
+
+### Podstawowy schemat danych
 
 `cloudflare/d1/migrations/0001_initial.sql` tworzy wyłącznie `game_sessions`,
 `game_runs` i `api_rate_limits` oraz indeksy. Nie importuje i nie usuwa danych

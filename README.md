@@ -11,9 +11,15 @@ ekonomia i nagrody za przeciwników pozostają takie same.
 Rankingi są rozdzielone według mapy i trybu. Tryb przypina serwer przy starcie
 przez osobny hash reguł w istniejącym polu `rules_version`; wynik klienta nie
 może zmienić trybu. Nie wymaga to migracji ani usuwania danych.
-Dotychczasowe limity bezpiecznego zapisu online nadal obowiązują: 24 godziny
-aktywnego czasu partii, 20 000 akcji, limit rozmiaru żądania i czasu weryfikacji.
+Limity bezpiecznego zapisu online: 24 godziny aktywnego czasu partii,
+200 000 akcji, 2 MB żądania i 1,9 MB skompaktowanego wejścia zadania.
+Od 1000 akcji przeglądarka przechowuje bezstratny, krótszy zapis. Długie partie
+są sprawdzane etapowo, ze stanem zapisanym wyłącznie na serwerze. Po zakończeniu
+gry cały replay wysyłany jest raz; kolejne żądania przekazują tylko identyfikator
+weryfikacji. Podczas samej gry nadal nie ma zapytań z każdą akcją.
 „Bez końca” oznacza brak końcowej fali, nie nieograniczony rozmiar replay.
+Test ponad 4 h: `npm run test:long:http` (lokalne PostgreSQL i workerd/D1,
+bez produkcyjnej bazy). Wyniki: [reports/four-hour-online.json](reports/four-hour-online.json).
 Raport implementacji i pomiarów map:
 [reports/map-sizes.md](reports/map-sizes.md).
 

@@ -1,4 +1,5 @@
-import { executeReplay, rulesVersion, endlessRulesVersion, mapDefinitions } from './generated/game-runtime.mjs';
+import { createReplaySession, rulesVersion, endlessRulesVersion, mapDefinitions } from './generated/game-runtime.mjs';
+import replayCodec from '../js/replay_codec.js';
 export { rulesVersion, endlessRulesVersion };
 export function isEndlessRulesVersion(version) {
     return version === endlessRulesVersion || ['c530e03296b9cf47cf6be0d165d0b6f3b3a3a0c90d003b90ac2b309f343dcff7',
@@ -18,7 +19,7 @@ export class ApiError extends Error {
 
 export function validateReplay(replay, mapId = 'normal') {
     const map = serverMap(mapId);
-    if (!replay || !Array.isArray(replay.events) || replay.events.length > 20000 ||
+    if (!replay || !Array.isArray(replay.events) || replay.events.length > replayCodec.maxEvents ||
         !Number.isFinite(replay.endMs) || replay.endMs < 0 || replay.endMs > 86400000) {
         throw new ApiError(400, 'Nieprawidłowy zapis akcji.');
     }
@@ -44,7 +45,7 @@ export function validateReplay(replay, mapId = 'normal') {
     }
 }
 
-export function replayResult(run, replay, now = Date.now()) {
+export function replayChunk(run, replay, checkpoint = null, now = Date.now(), staged = true) {
     const map = serverMap(run.map_id ?? 'normal');
     validateReplay(replay, map.id);
     const legacyNormal = map.id === 'normal' && run.rules_version === 'f0b6f7d7ddd242dba3afdc4b38bc19c3cada813e11df6055b5c7f75f2664c507';
@@ -63,14 +64,16 @@ export function replayResult(run, replay, now = Date.now()) {
     if (replay.endMs > now - new Date(run.created_at).getTime() + 1000) throw new ApiError(422, 'Czas gry przekracza czas od rozpoczęcia partii.', 'INVALID_REPLAY');
     let result;
     try {
-        result = executeReplay(Number(run.seed), Number(run.initial_speed), run.client_run_id, replay, map.id,
+        result = createReplaySession(Number(run.seed), Number(run.initial_speed), run.client_run_id, map.id,
             legacyNormal || optimizedCompatible ? 0 : undefined, endless ? 'endless' : 'standard',
-            run.rules_version === rulesVersion || run.rules_version === endlessRulesVersion);
+            run.rules_version === rulesVersion || run.rules_version === endlessRulesVersion, checkpoint).process(replay, staged);
     } catch {
         throw new ApiError(422, 'Nie udało się zweryfikować przebiegu partii.', 'INVALID_REPLAY');
     }
-    if (!result) throw new ApiError(422, 'Akcje nie prowadzą do zakończonej rozgrywki.', 'INVALID_REPLAY');
-    const summary = JSON.parse(result);
-    summary.finishedAt = new Date(now).toISOString();
-    return summary;
+    if (result.done) result.summary.finishedAt = new Date(now).toISOString();
+    return result;
+}
+
+export function replayResult(run, replay, now = Date.now()) {
+    return replayChunk(run, replay, null, now, false).summary;
 }

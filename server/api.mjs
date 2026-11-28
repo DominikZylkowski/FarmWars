@@ -49,9 +49,11 @@ export function createHandler({ transact, clock = Date.now } = {}) {
             const now = clock();
             const token = request.headers.get('cookie')?.split(';').map(part => part.trim()).find(part => part.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1);
             const tokenHash = token && /^[a-f0-9]{64}$/.test(token) ? hash(token) : null;
-            const limits = { session: 20, start: 10, result: 10, history: 30 };
+            const continuation = action === 'result' && typeof input.verificationId === 'string' && /^[a-f0-9]{64}$/.test(input.verificationId);
+            const bucket = continuation ? 'result-progress' : action;
+            const limits = { session: 20, start: 10, result: 10, history: 30, 'result-progress': 120 };
             const gate = await transact(async db => {
-                if (!await rateLimit(db, `ip:${context.ip || 'local'}:${action}`, limits[action] * 3, now)) return { limited: true };
+                if (!await rateLimit(db, `ip:${context.ip || 'local'}:${bucket}`, limits[bucket] * 3, now)) return { limited: true };
                 let session = tokenHash ? (await db.query('SELECT id,csrf FROM game_sessions WHERE token_hash=$1 AND expires_at>$2', [tokenHash, new Date(now)])).rows[0] : null;
                 if (action === 'session') {
                     if (Object.keys(input).length) throw new ApiError(400, 'Nieprawidłowe dane sesji.');
@@ -64,7 +66,7 @@ export function createHandler({ transact, clock = Date.now } = {}) {
                     }
                     await db.query('DELETE FROM api_rate_limits WHERE bucket IN (SELECT bucket FROM api_rate_limits WHERE window_start<$1 LIMIT 100)', [Math.floor(now / 60000) - 2]);
                 }
-                return { session, limited: session && !await rateLimit(db, `session:${session.id}:${action}`, limits[action], now) };
+                return { session, limited: session && !await rateLimit(db, `session:${session.id}:${bucket}`, limits[bucket], now) };
             });
             if (gate.limited) throw new ApiError(429, 'Zbyt wiele żądań. Spróbuj za chwilę.', 'RATE_LIMITED');
             const session = gate.session;
@@ -87,6 +89,7 @@ export function createHandler({ transact, clock = Date.now } = {}) {
             if (status === 429) headers['Retry-After'] = '60';
             body = { error: error.message, code: error.code };
         }
+        if (body.pending) status = 202;
         return new Response(JSON.stringify(body), { status, headers });
     };
 }

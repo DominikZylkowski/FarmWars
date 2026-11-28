@@ -25,7 +25,12 @@ const replaySession = (() => {
         },
         record(action) {
             if (!data || !gameState.gameStarted) return;
-            data.events.push({ ...action, at: scoreState.activeTimeMs });
+            const event = { ...action, at: scoreState.activeTimeMs };
+            data.events.push(data.eventEncoding ? replayCodec.encode(event) : event);
+            if (!data.eventEncoding && data.events.length >= 1000) {
+                data.events = data.events.map(replayCodec.encode);
+                data.eventEncoding = 'compact-v1';
+            }
         },
         export() { return data ? JSON.parse(JSON.stringify(data)) : null; },
         restore(saved) {
@@ -33,7 +38,9 @@ const replaySession = (() => {
         },
         payload() {
             if (!data) throw new Error('Brak zweryfikowanego startu tej partii. Rozpocznij nową grę.');
-            return { runId: data.runId, replay: { events: data.events, endMs: scoreState.activeTimeMs } };
+            const replay = { ...(data.eventEncoding ? { format: data.eventEncoding } : {}),
+                events: data.events, endMs: scoreState.activeTimeMs };
+            return { runId: data.runId, replay: !data.eventEncoding && data.events.length >= 1000 ? replayCodec.pack(replay) : replay };
         }
     };
 })();

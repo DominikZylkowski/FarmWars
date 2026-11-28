@@ -175,7 +175,7 @@ function createGame(storedValues = {}, browser = {}) {
         console
     });
     const run = code => vm.runInContext(code, context);
-    for (const file of ['config.js', 'runtime.js', 'score.js', 'ranking.js', 'ranking_ui.js', 'game_model.js', 'war_logic.js', 'game_view.js', 'replay_client.js', 'main.js']) {
+    for (const file of ['config.js', 'replay_codec.js', 'runtime.js', 'score.js', 'ranking.js', 'ranking_ui.js', 'game_model.js', 'war_logic.js', 'game_view.js', 'replay_client.js', 'main.js']) {
         run(fs.readFileSync(path.join(__dirname, '../js', file), 'utf8'));
         // Mechanics tests use a neutral clock; tempo tests opt into the production multiplier.
         if (file === 'config.js') run(`GAME_CONFIG.baseGameSpeed = ${browser.baseGameSpeed ?? 1}`);
