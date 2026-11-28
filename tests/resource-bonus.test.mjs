@@ -16,14 +16,14 @@ test('zapasy: pełne piątki osobno, raz na koniec wygranej i porażki, na każd
             const before = game.summary().totalScore;
             game.run(`${ending}();`);
             const summary = game.summary();
-            assert.equal(summary.points.remaining, 5);
-            assert.equal(summary.totalScore, before + 5);
+            assert.equal(summary.points.remaining, 7);
+            assert.equal(summary.totalScore, before + 7);
             assert.deepEqual(summary.remainingResources, { seeds: 9, wood: 14, stone: 4 });
             assert.equal(summary.schemaVersion, 4);
             game.run('finishScore("lost");finishScore("won");');
             assert.deepEqual(game.summary(), summary);
             await game.run("rankingRepository.saveResult('Zapasy',getScoreSummary())");
-            assert.equal((await game.run('rankingRepository.getHistory()'))[0].points.remaining, 5);
+            assert.equal((await game.run('rankingRepository.getHistory()'))[0].points.remaining, 7);
             for (const mutation of ['summary.points.remaining++', 'summary.remainingResources.seeds=15',
                 'summary.remainingResources.wood=-1', 'summary.remainingResources.stone=1.5', 'delete summary.remainingResources.stone']) {
                 assert.throws(() => game.run(`var summary=getScoreSummary();${mutation};validateScoreSummary(summary);`));

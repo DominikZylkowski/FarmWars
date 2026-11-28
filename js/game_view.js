@@ -290,7 +290,7 @@ function renderGameState() {
         }
         renderHealthFill(hp.firstChild, enemy.hp, enemy.maxHp);
         const label = hp.children[1];
-        const value = `${enemy.hp} / ${enemy.maxHp} HP`;
+        const value = `${Math.ceil(enemy.hp)} / ${Math.ceil(enemy.maxHp)} HP`;
         if (label.textContent !== value) label.textContent = value;
     });
     if (projectileViews.size || gameState.activeProjectiles.length) {
@@ -336,7 +336,11 @@ function renderEndScreenIfNeeded() {
         saveLocalGame();
         stopGameFrame();
         document.getElementById('appScale')?.classList.add('app-scale--paused');
-        if (scoreState.status === 'won') {
+        if (gameState.gameMode === 'endless') {
+            const rounds = Math.max(0, gameState.level - 1);
+            const unit = rounds === 1 ? 'rundę' : rounds % 10 >= 2 && rounds % 10 <= 4 && (rounds % 100 < 12 || rounds % 100 > 14) ? 'rundy' : 'rund';
+            showEndScreen('KONIEC WYPRAWY!', `Przetrwałeś ${rounds} ${unit}!`, '#f1c40f', 'ZAGRAJ JESZCZE RAZ');
+        } else if (scoreState.status === 'won') {
             showEndScreen('ZWYCIĘSTWO!', 'Obroniłeś ogród przed inwazją!', '#2ecc71', 'ZAGRAJ JESZCZE RAZ');
         } else {
             showEndScreen('KONIEC GRY!', 'Robaki dostały się do Twojego domu!', '#ff4444', 'SPRÓBUJ PONOWNIE');

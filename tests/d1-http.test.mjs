@@ -67,6 +67,11 @@ test('D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 100 wariantów mapa/pręd
         assert.deepEqual(history.body.results[0].remainingResources, win.summary.remainingResources);
         assert.equal(history.body.results[0].validationLevel, 'replay_verified');
         assert.equal((await call('history', undefined, b)).body.results.length, 0);
+        const sharedA = await call('leaderboard', undefined, a);
+        const sharedB = await call('leaderboard', undefined, b);
+        assert.equal(sharedB.status, 200);
+        assert.deepEqual(sharedB.body, sharedA.body);
+        assert.equal(sharedB.body.results[0].totalScore, win.summary.totalScore);
         assert.equal((await call('result', { ...payload, nickname: 'Inny' }, a)).status, 409);
 
         // Dwa niezależne handlery symulują równoległe obiekty/izolaty. Brak blokady JS.

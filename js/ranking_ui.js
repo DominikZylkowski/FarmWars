@@ -67,7 +67,7 @@ async function showRanking() {
     title.textContent = 'Ranking';
     const description = document.createElement('p');
     description.textContent = onlineRanking
-        ? 'Prywatne wyniki tej sesji. Punkty zweryfikowane przez serwer gry.'
+        ? 'Wspólny ranking wszystkich graczy. Punkty zweryfikowane przez serwer gry.'
         : 'Najlepszy wynik każdego lokalnego profilu. Wygrane i przegrane razem.';
     const content = document.createElement('div');
     content.className = 'ranking__content';
@@ -144,7 +144,7 @@ async function showRanking() {
                 const row = document.createElement('tr');
                 row.dataset.place = String(place);
                 for (const value of [place, result.nickname, `${formatScore(result.totalScore)} pkt`,
-                    result.status === 'won' ? 'Wygrana' : 'Przegrana', new Date(result.finishedAt).toLocaleString('pl-PL')]) {
+                    result.gameMode === 'endless' ? `Przetrwane rundy: ${Math.max(0, (result.reachedLevel ?? 1) - 1)}` : result.status === 'won' ? 'Wygrana' : 'Przegrana', new Date(result.finishedAt).toLocaleString('pl-PL')]) {
                     const cell = document.createElement('td');
                     cell.textContent = value;
                     if (row.children.length === 0) {

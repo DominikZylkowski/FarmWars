@@ -117,6 +117,7 @@ function getScoreSummary() {
         ...(scoreState.remainingResources ? { remainingResources: { ...scoreState.remainingResources } } : {}),
         mapId: activeMapId,
         gameMode: gameState.gameMode,
+        reachedLevel: gameState.level,
         mapRows: GAME_CONFIG.rows,
         mapColumns: GAME_CONFIG.columns,
         runId: scoreState.runId,

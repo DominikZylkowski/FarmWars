@@ -40,8 +40,8 @@ export function createHandler({ transact, clock = Date.now } = {}) {
         let status = 200;
         let body;
         try {
-            if (!['session', 'start', 'result', 'history'].includes(action)) throw new ApiError(404, 'Nieznana operacja.');
-            const method = action === 'history' ? 'GET' : 'POST';
+            if (!['session', 'start', 'result', 'history', 'leaderboard'].includes(action)) throw new ApiError(404, 'Nieznana operacja.');
+            const method = ['history', 'leaderboard'].includes(action) ? 'GET' : 'POST';
             if (request.method !== method) { headers.Allow = method; throw new ApiError(405, 'Niedozwolona metoda.'); }
             const origin = request.headers.get('origin');
             if ((origin && origin !== url.origin) || request.headers.get('sec-fetch-site') === 'cross-site') throw new ApiError(403, 'Nieprawidłowe pochodzenie żądania.', 'INVALID_CSRF');
@@ -51,7 +51,7 @@ export function createHandler({ transact, clock = Date.now } = {}) {
             const tokenHash = token && /^[a-f0-9]{64}$/.test(token) ? hash(token) : null;
             const continuation = action === 'result' && typeof input.verificationId === 'string' && /^[a-f0-9]{64}$/.test(input.verificationId);
             const bucket = continuation ? 'result-progress' : action;
-            const limits = { session: 20, start: 10, result: 10, history: 30, 'result-progress': 120 };
+            const limits = { session: 20, start: 10, result: 10, history: 30, leaderboard: 30, 'result-progress': 120 };
             const gate = await transact(async db => {
                 if (!await rateLimit(db, `ip:${context.ip || 'local'}:${bucket}`, limits[bucket] * 3, now)) return { limited: true };
                 let session = tokenHash ? (await db.query('SELECT id,csrf FROM game_sessions WHERE token_hash=$1 AND expires_at>$2', [tokenHash, new Date(now)])).rows[0] : null;
@@ -78,7 +78,7 @@ export function createHandler({ transact, clock = Date.now } = {}) {
                 if (action === 'result') return saveResult(db, session.id, input, now);
                 const offset = url.searchParams.get('offset') ?? '0';
                 if (!/^\d+$/.test(offset) || Number(offset) > 1000000) throw new ApiError(400, 'Nieprawidłowe przesunięcie.');
-                return readHistory(db, session.id, Number(offset), url.searchParams.get('mapId'));
+                return readHistory(db, action === 'leaderboard' ? null : session.id, Number(offset), url.searchParams.get('mapId'));
             });
         } catch (error) {
             if (!(error instanceof ApiError)) {

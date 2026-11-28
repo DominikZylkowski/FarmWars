@@ -488,3 +488,26 @@ test('start na małym i dużym ekranie zachowuje tę samą geometrię oraz propo
         assert.ok(Math.abs(game.run('gameState.activeEnemies[1].offsetX') - 33.75) < 0.00001);
     }
 });
+
+
+test('menu po zakończeniu odblokowuje wybór mapy i rozpoczyna nową partię', () => {
+    for (const ending of ['gameOver', 'gameWin']) {
+        const game = createGame();
+        game.start();
+        game.run(ending + '();renderGameState();');
+        const button = game.document.getElementById('restartBtn');
+        assert.equal(button.textContent, 'MENU GŁÓWNE');
+        button.onclick();
+        assert.equal(game.document.getElementById('endScreen'), null);
+        assert.equal(game.document.getElementById('gameMenu').classList.contains('is-hidden'), false);
+        assert.equal(game.run('gameState.gameStarted || gameState.gameEnded'), false);
+        assert.equal(game.run('replaySession.ready'), false);
+        assert.equal(game.storage.get('farmwarsGameV2'), '');
+        assert.equal(game.run("selectMapSize('large')"), true);
+        game.run("gameState.gameMode='endless';selectMapSize('large');");
+        game.start();
+        assert.equal(game.run('activeMapId'), 'large');
+        assert.equal(game.run('gameState.gameMode'), 'endless');
+        assert.equal(game.run('gameState.gameStarted'), true);
+    }
+});

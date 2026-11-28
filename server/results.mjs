@@ -101,13 +101,13 @@ async function continueVerification(db, owner, input, now) {
 
 export async function readHistory(db, owner, offset, mapId = null) {
     if (mapId !== null) serverMap(mapId);
-    const { rows } = await db.query(`SELECT id,nickname,summary,finished_at,map_id FROM game_runs
-        WHERE session_id=$1 AND summary IS NOT NULL ${mapId === null ? '' : 'AND map_id=$3'}
+    const { rows } = await db.query(`SELECT id,session_id,nickname,summary,finished_at,map_id FROM game_runs
+        WHERE (CAST($1 AS TEXT) IS NULL OR session_id=$1) AND summary IS NOT NULL ${mapId === null ? '' : 'AND map_id=$3'}
         ORDER BY finished_at DESC,id DESC LIMIT 101 OFFSET $2`, mapId === null ? [owner, offset] : [owner, offset, mapId]);
     return { results: rows.slice(0, 100).map(row => ({ ...row.summary,
         mapId: row.map_id ?? 'normal', mapRows: serverMap(row.map_id ?? 'normal').rows,
         mapColumns: serverMap(row.map_id ?? 'normal').columns, runId: row.id,
-        playerId: hash(`${owner}:${row.nickname}`).slice(0, 32), nickname: row.nickname,
+        playerId: hash(`${row.session_id}:${row.nickname}`).slice(0, 32), nickname: row.nickname,
         finishedAt: new Date(row.finished_at).toISOString(), validationLevel: 'replay_verified' })),
     nextOffset: rows.length > 100 ? offset + 100 : null };
 }

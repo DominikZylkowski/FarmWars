@@ -2826,4 +2826,82 @@ tr[data-place="3"] .ranking__place {
   }
 }
 
+/* Stałe miejsca na falę, odliczanie/walkę i prędkość w obu fazach gry. */
+.topBar__status {
+  width: 320px;
+  max-width: 100%;
+  grid-template-columns: 7ch minmax(0, 1fr) 5ch;
+  grid-template-rows: 38px 6px;
+  font-variant-numeric: tabular-nums;
+}
+.topBar__status .topBar__level {
+  grid-column: 1;
+  grid-row: 1;
+}
+.topBar__status .topBar__timer-label, .topBar__status .topBar__combat-count {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  margin: 0;
+  padding-inline: 0;
+  border: 0;
+  text-align: center;
+  line-height: 1;
+}
+.topBar__status .topBar__timer-label strong {
+  display: inline-block;
+  min-width: 4ch;
+  text-align: right;
+}
+.topBar__status .topBar__speed {
+  grid-column: 3;
+  grid-row: 1;
+  text-align: right;
+}
+.topBar__status .topBar__countdown {
+  grid-row: 2;
+  margin: 0;
+}
+.topBar__status .topBar__combat-value {
+  min-width: 11ch;
+}
+
+@media (max-width: 1024px) {
+  .topBar__status {
+    width: 100%;
+    grid-template-columns: 7ch minmax(0, 1fr) 5ch;
+    grid-template-rows: 34px 6px;
+    column-gap: 4px;
+  }
+  .topBar__status .topBar__combat-value {
+    font-size: 1.25rem;
+  }
+}
+@media (min-width: 1025px) {
+  .topBar__status {
+    width: 380px;
+    padding: 8px 16px;
+    grid-template-rows: 44px 8px;
+    column-gap: 12px;
+  }
+  .topBar__status .topBar__level, .topBar__status .topBar__timer-label {
+    font-size: 1.4rem;
+  }
+  .topBar__status .topBar__timer-label strong {
+    font-size: 1.9rem;
+  }
+  .topBar__status .topBar__combat-count {
+    font-size: 1.15rem;
+  }
+  .topBar__status .topBar__combat-value {
+    font-size: 1.7rem;
+  }
+  .topBar__status .topBar__speed {
+    font-size: 1.45rem;
+  }
+  .topBar__status .topBar__countdown {
+    height: 8px;
+  }
+}
+
 /*# sourceMappingURL=main.css.map */

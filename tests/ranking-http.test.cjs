@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../js/ranking.js'), 'utf8');
 
 function createAdapter(href, fetch) {
-    const context = vm.createContext({ window: { location: new URL(href) }, URL, URLSearchParams, AbortSignal, fetch });
+    const context = vm.createContext({ window: { location: new URL(href) }, URL, URLSearchParams, AbortSignal, fetch, getMapDefinition: id => ({ id }) });
     vm.runInContext(source, context);
     return vm.runInContext('rankingRepository', context);
 }
@@ -45,11 +45,43 @@ test('adapter ponawia połączenie po awarii i pomija API w trybie lokalnym', as
     await assert.rejects(ranking.startRun('client'), /Zapis online jest niedostępny/);
     assert.equal((await ranking.startRun('client')).runId, 'server');
     for (const url of [
-        'file:///farmwars/index.html',
-        'http://localhost/farmwars/?mode=local',
-        'https://example.com/?other=1&mode=local#game'
+        'file:///farmwars/index.html'
     ]) {
         const local = createAdapter(url, () => assert.fail('Tryb lokalny wywołał API'));
         assert.equal(local.startRun('client'), undefined);
+    }
+});
+
+
+test('ranking online pobiera wspólne wyniki i odświeża je przy ponownym otwarciu', async () => {
+    const calls = [];
+    const ranking = createAdapter('https://game.test/', async url => {
+        const action = url.searchParams.get('action');
+        calls.push(action);
+        if (action === 'session') return { ok: true, json: async () => ({ csrf: 'token' }) };
+        assert.equal(action, 'leaderboard');
+        assert.equal(url.searchParams.get('mapId'), 'normal');
+        return { ok: true, json: async () => ({ results: [
+            { playerId: 'other-computer', nickname: 'Gracz', totalScore: 123, mapId: 'normal', gameMode: 'standard' }
+        ], nextOffset: null }) };
+    });
+    for (let i = 0; i < 2; i++) {
+        const results = await ranking.getLeaderboard('normal', 'standard');
+        assert.equal(results[0].playerId, 'other-computer');
+    }
+    assert.deepEqual(calls, ['session', 'leaderboard', 'leaderboard']);
+});
+
+
+test('stare linki mode=local przez HTTP nadal korzystają z serwera', async () => {
+    for (const href of ['https://game.test/?mode=local', 'http://localhost/?mode=local']) {
+        const calls = [];
+        const ranking = createAdapter(href, async url => {
+            const action = url.searchParams.get('action');
+            calls.push(action);
+            return { ok: true, json: async () => action === 'session' ? { csrf: 'token' } : { runId: 'online' } };
+        });
+        assert.equal((await ranking.startRun('new-game')).runId, 'online');
+        assert.deepEqual(calls, ['session', 'start']);
     }
 });

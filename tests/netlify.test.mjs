@@ -125,6 +125,13 @@ test('PostgreSQL i HTTP: sesje, CSRF, replay, retry, historia, izolacja i awaria
         assert.equal(history.body.results[0].totalScore, fixture.summary.totalScore);
         assert.equal(history.body.results[0].validationLevel, 'replay_verified');
         assert.equal((await request('history', undefined, b)).body.results.length, 0);
+        const sharedA = await request('leaderboard', undefined, a);
+        const sharedB = await request('leaderboard', undefined, b);
+        assert.equal(sharedB.status, 200);
+        assert.deepEqual(sharedB.body, sharedA.body);
+        assert.equal(sharedB.body.results[0].totalScore, fixture.summary.totalScore);
+        assert.equal((await request('leaderboard&mapId=large', undefined, b)).body.results.length, 0);
+        assert.equal((await request('leaderboard&mapId=invalid', undefined, b)).status, 400);
         assert.equal((await request('session', { padding: 'x'.repeat(5000) })).status, 413);
         assert.equal((await request('session', undefined)).status, 405);
         now += 31 * 86400000;

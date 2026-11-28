@@ -123,6 +123,7 @@ function validateScoreSummary(summary) {
         schemaVersion: summary.schemaVersion, rulesetId: summary.rulesetId,
         mapId: map.id, mapRows: map.rows, mapColumns: map.columns,
         gameMode: summary.gameMode ?? 'standard',
+        ...(isCount(summary.reachedLevel) ? { reachedLevel: summary.reachedLevel } : {}),
         ...(summary.schemaVersion === 4 ? { remainingResources: { ...summary.remainingResources } } : {}),
         runId: summary.runId, finishedAt: summary.finishedAt, totalScore: summary.totalScore,
         activeTimeSeconds: summary.activeTimeSeconds, itemsCrafted: summary.itemsCrafted,
@@ -209,7 +210,7 @@ const rankingRepository = {
     async getLeaderboard(mapId = activeMapId, gameMode = gameState.gameMode) {
         getMapDefinition(mapId);
         const best = new Map();
-        for (const result of await (onlineRanking ? onlineRanking.getHistory(mapId) : this.getHistory())) {
+        for (const result of await (onlineRanking ? onlineRanking.getLeaderboard(mapId) : this.getHistory())) {
             if ((result.mapId ?? 'normal') !== mapId) continue;
             if ((result.gameMode ?? 'standard') !== gameMode) continue;
             const key = result.playerId;
@@ -245,7 +246,6 @@ function saveLocalResult(nickname, summary) {
 const onlineRanking = (() => {
     const location = window.location;
     if (!location || !['http:', 'https:'].includes(location.protocol) ||
-        new URL(location.href).searchParams.get('mode') === 'local' ||
         window.document?.head?.querySelector('meta[name="farmwars-visual-test"]')) return null;
 
     let session;
@@ -272,7 +272,7 @@ const onlineRanking = (() => {
             });
             data = await response.json();
         } catch {
-            throw new Error('Zapis online jest niedostępny. Spróbuj ponownie lub otwórz grę z ?mode=local');
+            throw new Error('Zapis online jest niedostępny. Sprawdź połączenie z internetem i spróbuj ponownie');
         }
         if (!response.ok) throw new Error(data.error || 'Nie udało się wykonać operacji online.');
         return data;
@@ -303,15 +303,15 @@ const onlineRanking = (() => {
         return runs.get(clientRunId);
     }
 
-    async function getHistory(mapId) {
-        const key = mapId ?? 'all';
+    async function getHistory(mapId, action = 'history') {
+        const key = `${action}:${mapId ?? 'all'}`;
         const cached = historyCache.get(key);
-        if (cached && Date.now() - cached.at < 30000) return cached.results;
+        if (cached && action === 'history' && Date.now() - cached.at < 30000) return cached.results;
         await getSession();
         const results = [];
         let offset = 0;
         do {
-            const page = await request('history', { offset, mapId });
+            const page = await request(action, { offset, mapId });
             results.push(...page.results);
             offset = page.nextOffset;
         } while (offset !== null);
@@ -322,6 +322,7 @@ const onlineRanking = (() => {
     return {
         register,
         getHistory,
+        getLeaderboard(mapId) { return getHistory(mapId, 'leaderboard'); },
         async getLastNickname() {
             const results = await getHistory();
             return results[0]?.nickname || '';

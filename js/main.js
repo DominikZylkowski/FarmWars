@@ -847,7 +847,7 @@ function showEndScreen(title, text, color, btnText) {
     creator.style.marginBottom = '40px';
     const restartBtn = document.createElement('button');
     restartBtn.id = 'restartBtn';
-    restartBtn.textContent = btnText;
+    restartBtn.textContent = 'MENU GŁÓWNE';
     restartBtn.style.cssText = `background: ${color}; color: white; border: none; padding: 15px 40px; font-size: 1.2rem; cursor: pointer; border-radius: 5px; font-weight: bold;`;
     const score = document.createElement('p');
     score.className = 'end-screen__score';
@@ -858,13 +858,37 @@ function showEndScreen(title, text, color, btnText) {
         const bonus = document.createElement('p');
         bonus.className = 'end-screen__resource-bonus';
         bonus.textContent = `Bonus za zapasy: +${formatScore(scoreState.points.remaining)} pkt · ` +
-            `Nasiona: ${Math.floor(resources.seeds / 5)} × 1 · Drewno: ${Math.floor(resources.wood / 5)} × 2 · Kamień: ${Math.floor(resources.stone / 5)} × 3 (pełne paczki po 5 szt.)`;
+            `Nasiona: ${Math.floor(resources.seeds / 5)} × 3 · Drewno: ${Math.floor(resources.wood / 5)} × 2 · Kamień: ${Math.floor(resources.stone / 5)} × 1 (pełne paczki po 5 szt.)`;
         overlay.appendChild(bonus);
     }
     mountScoreSaveForm(overlay);
     overlay.append(creator, restartBtn);
     document.body.appendChild(overlay);
-    restartBtn.onclick = () => location.reload();
+    restartBtn.onclick = returnToMainMenu;
+}
+
+function returnToMainMenu() {
+    stopGameFrame();
+    replaySession.restore(null);
+    safeSetStoredValue(LOCAL_GAME_SAVE_KEY, '');
+    const preferences = {
+        mapId: activeMapId,
+        gameSpeed: gameState.gameSpeed,
+        gameMode: gameState.gameMode,
+        tutorialCompleted: gameState.tutorialCompleted
+    };
+    initializeGameModel(Math.floor(Math.random() * 4294967296), Date.now() - performance.now(), preferences);
+    restoreGameView(exportGameState());
+    draggedItem = null;
+    document.getElementById('appScale')?.classList.remove('app-scale--paused');
+    const menu = document.getElementById('gameMenu');
+    menu?.classList.remove('is-hidden', 'menu--saved-game');
+    if (menu) menu.style.zIndex = '';
+    const choice = document.getElementById('savedGameChoice');
+    if (choice) choice.hidden = true;
+    syncMapChoiceUI();
+    updateVisualHighlights();
+    scheduleAppScaleUpdate();
 }
 
 // ------------------------- Inicjalizacja i Eventy -------------------------

@@ -32,7 +32,7 @@ JavaScript i SCSS. Główne wdrożenie Cloudflare Free ma pełny backend online:
 lekki Worker kieruje API do SQLite-backed Durable Object, który wykonuje replay
 i zapisuje wynik w D1 `farmwars`. Nie wymaga Hyperdrive, Neon ani Netlify.
 Adapter Netlify/PostgreSQL pozostaje dostępny osobno; dane nie są automatycznie
-kopiowane pomiędzy D1 a PostgreSQL. Tryb `?mode=local` nadal działa bez backendu.
+kopiowane pomiędzy D1 a PostgreSQL. Gra otwarta przez HTTP/HTTPS zawsze korzysta z serwera, także ze starym parametrem `?mode=local`. Otwarcie pliku `index.html` bez hostingu pozostaje trybem offline.
 Konfiguracja obu hostingów: [HOSTING_SETUP.md](HOSTING_SETUP.md).
 
 Historyczny prototyp PostgreSQL/Hyperdrive pozostaje w `wrangler.prototype.jsonc`.
@@ -61,7 +61,7 @@ Zmiany frontendu wymagają ponownego builda.
 Siedem szybkich kliknięć lub dotknięć domku na mapie przyznaje sekret
 +2500 pkt raz na partię. Logo nie uruchamia sekretu.
 Po wygranej lub porażce nowa partia otrzymuje jednorazowy bonus za pozostałe
-zapasy: każde pełne 5 nasion = 1 pkt, 5 drewna = 2 pkt, 5 kamienia = 3 pkt.
+zapasy: każde pełne 5 nasion = 3 pkt, 5 drewna = 2 pkt, 5 kamienia = 1 pkt.
 Surowce liczą się osobno; reszta poniżej kolejnej piątki nie daje punktów.
 Bonus nie jest naliczany między falami i nie zużywa surowców. Serwer oblicza
 zapasy przez replay, niezależnie od danych wyniku klienta. Rozpoczęte przed
@@ -94,7 +94,7 @@ Rozgrywka nie odpytuje cyklicznie API. Zbieranie, budowanie, strzelanie i klatki
 animacji nie wykonują zapytań sieciowych. Zapis lokalnej migawki i rejestru akcji
 pozwala kontynuować partię po przeładowaniu. Po zakończeniu wpisz nazwę gracza
 i wybierz „ZAPISZ WYNIK”. Ranking pokazuje najlepszy wynik każdego profilu
-bieżącej sesji, a API udostępnia pełną historię tej sesji.
+ze wszystkich sesji i komputerów, a API udostępnia także prywatną historię bieżącej sesji.
 Cookie sesji trwa 30 dni. Usunięcie cookie lub jego wygaśnięcie odłącza dostęp
 do prywatnej historii; nie jest to system kont użytkowników.
 
