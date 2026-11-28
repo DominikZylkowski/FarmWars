@@ -438,13 +438,13 @@ test('zasoby i wzrost nie usuwają elementów przeciwników', () => {
         const enemyElement = enemyViews.get(enemy.id);
         handleGridClick({ target: { closest: () => tileViews[tile.id].element } });
     `);
-    assert.equal(game.run('enemyElement.parentElement === tileViews[tile.id].element'), true);
+    assert.equal(game.run('enemyElement.parentElement === enemyLayer'), true);
     assert.equal(game.run('isTileOccupied(tile)'), true);
     assert.equal(game.run('isTileOccupied(tile, false)'), false);
     game.run(`
         tile.object = createBoardObject('seedling', { hp: 2 }); growToTree(tile); renderGameState();
     `);
-    assert.equal(game.run('enemyElement.parentElement === tileViews[tile.id].element'), true);
+    assert.equal(game.run('enemyElement.parentElement === enemyLayer'), true);
 });
 
 test('zajętość pola śledzi przeciwnika, a nie jego pierwotnego rodzica DOM', () => {

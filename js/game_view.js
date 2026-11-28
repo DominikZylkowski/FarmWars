@@ -4,6 +4,7 @@ let renderedHud = '';
 const tileViews = [];
 const tileIds = new WeakMap();
 const enemyViews = new Map();
+let enemyLayer = null;
 const projectileViews = new Map();
 const projectileOrigins = new Map();
 let entitySyncGeneration = 0;
@@ -116,6 +117,8 @@ function renderBoard() {
     const grid = document.getElementById('gameGrid');
     if (!grid) return;
     grid.replaceChildren();
+    enemyLayer = null;
+    enemyViews.clear();
     projectileOrigins.clear();
     projectileLayoutKey = '';
     grid.style.gridTemplateColumns = `repeat(${GAME_CONFIG.columns}, minmax(0, 1fr))`;
@@ -282,6 +285,11 @@ function syncEntities(views, entities, create, update) {
 }
 
 function createEnemyView(enemy) {
+    if (!enemyLayer) {
+        enemyLayer = document.createElement('div');
+        enemyLayer.className = 'enemy-layer';
+        document.getElementById('gameGrid').appendChild(enemyLayer);
+    }
     const element = document.createElement('div');
     element.className = `enemy-worm${enemy.type === 'normal' ? '' : ' enemy-worm--boss'}`;
     element.style.backgroundImage = `url('${getEnemyImage(enemy)}')`;
@@ -293,20 +301,28 @@ function createEnemyView(enemy) {
     label.className = 'enemy-worm__hp-label';
     hp.append(fill, label);
     element.appendChild(hp);
-    const entry = tileViews[(enemy.row + 1) * GAME_CONFIG.columns - 1].element;
-    entry.appendChild(element);
-    element.addEventListener('mousedown', event => {
+    element.dataset.enemyId = String(enemy.id);
+    element.style.left = `${(GAME_CONFIG.columns - 0.5) / GAME_CONFIG.columns * 100}%`;
+    element.style.top = `${(enemy.row + 0.5) / GAME_CONFIG.rows * 100}%`;
+    enemyLayer.appendChild(element);
+    element.addEventListener('pointerdown', event => {
         event.stopPropagation();
+        if (event.button !== 0 || event.isPrimary === false) return;
+        event.preventDefault();
         element.classList.add('used_boardCursor');
+        handlePlayerAction({ type: 'hit', enemyId: enemy.id });
     });
-    element.addEventListener('mouseup', event => {
+    element.addEventListener('pointerup', event => {
         event.stopPropagation();
         element.classList.remove('used_boardCursor');
     });
-    element.addEventListener('mouseleave', () => element.classList.remove('used_boardCursor'));
+    element.addEventListener('pointerleave', () => element.classList.remove('used_boardCursor'));
+    element.addEventListener('pointercancel', () => element.classList.remove('used_boardCursor'));
     element.addEventListener('click', event => {
         event.stopPropagation();
-        handlePlayerAction({ type: 'hit', enemyId: enemy.id });
+        // Kliknięcie klawiaturą lub przez technologię asystującą. Mysz i dotyk
+        // zadały obrażenia już w pointerdown, więc nie naliczamy ich ponownie.
+        if (event.detail === 0) handlePlayerAction({ type: 'hit', enemyId: enemy.id });
     });
     return element;
 }

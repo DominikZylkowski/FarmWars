@@ -3281,5 +3281,21 @@ tr[data-place="3"] .ranking__place {
     font-size: 1.3rem;
   }
 }
+/* Potwory wychodzące poza rząd nie mogą trafiać pod filtrowane pola planszy. */
+.game-board__grid {
+  position: relative;
+}
+
+.enemy-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.enemy-worm {
+  touch-action: none;
+  user-select: none;
+}
 
 /*# sourceMappingURL=main.css.map */
