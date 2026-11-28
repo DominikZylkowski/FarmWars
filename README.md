@@ -95,7 +95,7 @@ animacji nie wykonują zapytań sieciowych. Zapis lokalnej migawki i rejestru ak
 pozwala kontynuować partię po przeładowaniu. Po zakończeniu wpisz nazwę gracza
 i wybierz „ZAPISZ WYNIK”. Ranking pokazuje najlepszy wynik każdego profilu
 ze wszystkich sesji i komputerów, a API udostępnia także prywatną historię bieżącej sesji.
-Cookie sesji trwa 30 dni. Usunięcie cookie lub jego wygaśnięcie odłącza dostęp
+Po zmianie lub wygaśnięciu cookie gra może odzyskać powiązanie partii z sesją przy użyciu prywatnego losowego identyfikatora z lokalnego zapisu. Publiczny ranking nie ujawnia tego identyfikatora. Zakończona partia pozostaje lokalnie do udanego zapisu wyniku lub świadomego wybrania nowej gry. Cookie sesji trwa 30 dni. Usunięcie cookie lub jego wygaśnięcie odłącza dostęp
 do prywatnej historii; nie jest to system kont użytkowników.
 
 Kret obok domu odblokowuje się bezpłatnie po ukończeniu 3. rundy. Zbiera jedną losową kępkę trawy lub złoże kamienia obecne na planszy (całą zawartość złoża). Poziomy 1–5 pracują co 4/3/2/1,5/1 sekundę symulacji; ulepszenia kosztują 40/80/140/220 kamienia. Pauza zatrzymuje zbieranie, zapis zachowuje poziom i czas do następnego zbioru.

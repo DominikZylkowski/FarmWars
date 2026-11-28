@@ -8,6 +8,20 @@ export const hash = value => createHash('sha256').update(typeof value === 'strin
 export const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 export const identifier = value => typeof value === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(value);
 
+export async function recoverRun(db, owner, input) {
+    // Ten losowy identyfikator pozostaje w lokalnym zapisie. Ranking go nie ujawnia.
+    const privateId = typeof input.clientRunId === 'string' &&
+        /^(?:[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}|run-[a-f0-9]{32})$/i.test(input.clientRunId);
+    if (!privateId || typeof input.runId !== 'string' || !/^[a-f0-9]{32}$/.test(input.runId) ||
+        Object.keys(input).some(key => !['runId', 'clientRunId'].includes(key))) {
+        throw new ApiError(400, 'Nieprawidłowe dane odzyskiwania partii.');
+    }
+    const { rows } = await db.query('UPDATE game_runs SET session_id=$1 WHERE id=$2 AND client_run_id=$3 RETURNING id',
+        [owner, input.runId, input.clientRunId]);
+    if (!rows.length) throw new ApiError(404, 'Nie znaleziono startu tej partii w bazie. Lokalny zapis został zachowany.', 'RUN_NOT_FOUND');
+    return { recovered: true };
+}
+
 export async function registerRun(db, owner, input, now = Date.now()) {
     const speed = input.gameSpeed ?? 1;
     const map = serverMap(input.mapId ?? 'normal');

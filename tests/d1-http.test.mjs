@@ -77,7 +77,7 @@ test('D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 100 wariantów mapa/pręd
         // Dwa niezależne handlery symulują równoległe obiekty/izolaty. Brak blokady JS.
         const handlers = [createHandler({ transact: createD1Access({ DB: db }) }), createHandler({ transact: createD1Access({ DB: db }) })];
         const raceSession = await open('192.0.2.250');
-        const raceRun = (await call('start', { clientRunId: 'race', gameSpeed: 3 }, raceSession)).body;
+        const raceRun = (await call('start', { clientRunId: '7f01a9b1-1fe4-4c1c-88ae-c58fad01291b', gameSpeed: 3 }, raceSession)).body;
         const raceEngine = createEngine(raceRun.seed, 3, 'race');
         const raceScore = JSON.parse(raceEngine.run('advanceGameTo(600000); JSON.stringify(getScoreSummary())'));
         await db.prepare('UPDATE game_runs SET created_at=?1 WHERE id=?2').bind(new Date(Date.now() - 86400000).toISOString(), raceRun.runId).run();
@@ -88,6 +88,11 @@ test('D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 100 wariantów mapa/pręd
         assert.deepEqual(race.map(r => r.status).sort(), [200, 409]);
         const accepted = await db.prepare('SELECT nickname FROM game_runs WHERE id=?1').bind(raceRun.runId).first();
         assert.ok(['Race A', 'Race B'].includes(accepted.nickname));
+        assert.equal((await call('result', { ...racePayload, nickname: accepted.nickname }, b)).body.code, 'RUN_NOT_FOUND');
+        assert.equal((await call('recover', { runId: raceRun.runId, clientRunId: 'guessable' }, b)).status, 400);
+        assert.equal((await call('recover', { runId: raceRun.runId, clientRunId: '8f01a9b1-1fe4-4c1c-88ae-c58fad01291b' }, b)).status, 404);
+        assert.equal((await call('recover', { runId: raceRun.runId, clientRunId: '7f01a9b1-1fe4-4c1c-88ae-c58fad01291b' }, b)).status, 200);
+        assert.equal((await call('result', { ...racePayload, nickname: accepted.nickname }, b)).status, 200);
 
         await mf.dispose(); mf = new Miniflare(convertV4MiniflareOptions(options)); await mf.ready; db = await mf.getD1Database('DB');
         assert.equal((await db.prepare('SELECT count(*) AS count FROM game_sessions').first()).count, 3, 'D1 przeżywa restart runtime');
@@ -123,9 +128,19 @@ test('D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 100 wariantów mapa/pręd
             assert.equal(records.body.results[0].gameMode, gameMode);
             assert.equal(records.body.results[0].totalScore, score.totalScore);
         }
-        const limited = await open('192.0.2.252');
-        for (let i = 0; i < 19; i++) assert.equal((await call('session', {}, limited)).status, 200);
-        assert.equal((await call('session', {}, limited)).status, 429);
+        // Stały zegar zapobiega losowemu resetowi limitu na granicy minuty.
+        const limitTime = Date.now();
+        const limitedHandler = createHandler({ transact: createD1Access({ DB: db }), clock: () => limitTime });
+        let limitedCookie = '';
+        async function limitedCall() {
+            const response = await limitedHandler(new Request('https://game.test/api/ranking?action=session', {
+                method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: limitedCookie }, body: '{}'
+            }), { ip: '192.0.2.252' });
+            limitedCookie = response.headers.get('set-cookie')?.split(';')[0] || limitedCookie;
+            return response.status;
+        }
+        for (let i = 0; i < 20; i++) assert.equal(await limitedCall(), 200);
+        assert.equal(await limitedCall(), 429);
         assert.equal((await mf.dispatchFetch('https://game.test/api/private')).status, 404);
         assert.equal(await (await mf.dispatchFetch('https://game.test/')).text(), 'assets');
         assert.equal((await (await mf.dispatchFetch('https://game.test/__health')).json()).database, 'd1');

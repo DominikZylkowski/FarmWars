@@ -85,3 +85,52 @@ test('stare linki mode=local przez HTTP nadal korzystają z serwera', async () =
         assert.deepEqual(calls, ['session', 'start']);
     }
 });
+
+
+test('nieaktualny token sesji jest odświeżany i zapis startu jest ponawiany raz', async () => {
+    const calls = [];
+    let sessions = 0, starts = 0;
+    const ranking = createAdapter('https://game.test/', async (url, options) => {
+        const action = url.searchParams.get('action'); calls.push(action);
+        if (action === 'session') return { ok: true, json: async () => ({ csrf: 'token-' + ++sessions }) };
+        if (++starts === 1) return { ok: false, status: 403, json: async () => ({ error: 'Nieprawidłowy token sesji.', code: 'INVALID_CSRF' }) };
+        assert.equal(options.headers['X-CSRF-Token'], 'token-2');
+        return { ok: true, json: async () => ({ runId: 'recovered-start' }) };
+    });
+    assert.equal((await ranking.startRun('client')).runId, 'recovered-start');
+    assert.deepEqual(calls, ['session', 'start', 'session', 'start']);
+});
+
+test('wynik odzyskuje partię po zmianie cookie również w trakcie etapowej weryfikacji', async () => {
+    const calls = [];
+    let stage = 0;
+    const context = vm.createContext({ window: { location: new URL('https://game.test/') }, URL, AbortSignal,
+        replaySession: { clientRunId: '7f01a9b1-1fe4-4c1c-88ae-c58fad01291b', payload: () => ({ runId: 'a'.repeat(32), replay: { events: [], endMs: 2000 } }) },
+        fetch: async (url, options) => {
+            const action = url.searchParams.get('action'); calls.push(action);
+            if (action === 'session') return { ok: true, json: async () => ({ csrf: 'csrf' }) };
+            if (action === 'recover') {
+                assert.equal(JSON.parse(options.body).clientRunId, '7f01a9b1-1fe4-4c1c-88ae-c58fad01291b');
+                return { ok: true, json: async () => ({ recovered: true }) };
+            }
+            if (++stage === 1) return { ok: true, json: async () => ({ pending: true, runId: 'a'.repeat(32), verificationId: 'b'.repeat(64), verifiedMs: 1000, endMs: 2000 }) };
+            if (stage === 2) return { ok: false, status: 404, json: async () => ({ error: 'Nie znaleziono partii.', code: 'RUN_NOT_FOUND' }) };
+            return { ok: true, json: async () => ({ saved: true }) };
+        } });
+    vm.runInContext(source, context);
+    assert.equal((await vm.runInContext("onlineRanking.saveResult('Gracz', {})", context)).saved, true);
+    assert.deepEqual(calls, ['session', 'result', 'result', 'recover', 'result']);
+});
+
+
+test('ranking odnawia wygasłą sesję również podczas odczytu', async () => {
+    let sessions = 0, reads = 0;
+    const ranking = createAdapter('https://game.test/', async url => {
+        if (url.searchParams.get('action') === 'session') return { ok: true, json: async () => ({ csrf: 'token-' + ++sessions }) };
+        if (++reads === 1) return { ok: false, status: 401, json: async () => ({ error: 'Sesja wygasła.', code: 'UNAUTHENTICATED' }) };
+        return { ok: true, json: async () => ({ results: [], nextOffset: null }) };
+    });
+    assert.deepEqual(Array.from(await ranking.getLeaderboard('normal', 'standard')), []);
+    assert.equal(sessions, 2);
+    assert.equal(reads, 2);
+});

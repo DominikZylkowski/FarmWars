@@ -274,7 +274,7 @@ const onlineRanking = (() => {
         } catch {
             throw new Error('Zapis online jest niedostępny. Sprawdź połączenie z internetem i spróbuj ponownie');
         }
-        if (!response.ok) throw new Error(data.error || 'Nie udało się wykonać operacji online.');
+        if (!response.ok) throw Object.assign(new Error(data.error || 'Nie udało się wykonać operacji online.'), { code: data.code, status: response.status });
         return data;
     }
 
@@ -288,9 +288,21 @@ const onlineRanking = (() => {
         return session;
     }
 
-    async function mutate(action, body) {
+    async function requestWithSession(action, options) {
         const { csrf } = await getSession();
-        return request(action, { body, csrf });
+        try {
+            return await request(action, { ...options, csrf });
+        } catch (error) {
+            if (!['UNAUTHENTICATED', 'INVALID_CSRF'].includes(error.code)) throw error;
+            session = null;
+            historyCache.clear();
+            const renewed = await getSession();
+            return request(action, { ...options, csrf: renewed.csrf });
+        }
+    }
+
+    function mutate(action, body) {
+        return requestWithSession(action, { body });
     }
 
     function register(clientRunId, gameSpeed = 1, mapId = 'normal', gameMode = 'standard') {
@@ -311,7 +323,7 @@ const onlineRanking = (() => {
         const results = [];
         let offset = 0;
         do {
-            const page = await request(action, { offset, mapId });
+            const page = await requestWithSession(action, { offset, mapId });
             results.push(...page.results);
             offset = page.nextOffset;
         } while (offset !== null);
@@ -329,10 +341,21 @@ const onlineRanking = (() => {
         },
         async saveResult(nickname, summary, onProgress = () => {}) {
             const payload = replaySession.payload();
-            let saved = await mutate('result', { ...payload, nickname });
+            let recovered = false;
+            async function submit(body) {
+                try {
+                    return await mutate('result', body);
+                } catch (error) {
+                    if (error.code !== 'RUN_NOT_FOUND' || recovered || !replaySession.clientRunId) throw error;
+                    recovered = true;
+                    await mutate('recover', { runId: payload.runId, clientRunId: replaySession.clientRunId });
+                    return mutate('result', body);
+                }
+            }
+            let saved = await submit({ ...payload, nickname });
             while (saved.pending) {
                 onProgress(Math.min(99, Math.floor(saved.verifiedMs / saved.endMs * 100)));
-                saved = await mutate('result', { runId: saved.runId, verificationId: saved.verificationId });
+                saved = await submit({ runId: saved.runId, verificationId: saved.verificationId });
             }
             historyCache.clear();
             return saved;

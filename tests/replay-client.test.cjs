@@ -52,3 +52,27 @@ test('start czeka na serwerowe ziarno, a akcje i pauza nie wysyłają zapytań',
     resumed.document.getElementById('continueSavedGameButton').onclick();
     assert.equal(resumed.run('replaySession.export().events.length'), 1);
 });
+
+
+test('niezapisany wynik i replay przeżywają odświeżenie, udany zapis usuwa tylko zakończoną partię', async () => {
+    const game = createGame(); game.start();
+    game.run("replaySession.restore({runId:'a'.repeat(32),clientRunId:'7f01a9b1-1fe4-4c1c-88ae-c58fad01291b',events:[]});");
+    game.advance(2000);
+    game.run('gameOver();renderGameState();');
+    const saved = JSON.parse(game.storage.get('farmwarsGameV2'));
+    assert.equal(saved.state.gameEnded, true);
+    const resumed = createGame(Object.fromEntries(game.storage));
+    const continueButton = resumed.document.getElementById('continueSavedGameButton');
+    assert.match(continueButton.textContent, /wyniku/);
+    continueButton.onclick();
+    assert.equal(resumed.run('gameState.gameEnded'), true);
+    assert.equal(resumed.run('replaySession.clientRunId'), saved.verification.clientRunId);
+    assert.equal(resumed.summary().totalScore, game.summary().totalScore);
+    assert.equal(JSON.parse(resumed.storage.get('farmwarsGameV2')).verification.runId, 'a'.repeat(32));
+    const form = resumed.document.getElementById('endScreen').querySelector('form');
+    form.querySelector('input').value = 'Odzyskany';
+    await form.onsubmit({preventDefault(){}});
+    assert.equal(resumed.storage.get('farmwarsGameV2'), '');
+    resumed.run('saveLocalGame();');
+    assert.equal(resumed.storage.get('farmwarsGameV2'), '');
+});

@@ -44,6 +44,7 @@ function mountScoreSaveForm(container) {
                 message.textContent = `Sprawdzanie wyniku… ${percent}%`;
             });
             saved = true;
+            if (typeof clearCompletedGameSave === 'function') clearCompletedGameSave(summary.runId);
             input.disabled = true;
             message.textContent = 'Wynik zapisany! Możesz teraz otworzyć ranking.';
             saveButton.textContent = 'WYNIK ZAPISANY';

@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-11-28T20:02:37.820Z",
+  "checkedAt": "2026-11-28T22:34:57.066Z",
   "regression": {
-    "passed": 125,
+    "passed": 130,
     "failed": 0
   },
   "balance": {
@@ -40,6 +40,10 @@
         1024
       ],
       [
+        1280,
+        720
+      ],
+      [
         1920,
         1080
       ]
@@ -61,5 +65,12 @@
     3,
     4,
     5
-  ]
+  ],
+  "sessionRecovery": {
+    "postgresql": "passed",
+    "cloudflareD1": "passed",
+    "chromeCookieLoss": "passed",
+    "chromeReloadCompletedRun": "passed",
+    "privateProofNotInPublicRanking": "passed"
+  }
 }

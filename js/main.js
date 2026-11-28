@@ -189,13 +189,23 @@ let selectedBuilding = null;
 const SHOP_SHORTCUTS = ['cannon', 'seedling', 'woodFence', 'stoneWall', 'quarry'];
 const LOCAL_GAME_SAVE_KEY = 'farmwarsGameV2';
 let nextLocalSaveAt = 0;
+let savedResultRunId = null;
 
 function saveLocalGame() {
     if (!gameState.gameStarted) return;
+    if (gameState.gameEnded && savedResultRunId === scoreState.runId) return;
     const snapshot = exportGameState();
     snapshot.verification = replaySession.export();
-    safeSetStoredValue(LOCAL_GAME_SAVE_KEY, gameState.gameEnded ? '' : JSON.stringify(snapshot));
+    safeSetStoredValue(LOCAL_GAME_SAVE_KEY, JSON.stringify(snapshot));
     nextLocalSaveAt = performance.now() + 5000;
+}
+
+function clearCompletedGameSave(runId) {
+    if (gameState.gameEnded && scoreState.runId === runId) savedResultRunId = runId;
+    try {
+        const saved = JSON.parse(safeGetStoredValue(LOCAL_GAME_SAVE_KEY) || 'null');
+        if (saved?.state?.gameEnded && saved.score?.runId === runId) safeSetStoredValue(LOCAL_GAME_SAVE_KEY, '');
+    } catch { /* Uszkodzony lub inny zapis pozostaje bez zmian. */ }
 }
 
 function showSavedGameChoice(onContinue, onRestart) {
@@ -219,6 +229,11 @@ function showSavedGameChoice(onContinue, onRestart) {
 function offerLocalGameResume() {
     const saved = safeGetStoredValue(LOCAL_GAME_SAVE_KEY);
     if (!saved) return;
+    try {
+        const completed = JSON.parse(saved).state?.gameEnded;
+        const button = document.getElementById('continueSavedGameButton');
+        if (button) button.textContent = completed ? 'Wróć do zapisu wyniku' : 'Kontynuuj grę';
+    } catch { /* Walidacja zapisu odbywa się po wybraniu kontynuacji. */ }
     const returnToSelection = () => {
         safeSetStoredValue(LOCAL_GAME_SAVE_KEY, '');
         selectMapSize(getPreferredMapId());
@@ -232,10 +247,10 @@ function offerLocalGameResume() {
                 offerLocalGameResume();
                 return;
             }
-            if (!snapshot.state.gameStarted || snapshot.state.gameEnded) throw new TypeError();
+            if (!snapshot.state.gameStarted) throw new TypeError();
             snapshot.state.gamePaused = true;
-            restoreGameView(snapshot);
             replaySession.restore(snapshot.verification);
+            restoreGameView(snapshot);
         } catch {
             returnToSelection();
             return;

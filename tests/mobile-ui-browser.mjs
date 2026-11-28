@@ -22,7 +22,7 @@ const executablePath = ['C:/Program Files/Google/Chrome/Application/chrome.exe',
 const browser = await chromium.launch({ executablePath, headless: true });
 mkdirSync('reports/mobile-ui', { recursive: true });
 try {
-    for (const [width, height] of [[568, 320], [640, 360], [844, 390], [1024, 600], [768, 1024], [1920, 1080]]) {
+    for (const [width, height] of [[568, 320], [640, 360], [844, 390], [1024, 600], [768, 1024], [1280, 720], [1920, 1080]]) {
         const page = await browser.newPage({ viewport: { width, height }, isMobile: width <= 1024, hasTouch: width <= 1024, userAgent: width <= 1024 ? 'Mozilla/5.0 Android Mobile' : undefined });
         await page.addInitScript(() => Object.defineProperty(document, 'fullscreenEnabled', { value: false }));
         const errors = [];
