@@ -1,8 +1,12 @@
 import { createReplaySession, rulesVersion, endlessRulesVersion, mapDefinitions } from './generated/game-runtime.mjs';
 import replayCodec from '../js/replay_codec.js';
 export { rulesVersion, endlessRulesVersion };
+const repairCompatibleRules = ['332898804e765afc7078b3a1644e6a652c37a67a2fcd9d851a6f965072e65219',
+    'adc198191ad6a8726d8a7ce2c8a238a31c81535c1e688a34b0ab26de87500057',
+    '12c7435be858ab6c8ae4857bc3524b4747cd714aafdab185e8c3743f26835cdb',
+    '6ed66c38eb8846bff47a8abd733da9890979f0b34b355a8480496b64cf2fb100'];
 export function isEndlessRulesVersion(version) {
-    return version === endlessRulesVersion || ['c530e03296b9cf47cf6be0d165d0b6f3b3a3a0c90d003b90ac2b309f343dcff7',
+    return version === endlessRulesVersion || [repairCompatibleRules[1], repairCompatibleRules[3], 'c530e03296b9cf47cf6be0d165d0b6f3b3a3a0c90d003b90ac2b309f343dcff7',
         'eed3a8d2af82b3ef678e1707be4f046e63a0b771a9f4bd37ad279b8e3186d17c'].includes(version);
 }
 export function serverMap(id = 'normal') {
@@ -60,13 +64,13 @@ export function replayChunk(run, replay, checkpoint = null, now = Date.now(), st
     const endless = isEndlessRulesVersion(run.rules_version);
     const previousSpeedRules = ['fb5f98c19d93dabaf2172b0cdcf15a27ff8c5e805951da5470edc3170f850668',
         '9c6b8f7f14ca9259aacdb8638873ab302c7ebff44970f5868f398d1309a3e7a8'].includes(run.rules_version);
-    if (run.rules_version !== rulesVersion && !endless && !previousClassic && !previousSpeedRules && !legacyNormal && !optimizedCompatible) throw new ApiError(409, 'Reguły tej partii są już nieaktualne. Rozpocznij nową grę.', 'RULES_CHANGED');
+    if (run.rules_version !== rulesVersion && !endless && !repairCompatibleRules.includes(run.rules_version) && !previousClassic && !previousSpeedRules && !legacyNormal && !optimizedCompatible) throw new ApiError(409, 'Reguły tej partii są już nieaktualne. Rozpocznij nową grę.', 'RULES_CHANGED');
     if (replay.endMs > now - new Date(run.created_at).getTime() + 1000) throw new ApiError(422, 'Czas gry przekracza czas od rozpoczęcia partii.', 'INVALID_REPLAY');
     let result;
     try {
         result = createReplaySession(Number(run.seed), Number(run.initial_speed), run.client_run_id, map.id,
             legacyNormal || optimizedCompatible ? 0 : undefined, endless ? 'endless' : 'standard',
-            run.rules_version === rulesVersion || run.rules_version === endlessRulesVersion, checkpoint).process(replay, staged);
+            run.rules_version === rulesVersion || run.rules_version === endlessRulesVersion || repairCompatibleRules.includes(run.rules_version), checkpoint).process(replay, staged);
     } catch {
         throw new ApiError(422, 'Nie udało się zweryfikować przebiegu partii.', 'INVALID_REPLAY');
     }

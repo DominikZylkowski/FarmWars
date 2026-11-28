@@ -511,3 +511,57 @@ test('menu po zakończeniu odblokowuje wybór mapy i rozpoczyna nową partię', 
         assert.equal(game.run('gameState.gameStarted'), true);
     }
 });
+
+
+test('naprawy maszyn: koszt według inwestycji, brak nadpłaty, zachowanie ulepszeń i zegarów', () => {
+    for (const [type, costs] of [['cannon', [50, 63, 88, 125, 175]], ['quarry', [8, 14, 27, 45, 70]]]) {
+        for (let level = 1; level <= 5; level++) {
+            const { run } = engine();
+            run(start);
+            run("const tile = gameState.tiles.find(tile => !tile.object); tile.object = createBoardObject('" + type + "', { hp: 1, level: " + level + ", nextStoneAt: 15000, lastShotAt: 123 }); gameState.stoneCount = 1000;");
+            assert.equal(run('getBuildingRepair(tile.object).cost'), costs[level - 1]);
+            assert.equal(run('repairBuilding(tile.id, tile.object.id + 1)'), false);
+            run('gameState.stoneCount = getBuildingRepair(tile.object).cost - 1;');
+            assert.equal(run('repairBuilding(tile.id, tile.object.id)'), false);
+            run('gameState.stoneCount++;');
+            assert.equal(run("applyGameAction({type:'repair', tileId:tile.id, objectId:tile.object.id})"), true);
+            assert.equal(run('gameState.stoneCount'), 0);
+            assert.equal(run('tile.object.hp'), type === 'cannon' ? 6 : 13.5);
+            assert.equal(run('tile.object.level'), level);
+            assert.equal(run('tile.object.nextStoneAt'), 15000);
+            assert.equal(run('tile.object.lastShotAt'), 123);
+            run('tile.object.hp = GAME_CONFIG.hpValues[tile.object.type] - 1;');
+            const partialCost = run('getBuildingRepair(tile.object).cost');
+            assert.ok(partialCost < costs[level - 1]);
+            run('gameState.stoneCount = getBuildingRepair(tile.object).cost;');
+            assert.equal(run('repairBuilding(tile.id, tile.object.id)'), true);
+            assert.equal(run('tile.object.hp'), type === 'cannon' ? 10 : 25);
+            assert.equal(run('repairBuilding(tile.id, tile.object.id)'), false);
+            run('tile.object.hp--; gameState.gamePaused = true; gameState.stoneCount = 1000;');
+            assert.equal(run('repairBuilding(tile.id, tile.object.id)'), false);
+            run('gameState.gamePaused = false; gameState.gameEnded = true;');
+            assert.equal(run('repairBuilding(tile.id, tile.object.id)'), false);
+        }
+    }
+});
+
+test('panel maszyn ma osobną naprawę również na poziomie 5 i odświeża cenę', () => {
+    const game = createGame(); game.start();
+    game.run("const machine = gameState.tiles.find(tile => !tile.object); machine.object = createBoardObject('cannon', { hp: 9, level: 5 }); gameState.stoneCount = 34; inspectBuilding(machine.id);");
+    const repair = game.document.getElementById('repairBuildingButton');
+    const upgrade = game.document.getElementById('upgradeBuildingButton');
+    assert.equal(repair.hidden, false);
+    assert.equal(repair.disabled, true);
+    assert.match(repair.textContent, /35 kamienia/);
+    assert.equal(upgrade.disabled, true);
+    game.run('gameState.stoneCount = 35; updateBuildingUpgrade();');
+    assert.equal(repair.disabled, false);
+    repair.onclick();
+    assert.equal(game.run('machine.object.hp'), 10);
+    assert.equal(game.run('machine.object.level'), 5);
+    assert.equal(game.run('gameState.stoneCount'), 0);
+    assert.equal(repair.disabled, true);
+    assert.equal(repair.textContent, 'Pełne życie');
+    game.run("const treeTile = gameState.tiles.find(tile => !tile.object); treeTile.object = createBoardObject('tree', {level:1}); inspectBuilding(treeTile.id);");
+    assert.equal(repair.hidden, true);
+});

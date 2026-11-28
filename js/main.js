@@ -653,6 +653,7 @@ function updateBuildingUpgrade() {
     const object = gameState.tiles[selectedBuilding?.tileId]?.object;
     const selected = object && object.id === selectedBuilding.objectId ? object : null;
     const repair = getFenceRepair(selected);
+    const machineRepair = selected && ['cannon', 'quarry'].includes(selected.type) ? getBuildingRepair(selected) : null;
     const info = repair || getProducerUpgrade(selected);
     if (!info || gameState.gamePaused || gameState.gameEnded) {
         closeBuildingUpgrade();
@@ -687,7 +688,16 @@ function updateBuildingUpgrade() {
     if (title.textContent !== name) title.textContent = name;
     const iconPath = getBuildingImage(object.type, object.level);
     if (icon && icon.getAttribute('src') !== iconPath) icon.setAttribute('src', iconPath);
-    const reposition = panel.hidden || level.textContent !== levelText || button.textContent !== buttonText;
+    const repairButton = document.getElementById('repairBuildingButton');
+    const repairText = machineRepair ? (object.hp >= machineRepair.maxHp ? 'Pełne życie' :
+        `Napraw · ${machineRepair.cost} kamienia · HP: ${Math.ceil(object.hp)} → ${Math.ceil(machineRepair.repairedHp)} / ${machineRepair.maxHp}`) : '';
+    const repairChanged = repairButton && (repairButton.hidden !== !machineRepair || repairButton.textContent !== repairText);
+    if (repairButton) {
+        repairButton.hidden = !machineRepair;
+        repairButton.textContent = repairText;
+        repairButton.disabled = !machineRepair || object.hp >= machineRepair.maxHp || gameState.stoneCount < machineRepair.cost;
+    }
+    const reposition = panel.hidden || level.textContent !== levelText || button.textContent !== buttonText || repairChanged;
     if (level.textContent !== levelText) level.textContent = levelText;
     level.hidden = Boolean(repair);
     if (production.textContent !== productionText) production.textContent = productionText;
@@ -954,6 +964,10 @@ function setupInteraction() {
         };
     }
     const upgrade = document.getElementById('upgradeBuildingButton');
+    const repairButton = document.getElementById('repairBuildingButton');
+    if (repairButton) repairButton.onclick = () => {
+        if (selectedBuilding && handlePlayerAction({ type: 'repair', ...selectedBuilding })) saveLocalGame();
+    };
     const closeUpgrade = document.getElementById('closeBuildingUpgradeButton');
     const upgradePanel = document.getElementById('buildingUpgrade');
     if (upgrade) upgrade.onclick = () => {

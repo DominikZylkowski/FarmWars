@@ -223,10 +223,26 @@ function getFenceRepair(object) {
     };
 }
 
+function getBuildingRepair(object) {
+    const fence = getFenceRepair(object);
+    if (fence) return fence;
+    if (!object || !['cannon', 'quarry'].includes(object.type)) return null;
+    const maxHp = GAME_CONFIG.hpValues[object.type];
+    const restoredHp = Math.max(0, Math.min(maxHp / 2, maxHp - object.hp));
+    const upgrades = object.type === 'cannon' ? GAME_CONFIG.cannonUpgradeCosts : GAME_CONFIG.producerUpgradeCosts;
+    const investment = shopItems[object.type].stone + upgrades.slice(0, (object.level ?? 1) - 1).reduce((sum, cost) => sum + cost, 0);
+    return {
+        resource: 'stone',
+        cost: GAME_CONFIG.freeLocalPurchases ? 0 : Math.ceil(investment * restoredHp / maxHp / 2),
+        maxHp,
+        repairedHp: Math.min(maxHp, object.hp + restoredHp)
+    };
+}
+
 function repairBuilding(tileId, objectId) {
     const object = gameState.tiles[tileId]?.object;
     if (gameState.gamePaused || gameState.gameEnded || !object || object.id !== objectId) return false;
-    const repair = getFenceRepair(object);
+    const repair = getBuildingRepair(object);
     if (!repair || object.hp >= repair.maxHp) return false;
     const balance = RESOURCE_BALANCES[repair.resource];
     if (gameState[balance] < repair.cost) return false;

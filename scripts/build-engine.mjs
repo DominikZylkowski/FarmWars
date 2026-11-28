@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 
 const files = ['config.js', 'runtime.js', 'score.js', 'game_model.js', 'war_logic.js'];
-const source = files.map(file => readFileSync(new URL(`../js/${file}`, import.meta.url), 'utf8')).join('\n');
+const source = files.map(file => readFileSync(new URL(`../js/${file}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n')).join('\n');
 const version = createHash('sha256').update(source).digest('hex');
 // Odczyt centralnej konfiguracji tylko podczas builda, bez VM w Workers.
 const maps = JSON.parse(vm.runInNewContext(readFileSync(new URL('../js/config.js', import.meta.url), 'utf8') +

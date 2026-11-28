@@ -69,7 +69,7 @@ zmianą partie i stare wyniki zachowują dotychczasową punktację.
 
 Zbieraj trawę i kamień, sadź drzewa, buduj kamieniołomy i obronę domu.
 Drzewa i kamieniołomy produkują surowce. Producenci i armaty mają pięć poziomów.
-Płoty i murki można naprawiać; rozbiórka zwraca 25% ceny zakupu.
+Armaty i kamieniołomy można naprawiać za kamień: do 50% maksymalnego HP za 25% kamienia wydanego na budowę i dotychczasowe ulepszenia. Mniejsze uszkodzenie obniża cenę proporcjonalnie; koszt zaokrągla się w górę. Poziom, produkcja i rytm strzałów pozostają zachowane. Płoty i murki można naprawiać; rozbiórka zwraca 25% ceny zakupu.
 Dziesięć fal obejmuje zwykłych przeciwników, bossów i coraz liczniejszych Masterów.
 W nowych partiach przeciwnicy od fali 6 poruszają się o 5% bazowej prędkości
 szybciej za każdą kolejną falę (fala 6: +5%, fala 10: +25%). Istniejące zapisy

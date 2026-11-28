@@ -1512,7 +1512,7 @@ body {
     font: inherit;
   }
 
-  #upgradeBuildingButton:not(:disabled) {
+  #upgradeBuildingButton:not(:disabled), #repairBuildingButton:not(:disabled) {
     background: $start-button-color;
     color: $color-white-pure;
   }
@@ -1550,7 +1550,7 @@ body {
     &__production { grid-column: 1 / -1; margin: 0; padding: 4px 6px; font-size: 0.95rem; }
 
     button { min-height: 44px; min-width: 44px; font-size: 1rem; touch-action: manipulation; }
-    #upgradeBuildingButton { width: 100%; overflow-wrap: anywhere; }
+    #upgradeBuildingButton, #repairBuildingButton { width: 100%; overflow-wrap: anywhere; }
     #closeBuildingUpgradeButton { padding-inline: 10px; }
   }
 }
@@ -1833,7 +1833,7 @@ body {
     .building-upgrade__header { grid-column: 1 / -1; gap: 6px; img { width: 26px; height: 26px; } }
     .building-upgrade__production { grid-column: 1 / -1; margin: 0; padding: 4px 6px; font-size: 0.95rem; }
     button { min-height: 44px; font-size: 1rem; }
-    #upgradeBuildingButton { overflow-wrap: anywhere; }
+    #upgradeBuildingButton, #repairBuildingButton { overflow-wrap: anywhere; }
   }
   .menu {
     width: min(620px, calc(var(--viewport-width, 100vw) - 24px));

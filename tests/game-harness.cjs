@@ -125,6 +125,7 @@ function createGame(storedValues = {}, browser = {}) {
     add('span', 'buildingUpgradeLevel', buildingUpgrade);
     add('p', 'buildingUpgradeProduction', buildingUpgrade);
     add('button', 'upgradeBuildingButton', buildingUpgrade);
+    add('button', 'repairBuildingButton', buildingUpgrade);
     add('button', 'closeBuildingUpgradeButton', buildingUpgrade);
     add('input', 'volumeRange', menu);
     add('output', 'gameSpeedValue', menu);

@@ -1786,7 +1786,7 @@ tr[data-place="3"] .ranking__place {
   color: inherit;
   font: inherit;
 }
-.building-upgrade #upgradeBuildingButton:not(:disabled) {
+.building-upgrade #upgradeBuildingButton:not(:disabled), .building-upgrade #repairBuildingButton:not(:disabled) {
   background: #11971c;
   color: #ffffff;
 }
@@ -1841,7 +1841,7 @@ tr[data-place="3"] .ranking__place {
     font-size: 1rem;
     touch-action: manipulation;
   }
-  .building-upgrade #upgradeBuildingButton {
+  .building-upgrade #upgradeBuildingButton, .building-upgrade #repairBuildingButton {
     width: 100%;
     overflow-wrap: anywhere;
   }
@@ -2447,7 +2447,7 @@ tr[data-place="3"] .ranking__place {
   min-height: 44px;
   font-size: 1rem;
 }
-.mobile-interface .building-upgrade #upgradeBuildingButton {
+.mobile-interface .building-upgrade #upgradeBuildingButton, .mobile-interface .building-upgrade #repairBuildingButton {
   overflow-wrap: anywhere;
 }
 .mobile-interface .menu {
