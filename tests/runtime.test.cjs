@@ -60,7 +60,6 @@ test('dotknięcie każdego przedmiotu podświetla wolne pola i pozwala go postaw
         assert.equal(game.run('gameState.seedCount + gameState.woodCount + gameState.stoneCount'), balance);
         const saved = JSON.parse(game.storage.get('farmwarsGameV2'));
         assert.equal(saved.state.tiles[game.run('tapPlot.id')].object.type, item);
-        button.onclick();
         assert.equal(button.getAttribute('aria-pressed'), 'false');
         assert.equal(game.run('tileViews.some(view => view.element.classList.contains(\'game-tile--can-place\'))'), false);
     }
@@ -293,7 +292,7 @@ test('kontynuowanie zapisu zachowuje krok rozpoczętego samouczka', () => {
     assert.equal(resumed.frames.size, 0);
 });
 
-test('panel przy murku pozwala naprawić obiekt i zamyka się po zjechaniu kursorem', () => {
+test('panel przy jeżu pozwala naprawić obiekt i zamyka się po zjechaniu kursorem', () => {
     const game = createGame();
     game.start();
     game.run(`const tile = gameState.tiles.find(tile => !tile.object);
@@ -310,7 +309,7 @@ test('panel przy murku pozwala naprawić obiekt i zamyka się po zjechaniu kurso
     assert.ok(tile.classList.contains('game-tile--inspected'));
     grid.onpointerout({ ...mouse, relatedTarget: { closest: selector => selector === '#buildingUpgrade' ? panel : null } });
     assert.equal(panel.hidden, false);
-    game.document.getElementById('upgradeBuildingButton').onclick();
+    game.document.getElementById('repairBuildingButton').onclick();
     assert.equal(game.run('tile.object.hp'), 25);
     assert.equal(game.run('tileViews[tile.id].healthBar'), null);
     panel.onpointerleave({ pointerType: 'mouse', relatedTarget: null });

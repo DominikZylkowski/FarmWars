@@ -325,6 +325,7 @@ function renderGameState() {
         updateResourcesUI();
         updateScoreUI();
     }
+    updateLawnmowerUI();
     updateVisualHighlights();
     updateBuildingUpgrade();
     renderEndScreenIfNeeded();
@@ -335,6 +336,7 @@ function renderEndScreenIfNeeded() {
         renderedEnd = scoreState.runId;
         saveLocalGame();
         stopGameFrame();
+        syncDeviceLayout();
         document.getElementById('appScale')?.classList.add('app-scale--paused');
         if (gameState.gameMode === 'endless') {
             const rounds = Math.max(0, gameState.level - 1);

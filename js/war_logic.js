@@ -233,6 +233,7 @@ function handleLevelComplete() {
     if (gameState.level >= 10 && gameState.gameMode !== 'endless') gameWin();
     else {
         gameState.level++;
+        unlockLawnmower();
         gameState.prepTime = GAME_CONFIG.preparationSeconds;
     }
 }

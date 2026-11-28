@@ -142,8 +142,8 @@ function syncDeviceLayout() {
     viewportStyle?.setProperty('--viewport-top', `${viewport?.offsetTop ?? 0}px`);
     viewportStyle?.setProperty('--viewport-left', `${viewport?.offsetLeft ?? 0}px`);
     const mobile = isMobileInterface();
-    const blocked = isPortraitBlocked();
-    const needsFullscreen = mobile && !blocked && !document.fullscreenElement &&
+    const blocked = isPortraitBlocked() && !gameState.gameEnded;
+    const needsFullscreen = mobile && !blocked && !gameState.gameEnded && !document.fullscreenElement &&
         Boolean(document.documentElement?.requestFullscreen) && document.fullscreenEnabled !== false;
     document.body.classList.toggle('fullscreen-entry', needsFullscreen);
     const launch = document.getElementById('mobileLaunch');
@@ -815,6 +815,37 @@ function updateShopButtons() {
     updateCostPanel();
 }
 
+function updateLawnmowerUI() {
+    const button = document.getElementById('lawnmowerButton');
+    if (!button) return;
+    const level = gameState.lawnmowerLevel;
+    const active = level > 0 && gameState.lawnmowerEnabled;
+    const disabled = !active || !gameState.gameStarted || gameState.gamePaused || gameState.gameEnded;
+    button.disabled = disabled;
+    const label = active ? 'Poz. ' + level + ' · ' + GAME_CONFIG.lawnmowerIntervals[level - 1] / 1000 + ' s' : 'Po 3. rundzie';
+    const text = document.getElementById('lawnmowerLabel');
+    if (text.textContent !== label) text.textContent = label;
+    button.setAttribute('aria-label', active ? 'Kosiarka, poziom ' + level + '. Kliknij, aby ulepszyć.' : 'Kosiarka dostępna po 3. rundzie');
+    const image = document.getElementById('lawnmowerImage');
+    const src = 'assets/images/lawnmower_lvl' + Math.max(1, level) + '.png';
+    if (image.dataset.level !== String(Math.max(1, level))) {
+        image.dataset.level = String(Math.max(1, level));
+        image.onerror = () => { image.onerror = null; image.setAttribute('src', 'assets/images/lawnmower_lvl1.png'); };
+        image.setAttribute('src', src);
+    }
+    const panel = document.getElementById('lawnmowerPanel');
+    if (disabled) panel.hidden = true;
+    if (panel.hidden) return;
+    const description = document.getElementById('lawnmowerDescription');
+    const detail = 'Poziom ' + level + '/5 · Zbiera jedną losową kępkę trawy albo złoże kamienia co ' + GAME_CONFIG.lawnmowerIntervals[level - 1] / 1000 + ' s. Ilość zależy od wielkości złoża.';
+    if (description.textContent !== detail) description.textContent = detail;
+    const upgrade = document.getElementById('upgradeLawnmowerButton');
+    const cost = GAME_CONFIG.freeLocalPurchases ? 0 : GAME_CONFIG.lawnmowerUpgradeCosts[level - 1];
+    const title = level >= 5 ? 'Maksymalny poziom' : 'Ulepsz · ' + cost + ' kamienia → ' + GAME_CONFIG.lawnmowerIntervals[level] / 1000 + ' s';
+    if (upgrade.textContent !== title) upgrade.textContent = title;
+    upgrade.disabled = level >= 5 || gameState.stoneCount < cost;
+}
+
 function updateResourcesUI() {
     const sC = document.querySelector('.topBar__resource-seeds-count');
     const stC = document.querySelector('.topBar__resource-stone-count');
@@ -822,7 +853,7 @@ function updateResourcesUI() {
     if(sC) sC.textContent = gameState.seedCount;
     if(stC) stC.textContent = gameState.stoneCount;
     if(wC) wC.textContent = gameState.woodCount;
-    for (const [resource, counter] of [['wood', wC], ['stone', stC]]) {
+    for (const [resource, counter] of [['seeds', sC], ['wood', wC], ['stone', stC]]) {
         const amount = pendingProduction[resource];
         pendingProduction[resource] = 0;
         if (!amount || !counter?.parentElement) continue;
@@ -865,25 +896,20 @@ function showEndScreen(title, text, color, btnText) {
     const overlay = document.createElement('div');
     overlay.id = 'endScreen';
     overlay.className = 'end-screen';
-    overlay.style.cssText = `
-        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-        background: rgba(0, 0, 0, 0.9); z-index: 20000000;
-        display: flex; flex-direction: column; justify-content: center;
-        align-items: center; color: white; text-align: center; font-family: sans-serif;
-    `;
+    overlay.style.setProperty('--end-color', color);
     const heading = document.createElement('h1');
     heading.textContent = title;
-    heading.style.cssText = `color: ${color}; font-size: 4rem; margin-bottom: 20px;`;
+    heading.className = 'end-screen__title';
     const message = document.createElement('p');
     message.textContent = text;
-    message.style.cssText = 'font-size: 1.5rem; margin-bottom: 40px;';
+    message.className = 'end-screen__message';
     const creator = document.createElement('p');
     creator.textContent = 'Twórca: Dominik Żyłkowski';
-    creator.style.marginBottom = '40px';
+    creator.className = 'end-screen__creator';
     const restartBtn = document.createElement('button');
     restartBtn.id = 'restartBtn';
     restartBtn.textContent = 'MENU GŁÓWNE';
-    restartBtn.style.cssText = `background: ${color}; color: white; border: none; padding: 15px 40px; font-size: 1.2rem; cursor: pointer; border-radius: 5px; font-weight: bold;`;
+    restartBtn.className = 'end-screen__menu';
     const score = document.createElement('p');
     score.className = 'end-screen__score';
     score.textContent = `Score: ${formatScore(scoreState.totalScore)} pkt`;
@@ -1007,6 +1033,19 @@ function setupInteraction() {
         const tile = tileViews[selectedBuilding.tileId]?.element;
         if (event.relatedTarget?.closest?.('.game-tile') !== tile) closeBuildingUpgrade();
     });
+    const lawnmower = document.getElementById('lawnmowerButton');
+    if (lawnmower) lawnmower.onclick = () => {
+        if (lawnmower.disabled) return;
+        closeBuildingUpgrade();
+        document.getElementById('lawnmowerPanel').hidden = false;
+        updateLawnmowerUI();
+    };
+    const lawnmowerUpgrade = document.getElementById('upgradeLawnmowerButton');
+    if (lawnmowerUpgrade) lawnmowerUpgrade.onclick = () => {
+        if (handlePlayerAction({ type: 'upgradeLawnmower' })) saveLocalGame();
+    };
+    const lawnmowerClose = document.getElementById('closeLawnmowerButton');
+    if (lawnmowerClose) lawnmowerClose.onclick = () => { document.getElementById('lawnmowerPanel').hidden = true; };
     const rankingButton = document.getElementById('rankingButton');
     if (rankingButton) rankingButton.onclick = showRanking;
     const grid = document.getElementById('gameGrid');

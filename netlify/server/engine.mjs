@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 
 const files = ['config.js', 'runtime.js', 'score.js', 'game_model.js', 'war_logic.js'];
-const source = files.map(file => readFileSync(resolve('js', file), 'utf8')).join('\n');
+const source = files.map(file => readFileSync(resolve('js', file), 'utf8').replace(/\r\n/g, '\n')).join('\n');
 export const rulesVersion = createHash('sha256').update(source).digest('hex');
 export { ApiError, replayResult, validateReplay } from '../../server/engine.mjs';
 export function createEngine(seed, gameSpeed = 1, runId = 'server-run', mapId = 'normal', gameMode = 'standard') {

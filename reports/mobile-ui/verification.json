@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-11-28T18:42:15.862Z",
+  "regression": {
+    "passed": 125,
+    "failed": 0
+  },
+  "balance": {
+    "passed": 2,
+    "failed": 0
+  },
+  "postgresql": {
+    "passed": 5,
+    "failed": 0
+  },
+  "cloudflareD1": {
+    "passed": 1,
+    "failed": 0,
+    "variants": 100
+  },
+  "browser": {
+    "viewports": [
+      [
+        568,
+        320
+      ],
+      [
+        640,
+        360
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        1024,
+        600
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "endingsPerViewport": 4,
+    "horizontalOverflow": false,
+    "consoleErrors": 0,
+    "checked": [
+      "ranking",
+      "endings",
+      "lawnmower panel",
+      "seed gain notifications"
+    ]
+  },
+  "pendingAssets": [
+    "lawnmower_lvl2.png",
+    "lawnmower_lvl3.png",
+    "lawnmower_lvl4.png",
+    "lawnmower_lvl5.png"
+  ]
+}

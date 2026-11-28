@@ -61,7 +61,7 @@ test('rozpoczęte wcześniej partie klasyczne i bez końca zachowują starą pun
 test('partie sprzed napraw maszyn zachowują bonus zapasów i dają się zapisać', () => {
     for (const [mode, version] of [['standard', '12c7435be858ab6c8ae4857bc3524b4747cd714aafdab185e8c3743f26835cdb'],
         ['endless', '6ed66c38eb8846bff47a8abd733da9890979f0b34b355a8480496b64cf2fb100']]) {
-        const full = simulateBalance(1, { captureReplay: true, gameMode: mode });
+        const full = simulateBalance(1, { captureReplay: true, gameMode: mode, lawnmowerEnabled: false });
         const summary = replayResult({ seed: 1, initial_speed: 1, client_run_id: 'previous-repairs', map_id: 'normal',
             rules_version: version, created_at: new Date(Date.now() - 86400000) }, full.replay);
         assert.equal(summary.totalScore, full.summary.totalScore);

@@ -20,6 +20,8 @@ function simulateBalance(seed, options = {}) {
             GAME_CONFIG.treeUpgradeSeedCosts = options.treeSeedCosts;
         }
         initializeGameModel(seed, 1700000000000, { mapId: options.mapId ?? 'normal', gameSpeed: options.gameSpeed ?? 1, gameMode: options.gameMode });
+        if (options.lawnmowerEnabled !== undefined) gameState.lawnmowerEnabled = options.lawnmowerEnabled;
+        else if (options.resourceBonusEnabled === false || options.enemySpeedIncreasePerRound === 0) gameState.lawnmowerEnabled = false;
         if (options.resourceBonusEnabled !== undefined) gameState.resourceBonusEnabled = options.resourceBonusEnabled;
         gameState.gameStarted = true;
         startScore('balance');
@@ -74,6 +76,7 @@ function simulateBalance(seed, options = {}) {
                 cannons: cannons.map(id => gameState.tiles[id].object?.level ?? 0) };
         }
         function build() {
+            if (options.lawnmowerUpgrades && act({ type: 'upgradeLawnmower' })) return;
             for (const id of walls) {
                 const object = gameState.tiles[id].object;
                 if (object && object.hp <= 12.5 && act({ type: 'repair', tileId: id, objectId: object.id })) return;

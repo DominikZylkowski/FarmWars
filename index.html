@@ -124,10 +124,15 @@
     <section class="game-core__stage">
         <div class="game-board" id="gameBoard">
             <!-- Slot na dom gracza (Lewa strona) -->
+            <div class="game-board__home">
             <button class="game-board__house-slot" id="playerHouseButton" type="button" aria-label="Domek">
                 <img src="./assets/images/house.png" alt="" id="playerHouse" draggable="false" />
             </button>
-            
+            <button class="lawnmower" id="lawnmowerButton" type="button" disabled aria-label="Kosiarka dostępna po 3. rundzie">
+                <img id="lawnmowerImage" src="./assets/images/lawnmower_lvl1.png" alt="" draggable="false">
+                <span id="lawnmowerLabel">Po 3. rundzie</span>
+            </button>
+            </div>
             <!-- Siatka gry (Prawa strona) -->
             <div class="game-board__grid" id="gameGrid">
                 <!-- Kafelki (tiles) generowane przez JS -->
@@ -146,6 +151,13 @@
     <button type="button" id="upgradeBuildingButton"></button>
     <button type="button" id="repairBuildingButton" hidden></button>
     <button type="button" id="closeBuildingUpgradeButton">Zamknij</button>
+</section>
+
+<section class="lawnmower-panel" id="lawnmowerPanel" aria-labelledby="lawnmowerTitle" hidden>
+    <h2 id="lawnmowerTitle">Kosiarka</h2>
+    <p id="lawnmowerDescription"></p>
+    <button id="upgradeLawnmowerButton" type="button"></button>
+    <button id="closeLawnmowerButton" type="button">Zamknij</button>
 </section>
 
 <!-- Samouczek -->

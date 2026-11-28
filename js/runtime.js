@@ -50,6 +50,7 @@ function runGameTimers(now) {
         }
         else gameTimers.delete(id);
         switch (timer.type) {
+            case 'lawnmower': collectWithLawnmower(); break;
             case 'growth': updateTreeGrowth(now); break;
             case 'preparation':
                 if (!gameState.isInvasionActive && gameState.prepTime > 0 && --gameState.prepTime === 0) {
@@ -194,7 +195,7 @@ function isSnapshotTaskValid(entry, map = getMapDefinition()) {
             Number.isInteger(data.spawned) && data.spawned >= 0 && data.spawned < data.queue.length &&
             (map.id === 'normal' || (Number.isInteger(data.rowOffset) && data.rowOffset >= 0 && data.rowOffset < map.rows));
     }
-    return ['growth', 'preparation', 'grass', 'stone'].includes(type);
+    return ['growth', 'preparation', 'grass', 'stone', 'lawnmower'].includes(type);
 }
 
 function restoreGameState(snapshot, now = 0) {
@@ -210,7 +211,15 @@ function restoreGameState(snapshot, now = 0) {
     if (state && state.resourceBonusEnabled !== undefined && typeof state.resourceBonusEnabled !== 'boolean') {
         throw new TypeError('Nieprawidłowe ustawienia punktacji.');
     }
-    if (state) state.resourceBonusEnabled ??= false;
+    if (state) {
+        state.resourceBonusEnabled ??= false;
+        state.lawnmowerEnabled ??= false;
+        state.lawnmowerLevel ??= 0;
+        state.lawnmowerRandomState ??= 1;
+        if (typeof state.lawnmowerEnabled !== 'boolean' || !Number.isInteger(state.lawnmowerLevel) || state.lawnmowerLevel < 0 || state.lawnmowerLevel > 5 ||
+            !Number.isSafeInteger(state.lawnmowerRandomState) || state.lawnmowerRandomState < 1 || state.lawnmowerRandomState > 4294967295 ||
+            (state.lawnmowerLevel > 0 && (!state.lawnmowerEnabled || state.level < 4))) throw new TypeError('Nieprawidłowy zapis kosiarki.');
+    }
     const map = MAP_SIZES[state?.mapId ?? 'normal'];
     if (!Number.isFinite(now) || !isSnapshotBoardValid(state) ||
         !GAME_CONFIG.gameSpeeds.includes(state.gameSpeed) || !Number.isFinite(state.geometry?.tileWidth) ||
@@ -257,6 +266,7 @@ function restoreGameState(snapshot, now = 0) {
     for (const key of Object.keys(gameState)) {
         if (Object.hasOwn(state, key)) gameState[key] = state[key];
     }
+    pendingProduction.seeds = 0;
     pendingProduction.wood = 0;
     pendingProduction.stone = 0;
     scoreState = score;

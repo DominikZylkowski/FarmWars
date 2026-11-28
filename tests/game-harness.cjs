@@ -103,6 +103,14 @@ function createGame(storedValues = {}, browser = {}) {
     const board = add('div', 'gameBoard', root);
     const houseSlot = add('button', 'playerHouseButton', board, 'game-board__house-slot');
     add('img', 'playerHouse', houseSlot);
+    const mower = add('button', 'lawnmowerButton', board);
+    add('img', 'lawnmowerImage', mower);
+    add('span', 'lawnmowerLabel', mower);
+    const mowerPanel = add('section', 'lawnmowerPanel', root);
+    mowerPanel.hidden = true;
+    add('p', 'lawnmowerDescription', mowerPanel);
+    add('button', 'upgradeLawnmowerButton', mowerPanel);
+    add('button', 'closeLawnmowerButton', mowerPanel);
     add('div', 'gameGrid', board);
     const menu = add('div', 'gameMenu', root);
     add('button', 'startGameButton', menu);

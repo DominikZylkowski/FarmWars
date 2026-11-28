@@ -40,8 +40,8 @@ test('pełna legalna strategia wygrywa 10 fal i jest odtwarzana z identycznym wy
 });
 
 test('fałszywy wynik, nielegalne akcje i przyspieszenie czasu nie przechodzą weryfikacji', () => {
-    assert.throws(() => replayResult(runData(), { events: [], endMs: 0 }), /zakończonej/);
-    assert.throws(() => replayResult(runData(), { events: [{ at: 0, type: 'place', tileId: 49, item: 'cannon' }], endMs: 200000 }), /Akcje/);
+    assert.throws(() => replayResult(runData(), { events: [], endMs: 0 }), error => error.code === 'INVALID_REPLAY');
+    assert.throws(() => replayResult(runData(), { events: [{ at: 0, type: 'place', tileId: 49, item: 'cannon' }], endMs: 200000 }), error => error.code === 'INVALID_REPLAY');
     assert.throws(() => replayResult({ ...runData(), created_at: new Date() }, { events: [], endMs: 200000 }), /Czas gry/);
     assert.throws(() => validateReplay({ events: [{ at: 0, type: '__proto__' }], endMs: 0 }));
     assert.throws(() => validateReplay({ events: [{ at: 1, type: 'hit', enemyId: 1, damage: 999 }], endMs: 1 }));

@@ -1,5 +1,5 @@
 const RESOURCE_BALANCES = { seeds: 'seedCount', stone: 'stoneCount', wood: 'woodCount' };
-const pendingProduction = { wood: 0, stone: 0 };
+const pendingProduction = { seeds: 0, wood: 0, stone: 0 };
 let nextEntityId = 0;
 let randomState = 1;
 
@@ -78,8 +78,8 @@ function collectResource(tileId) {
     const object = tile?.object;
     if (gameState.gamePaused || gameState.gameEnded || !object) return false;
     switch (object.type) {
-        case 'grass': gameState.seedCount += object.size; break;
-        case 'stone': gameState.stoneCount += object.size; break;
+        case 'grass': gameState.seedCount += object.size; pendingProduction.seeds += object.size; break;
+        case 'stone': gameState.stoneCount += object.size; pendingProduction.stone += object.size; break;
         default: return false;
     }
     tile.object = null;
@@ -145,6 +145,7 @@ function spawnResourceBatch(type, baseCount) {
 
 function initializeGameModel(seed, epochMs, preferences = {}) {
     activeMapId = getMapDefinition(preferences.mapId ?? 'normal').id;
+    pendingProduction.seeds = 0;
     pendingProduction.wood = 0;
     pendingProduction.stone = 0;
     Object.assign(gameState, createGameState(), {
@@ -169,6 +170,41 @@ function initializeGameModel(seed, epochMs, preferences = {}) {
     scheduleGameTask('preparation', 1000, true);
     scheduleGameTask('grass', GAME_CONFIG.spawnIntervals.grass, true);
     scheduleGameTask('stone', GAME_CONFIG.spawnIntervals.stone, true);
+}
+
+function unlockLawnmower(now = getGameTime()) {
+    if (!gameState.lawnmowerEnabled || gameState.level < 4 || gameState.lawnmowerLevel) return;
+    gameState.lawnmowerLevel = 1;
+    gameState.lawnmowerRandomState = (randomState ^ 0x9e3779b9) >>> 0 || 1;
+    scheduleGameTask('lawnmower', GAME_CONFIG.lawnmowerIntervals[0], true, null, now);
+}
+
+function collectWithLawnmower() {
+    if (!gameState.lawnmowerEnabled || !gameState.lawnmowerLevel || gameState.gamePaused || gameState.gameEnded) return;
+    const deposits = gameState.tiles.filter(tile => ['grass', 'stone'].includes(tile.object?.type));
+    if (!deposits.length) return;
+    let state = gameState.lawnmowerRandomState;
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    gameState.lawnmowerRandomState = state >>> 0 || 1;
+    collectResource(deposits[Math.floor(gameState.lawnmowerRandomState / 4294967296 * deposits.length)].id);
+}
+
+function upgradeLawnmower() {
+    const level = gameState.lawnmowerLevel;
+    if (!gameState.lawnmowerEnabled || !gameState.gameStarted || gameState.gamePaused || gameState.gameEnded || level < 1 || level >= 5) return false;
+    const cost = GAME_CONFIG.freeLocalPurchases ? 0 : GAME_CONFIG.lawnmowerUpgradeCosts[level - 1];
+    if (gameState.stoneCount < cost) return false;
+    gameState.stoneCount -= cost;
+    gameState.lawnmowerLevel++;
+    for (const timer of gameTimers.values()) if (timer.type === 'lawnmower') {
+        const interval = GAME_CONFIG.lawnmowerIntervals[gameState.lawnmowerLevel - 1];
+        timer.interval = interval;
+        timer.due = Math.min(timer.due, getGameTime() + interval);
+        nextTimerDue = Math.min(nextTimerDue, timer.due);
+    }
+    return true;
 }
 
 function getBuildingMaxHp(object) {
@@ -287,6 +323,7 @@ function applyGameAction(action) {
     switch (action?.type) {
         case 'collect': return collectResource(action.tileId);
         case 'place': return placeItem(action.tileId, action.item);
+        case 'upgradeLawnmower': return upgradeLawnmower();
         case 'upgrade': return upgradeBuilding(action.tileId, action.objectId);
         case 'repair': return repairBuilding(action.tileId, action.objectId);
         case 'remove': return removeBuilding(action.tileId);

@@ -6,9 +6,11 @@ const repairCompatibleRules = ['332898804e765afc7078b3a1644e6a652c37a67a2fcd9d85
     '12c7435be858ab6c8ae4857bc3524b4747cd714aafdab185e8c3743f26835cdb',
     '6ed66c38eb8846bff47a8abd733da9890979f0b34b355a8480496b64cf2fb100',
     '6df77715016a146a936ff1f41b4948e83cbc1b7994c6750bb16bd8b9eb50f2aa',
-    'c168b6f1870e87fffee384fa2c774f6bed07b7aac0867e6fb9913f24e35e96dc'];
+    'c168b6f1870e87fffee384fa2c774f6bed07b7aac0867e6fb9913f24e35e96dc',
+    '7618e7e8a46b43bc95740852de904d3d9763110e91a5d64227a8b6442a26110e',
+    '9c4f17961ba2763e9f4c7e6eb01a6cbe6819589921da141062ff7cd7599675ed'];
 export function isEndlessRulesVersion(version) {
-    return version === endlessRulesVersion || [repairCompatibleRules[1], repairCompatibleRules[3], repairCompatibleRules[5], 'c530e03296b9cf47cf6be0d165d0b6f3b3a3a0c90d003b90ac2b309f343dcff7',
+    return version === endlessRulesVersion || [repairCompatibleRules[1], repairCompatibleRules[3], repairCompatibleRules[5], repairCompatibleRules[7], 'c530e03296b9cf47cf6be0d165d0b6f3b3a3a0c90d003b90ac2b309f343dcff7',
         'eed3a8d2af82b3ef678e1707be4f046e63a0b771a9f4bd37ad279b8e3186d17c'].includes(version);
 }
 export function serverMap(id = 'normal') {
@@ -30,7 +32,7 @@ export function validateReplay(replay, mapId = 'normal') {
         throw new ApiError(400, 'Nieprawidłowy zapis akcji.');
     }
     const keys = { collect: ['tileId'], place: ['tileId', 'item'], upgrade: ['tileId', 'objectId'],
-        repair: ['tileId', 'objectId'], remove: ['tileId'], hit: ['enemyId'], speed: ['speed'], secret: [] };
+        repair: ['tileId', 'objectId'], remove: ['tileId'], hit: ['enemyId'], speed: ['speed'], secret: [], upgradeLawnmower: [] };
     let previous = 0;
     for (const event of replay.events) {
         if (!event || typeof event.type !== 'string' || !Object.hasOwn(keys, event.type) ||
@@ -72,7 +74,7 @@ export function replayChunk(run, replay, checkpoint = null, now = Date.now(), st
     try {
         result = createReplaySession(Number(run.seed), Number(run.initial_speed), run.client_run_id, map.id,
             legacyNormal || optimizedCompatible ? 0 : undefined, endless ? 'endless' : 'standard',
-            run.rules_version === rulesVersion || run.rules_version === endlessRulesVersion || repairCompatibleRules.includes(run.rules_version), checkpoint).process(replay, staged);
+            run.rules_version === rulesVersion || run.rules_version === endlessRulesVersion || repairCompatibleRules.includes(run.rules_version), checkpoint, run.rules_version === rulesVersion || run.rules_version === endlessRulesVersion).process(replay, staged);
     } catch {
         throw new ApiError(422, 'Nie udało się zweryfikować przebiegu partii.', 'INVALID_REPLAY');
     }

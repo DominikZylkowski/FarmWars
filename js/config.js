@@ -69,6 +69,8 @@ const GAME_CONFIG = {
     cannonUpgradeCosts: [50, 100, 150, 200],
     hedgehogHpPerLevel: [25, 40, 60, 85, 115],
     hedgehogUpgradeCosts: [40, 60, 90, 120],
+    lawnmowerIntervals: [4000, 3000, 2000, 1500, 1000],
+    lawnmowerUpgradeCosts: [40, 80, 140, 220],
     scoring: {
         remaining: { seeds: 3, wood: 2, stone: 1 },
         pointsPerSecond: 1,
@@ -85,6 +87,9 @@ function createGameState() {
         mapId: activeMapId,
         gameMode: 'standard',
         resourceBonusEnabled: true,
+        lawnmowerEnabled: true,
+        lawnmowerLevel: 0,
+        lawnmowerRandomState: 1,
         enemySpeedIncreasePerRound: GAME_CONFIG.enemySpeedIncreasePerRound,
         mapRows: GAME_CONFIG.rows,
         mapColumns: GAME_CONFIG.columns,

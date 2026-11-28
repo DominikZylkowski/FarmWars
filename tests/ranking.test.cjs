@@ -70,8 +70,9 @@ const run = code => vm.runInContext(code, context);
             this.children = [];
             this.value = '';
             this.events = {};
-            this.style = {};
+            this.style = { setProperty(name, value) { this[name] = value; } };
             this.dataset = {};
+            this.classList = { toggle() {}, contains() { return false; } };
         }
         set innerHTML(value) { throw new Error('Interfejs nie powinien wstawiać HTML'); }
         setAttribute() {}

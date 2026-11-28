@@ -98,6 +98,8 @@ ze wszystkich sesji i komputerów, a API udostępnia także prywatną historię 
 Cookie sesji trwa 30 dni. Usunięcie cookie lub jego wygaśnięcie odłącza dostęp
 do prywatnej historii; nie jest to system kont użytkowników.
 
+Kosiarka obok domu odblokowuje się bezpłatnie po ukończeniu 3. rundy. Zbiera jedną losową kępkę trawy lub złoże kamienia obecne na planszy (całą zawartość złoża). Poziomy 1–5 pracują co 4/3/2/1,5/1 sekundę symulacji; ulepszenia kosztują 40/80/140/220 kamienia. Pauza zatrzymuje zbieranie, zapis zachowuje poziom i czas do następnego zbioru.
+
 ## Pliki
 
 - `js/config.js`, `runtime.js`, `score.js`, `game_model.js`, `war_logic.js` —

@@ -1,7 +1,7 @@
 // Bezstratny format transportowy. Czas pozostaje tą samą liczbą IEEE-754.
 const replayCodec = (() => {
-    const types = ['collect', 'place', 'upgrade', 'repair', 'remove', 'hit', 'speed', 'secret'];
-    const fields = [['tileId'], ['tileId', 'item'], ['tileId', 'objectId'], ['tileId', 'objectId'], ['tileId'], ['enemyId'], ['speed'], []];
+    const types = ['collect', 'place', 'upgrade', 'repair', 'remove', 'hit', 'speed', 'secret', 'upgradeLawnmower'];
+    const fields = [['tileId'], ['tileId', 'item'], ['tileId', 'objectId'], ['tileId', 'objectId'], ['tileId'], ['enemyId'], ['speed'], [], []];
     const maxEvents = 200000;
     function encode(event) {
         const code = types.indexOf(event.type);

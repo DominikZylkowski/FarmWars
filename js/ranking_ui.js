@@ -73,7 +73,7 @@ async function showRanking() {
     content.className = 'ranking__content';
     content.setAttribute('tabindex', '0');
     content.setAttribute('role', 'region');
-    content.setAttribute('aria-label', 'Tabela rankingu. Na małych ekranach przewiń w poziomie.');
+    content.setAttribute('aria-label', 'Ranking graczy.');
     content.textContent = 'Wczytywanie…';
     const close = createRankingButton('ZAMKNIJ', () => dialog.close());
     const mapFilter = document.createElement('select');
@@ -146,6 +146,7 @@ async function showRanking() {
                 for (const value of [place, result.nickname, `${formatScore(result.totalScore)} pkt`,
                     result.gameMode === 'endless' ? `Przetrwane rundy: ${Math.max(0, (result.reachedLevel ?? 1) - 1)}` : result.status === 'won' ? 'Wygrana' : 'Przegrana', new Date(result.finishedAt).toLocaleString('pl-PL')]) {
                     const cell = document.createElement('td');
+                    cell.dataset.label = ['Miejsce', 'Gracz', 'Punkty', 'Wynik gry', 'Data'][row.children.length];
                     cell.textContent = value;
                     if (row.children.length === 0) {
                         const badge = document.createElement('span');
