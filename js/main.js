@@ -307,7 +307,8 @@ function togglePause() {
 window.addEventListener('resize', scheduleAppScaleUpdate);
 window.addEventListener('orientationchange', scheduleAppScaleUpdate);
 let fullscreenEscapeGuardUntil = 0;
-function handleFullscreenChange() {
+let fullscreenEscapeCaptured = false;
+async function handleFullscreenChange() {
     if (!document.fullscreenElement) {
         // Escape może dotrzeć przed fullscreenchange albo już po nim.
         fullscreenEscapeGuardUntil = performance.now() + 300;
@@ -315,6 +316,15 @@ function handleFullscreenChange() {
     }
     syncFullscreenButton();
     scheduleAppScaleUpdate();
+    fullscreenEscapeCaptured = false;
+    if (document.fullscreenElement && navigator.keyboard?.lock) {
+        try {
+            await navigator.keyboard.lock(['Escape']);
+            fullscreenEscapeCaptured = Boolean(document.fullscreenElement);
+        } catch { /* Bez zgody przeglądarki wyjście nadal otwiera pauzę. */ }
+    } else {
+        navigator.keyboard?.unlock?.();
+    }
 }
 document.addEventListener('fullscreenchange', handleFullscreenChange);
 window.matchMedia?.('(any-pointer: coarse)').addEventListener?.('change', scheduleAppScaleUpdate);
@@ -753,7 +763,11 @@ function handleGridClick(event) {
     }
     if (selectedItemToPlace) {
         if (tile.classList.contains('game-tile--can-place') &&
-            handlePlayerAction({ type: 'place', tileId, item: selectedItemToPlace })) saveLocalGame();
+            handlePlayerAction({ type: 'place', tileId, item: selectedItemToPlace })) {
+            selectedItemToPlace = null;
+            updateVisualHighlights();
+            saveLocalGame();
+        }
         return;
     }
     if (inspectBuilding(tileId)) return;
@@ -1059,7 +1073,7 @@ function setupInteraction() {
         if (e.key === 'Escape' && !gameState.tutorialVisible) {
             if (performance.now() < fullscreenEscapeGuardUntil) return;
             if (document.fullscreenElement && gameState.gameStarted && !gameState.gameEnded) {
-                setGamePaused(true);
+                setGamePaused(fullscreenEscapeCaptured ? !gameState.gamePaused : true);
                 return;
             }
             if (removingBuilding) {

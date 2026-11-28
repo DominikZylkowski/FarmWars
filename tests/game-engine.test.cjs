@@ -628,3 +628,53 @@ test('wejście w pełny ekran nie pauzuje gry ani nie wznawia istniejącej pauzy
     game.run('setGamePaused(true);handleFullscreenChange();');
     assert.equal(game.run('gameState.gamePaused'), true);
 });
+
+
+test('przechwycony Escape otwiera menu w pełnym ekranie, wyjście następuje przyciskiem', async () => {
+    const game = createGame(); game.start();
+    game.document.fullscreenElement = new game.Element('html');
+    game.run("navigator.keyboard = { lock: async keys => { if (keys.join() !== 'Escape') throw new Error('wrong keys'); }, unlock: () => {} };");
+    await game.run('handleFullscreenChange();');
+    assert.equal(game.run('fullscreenEscapeCaptured'), true);
+    game.run("window.onkeydown({key:'Escape',repeat:false});");
+    assert.equal(game.run('gameState.gamePaused'), true);
+    assert.equal(game.document.getElementById('gameMenu').classList.contains('is-hidden'), false);
+    assert.ok(game.document.fullscreenElement);
+    game.run("window.onkeydown({key:'Escape',repeat:false});");
+    assert.equal(game.run('gameState.gamePaused'), false);
+    game.document.exitFullscreen = async () => { game.document.fullscreenElement = null; };
+    await game.document.getElementById('fullscreenButton').onclick();
+    await game.run('handleFullscreenChange();');
+    assert.equal(game.run('fullscreenEscapeCaptured'), false);
+    assert.equal(game.run('gameState.gamePaused'), true);
+});
+
+test('odmowa przechwycenia Escape zachowuje bezpieczną pauzę po wyjściu', async () => {
+    const game = createGame(); game.start();
+    game.document.fullscreenElement = new game.Element('html');
+    game.run("navigator.keyboard = { lock: async () => { throw new Error('denied'); }, unlock: () => {} };");
+    await game.run('handleFullscreenChange();');
+    assert.equal(game.run('fullscreenEscapeCaptured'), false);
+    game.document.fullscreenElement = null;
+    await game.run('handleFullscreenChange();');
+    assert.equal(game.run('gameState.gamePaused'), true);
+});
+
+
+test('sklep i skróty wybierają tylko jedną sztukę, nieudane postawienie zachowuje wybór', () => {
+    for (const viaKey of [false, true]) for (const [index, item] of ['cannon','seedling','woodFence','stoneWall','quarry'].entries()) {
+        const game = createGame(); game.start();
+        game.run('gameState.stoneCount = 5000; gameState.woodCount = 5000; gameState.seedCount = 5000; const emptyTiles = gameState.tiles.filter(tile => !tile.object).slice(0,2); const occupiedTile = gameState.tiles.find(tile => tile.object);');
+        if (viaKey) game.run("window.onkeydown({key:'" + (index + 1) + "',repeat:false,preventDefault(){}});");
+        else game.document.getElementById(item + 'Button').onclick();
+        assert.equal(game.run('selectedItemToPlace'), item);
+        game.run('handleGridClick({target:{closest:()=>tileViews[occupiedTile.id].element}});');
+        assert.equal(game.run('selectedItemToPlace'), item);
+        game.run('handleGridClick({target:{closest:()=>tileViews[emptyTiles[0].id].element}});');
+        assert.equal(game.run('emptyTiles[0].object.type'), item);
+        assert.equal(game.run('selectedItemToPlace'), null);
+        assert.equal(game.document.getElementById(item + 'Button').getAttribute('aria-pressed'), 'false');
+        game.run('handleGridClick({target:{closest:()=>tileViews[emptyTiles[1].id].element}});');
+        assert.equal(game.run('emptyTiles[1].object'), null);
+    }
+});
