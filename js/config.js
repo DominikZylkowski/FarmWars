@@ -67,6 +67,8 @@ const GAME_CONFIG = {
     cannonDamage: 3,
     cannonDamagePerLevel: [3, 4, 5, 6, 8],
     cannonUpgradeCosts: [50, 100, 150, 200],
+    hedgehogHpPerLevel: [25, 40, 60, 85, 115],
+    hedgehogUpgradeCosts: [40, 60, 90, 120],
     scoring: {
         remaining: { seeds: 3, wood: 2, stone: 1 },
         pointsPerSecond: 1,
@@ -179,7 +181,7 @@ const itemImages = {
     seedling: 'assets/images/seedling.png',
     tree: 'assets/images/tree_lvl_1.png',
     woodFence: 'assets/images/woodFence.png',
-    stoneWall: 'assets/images/stoneWall.png',
+    stoneWall: 'assets/images/hedgehog_lvl_1.png',
     quarry: 'assets/images/quarry_lvl_1.png',
     cannonball: 'assets/images/cannonball.png' 
 };
@@ -187,6 +189,7 @@ const itemImages = {
 const bossMasterImage = 'assets/images/worm_boss_master.png';
 const quarryLevelImages = [1, 2, 3, 4, 5].map(level => `assets/images/quarry_lvl_${level}.png`);
 const treeLevelImages = [1, 2, 3, 4, 5].map(level => `assets/images/tree_lvl_${level}.png`);
+const hedgehogLevelImages = [1, 2, 3, 4, 5].map(level => `assets/images/hedgehog_lvl_${level}.png`);
 const cannonLevelImages = [1, 2, 3, 4, 5].map(level => `assets/images/cannon_lvl_${level}.png`);
 // Coordinates within the square tile, including each image's transparent margins.
 const cannonMuzzles = [
@@ -208,6 +211,7 @@ function getEnemyImage(enemy) {
 }
 
 function getBuildingImage(type, level = 1) {
+    if (type === 'stoneWall') return hedgehogLevelImages[level - 1] ?? itemImages.stoneWall;
     if (type === 'cannon') return cannonLevelImages[level - 1] ?? itemImages.cannon;
     if (type === 'quarry') return quarryLevelImages[level - 1] ?? itemImages.quarry;
     if (type === 'tree') return treeLevelImages[level - 1] ?? itemImages.tree;

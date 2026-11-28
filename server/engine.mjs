@@ -4,9 +4,11 @@ export { rulesVersion, endlessRulesVersion };
 const repairCompatibleRules = ['332898804e765afc7078b3a1644e6a652c37a67a2fcd9d851a6f965072e65219',
     'adc198191ad6a8726d8a7ce2c8a238a31c81535c1e688a34b0ab26de87500057',
     '12c7435be858ab6c8ae4857bc3524b4747cd714aafdab185e8c3743f26835cdb',
-    '6ed66c38eb8846bff47a8abd733da9890979f0b34b355a8480496b64cf2fb100'];
+    '6ed66c38eb8846bff47a8abd733da9890979f0b34b355a8480496b64cf2fb100',
+    '6df77715016a146a936ff1f41b4948e83cbc1b7994c6750bb16bd8b9eb50f2aa',
+    'c168b6f1870e87fffee384fa2c774f6bed07b7aac0867e6fb9913f24e35e96dc'];
 export function isEndlessRulesVersion(version) {
-    return version === endlessRulesVersion || [repairCompatibleRules[1], repairCompatibleRules[3], 'c530e03296b9cf47cf6be0d165d0b6f3b3a3a0c90d003b90ac2b309f343dcff7',
+    return version === endlessRulesVersion || [repairCompatibleRules[1], repairCompatibleRules[3], repairCompatibleRules[5], 'c530e03296b9cf47cf6be0d165d0b6f3b3a3a0c90d003b90ac2b309f343dcff7',
         'eed3a8d2af82b3ef678e1707be4f046e63a0b771a9f4bd37ad279b8e3186d17c'].includes(version);
 }
 export function serverMap(id = 'normal') {

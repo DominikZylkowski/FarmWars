@@ -167,7 +167,9 @@ function isSnapshotBoardValid(state) {
             if (object.type === 'quarry') return Number.isFinite(object.nextStoneAt);
             if (object.nextWoodAt !== undefined && !Number.isFinite(object.nextWoodAt)) return false;
         }
-        return ['tree', 'woodFence', 'stoneWall'].includes(object.type);
+        if (object.type === 'stoneWall') return object.level === undefined ||
+            (Number.isInteger(object.level) && object.level >= 1 && object.level <= GAME_CONFIG.hedgehogHpPerLevel.length);
+        return ['tree', 'woodFence'].includes(object.type);
     }) && state.activeEnemies.every(enemy => hasUniqueId(enemy) && inRow(enemy) &&
         inColumn(enemy.currentCol) && ENEMY_TYPES.includes(enemy.type) &&
         [enemy.hp, enemy.maxHp, enemy.offsetX].every(Number.isFinite)) &&

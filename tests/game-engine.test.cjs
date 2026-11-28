@@ -565,3 +565,38 @@ test('panel maszyn ma osobną naprawę również na poziomie 5 i odświeża cen�
     game.run("const treeTile = gameState.tiles.find(tile => !tile.object); treeTile.object = createBoardObject('tree', {level:1}); inspectBuilding(treeTile.id);");
     assert.equal(repair.hidden, true);
 });
+
+
+test('jeż: pięć grafik i poziomów HP, koszty ulepszeń, naprawy oraz wznowienie', () => {
+    const game = createGame(); game.start();
+    game.run("const hedgehog = gameState.tiles.find(tile => !tile.object); gameState.stoneCount = 1000; placeItem(hedgehog.id, 'stoneWall'); inspectBuilding(hedgehog.id); renderGameState();");
+    const expectedHp = [25, 40, 60, 85, 115];
+    for (let level = 1; level <= 5; level++) {
+        assert.equal(game.run('hedgehog.object.level'), level);
+        assert.equal(game.run('getBuildingMaxHp(hedgehog.object)'), expectedHp[level - 1]);
+        assert.match(game.run('tileViews[hedgehog.id].object.style.backgroundImage'), new RegExp('hedgehog_lvl_' + level + '.png'));
+        assert.equal(game.run('tileViews[hedgehog.id].levelBadge.textContent'), 'Poz. ' + level);
+        assert.equal(game.document.getElementById('repairBuildingButton').hidden, false);
+        if (level < 5) {
+            const before = game.run('gameState.stoneCount');
+            game.run('hedgehog.object.hp -= 3;');
+            game.document.getElementById('upgradeBuildingButton').onclick();
+            assert.equal(game.run('hedgehog.object.hp'), expectedHp[level] - 3);
+            assert.equal(game.run('gameState.stoneCount'), before - [40,60,90,120][level - 1]);
+            game.run('gameState.stoneCount = 1000; repairBuilding(hedgehog.id, hedgehog.object.id); renderGameState();');
+        }
+    }
+    assert.equal(game.document.getElementById('upgradeBuildingButton').disabled, true);
+    assert.equal(game.run('upgradeBuilding(hedgehog.id, hedgehog.object.id)'), false);
+    game.run('hedgehog.object.hp = 1; gameState.stoneCount = 107; updateBuildingUpgrade();');
+    assert.equal(game.document.getElementById('repairBuildingButton').disabled, true);
+    game.run('gameState.stoneCount = 108; updateBuildingUpgrade();');
+    game.document.getElementById('repairBuildingButton').onclick();
+    assert.equal(game.run('hedgehog.object.hp'), 58.5);
+    assert.equal(game.run('gameState.stoneCount'), 0);
+    game.run('const hedgehogSave = exportGameState(); restoreGameView(hedgehogSave);');
+    assert.equal(game.run('gameState.tiles[hedgehog.id].object.level'), 5);
+    assert.equal(game.run('getBuildingMaxHp(gameState.tiles[hedgehog.id].object)'), 115);
+    assert.equal(game.run('gameState.tiles[hedgehog.id].object.hp'), 58.5);
+    assert.match(game.run('tileViews[hedgehog.id].object.style.backgroundImage'), /hedgehog_lvl_5/);
+});

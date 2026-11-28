@@ -59,6 +59,7 @@ function placeItem(tileId, item) {
         hp: item === 'seedling' ? 2 : GAME_CONFIG.hpValues[item],
         placementCost: { ...placementCost }
     });
+    if (item === 'stoneWall') tile.object.level = 1;
     if (item === 'seedling') tile.object.growthAt = Math.floor(now) + GAME_CONFIG.treeGrowthTime;
     if (item === 'cannon') {
         tile.object.level = 1;
@@ -170,7 +171,18 @@ function initializeGameModel(seed, epochMs, preferences = {}) {
     scheduleGameTask('stone', GAME_CONFIG.spawnIntervals.stone, true);
 }
 
+function getBuildingMaxHp(object) {
+    return object?.type === 'stoneWall' ? GAME_CONFIG.hedgehogHpPerLevel[(object.level ?? 1) - 1] : GAME_CONFIG.hpValues[object?.type];
+}
+
 function getProducerUpgrade(object) {
+    if (object?.type === 'stoneWall') {
+        const level = object.level ?? 1;
+        const cost = GAME_CONFIG.hedgehogUpgradeCosts[level - 1];
+        return { level, resource: 'stone', maxHp: getBuildingMaxHp(object),
+            nextMaxHp: GAME_CONFIG.hedgehogHpPerLevel[level],
+            cost: cost !== undefined && GAME_CONFIG.freeLocalPurchases ? 0 : cost };
+    }
     if (object?.type === 'cannon') {
         const level = object.level ?? 1;
         const cost = GAME_CONFIG.cannonUpgradeCosts[level - 1];
@@ -207,6 +219,7 @@ function upgradeBuilding(tileId, objectId) {
     if (gameState[balance] < upgrade.cost || gameState.seedCount < seedCost) return false;
     gameState[balance] -= upgrade.cost;
     gameState.seedCount -= seedCost;
+    if (object.type === 'stoneWall') object.hp += upgrade.nextMaxHp - upgrade.maxHp;
     object.level = upgrade.level + 1;
     return true;
 }
@@ -214,10 +227,12 @@ function upgradeBuilding(tileId, objectId) {
 function getFenceRepair(object) {
     if (!object || (object.type !== 'woodFence' && object.type !== 'stoneWall')) return null;
     const resource = object.type === 'woodFence' ? 'wood' : 'stone';
-    const maxHp = GAME_CONFIG.hpValues[object.type];
+    const maxHp = getBuildingMaxHp(object);
+    const upgradeCost = object.type === 'stoneWall' && !GAME_CONFIG.freeLocalPurchases
+        ? GAME_CONFIG.hedgehogUpgradeCosts.slice(0, (object.level ?? 1) - 1).reduce((sum, cost) => sum + cost, 0) : 0;
     return {
         resource,
-        cost: (getShopCost(object.type)[resource] ?? 0) / 4,
+        cost: Math.ceil(((getShopCost(object.type)[resource] ?? 0) + upgradeCost) / 4),
         maxHp,
         repairedHp: Math.min(maxHp, object.hp + maxHp / 2)
     };

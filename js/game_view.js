@@ -100,7 +100,7 @@ function renderTile(tile) {
                 element.className = `game-tile__placed-item game-tile__item--${type}`;
                 element.style.backgroundImage = `url('${getBuildingImage(type, object.level)}')`;
                 if (type === 'cannon') element.addEventListener('animationend', () => element.classList.remove('is-shooting'));
-                if ((type === 'tree' || type === 'quarry' || type === 'cannon')) {
+                if ((type === 'tree' || type === 'quarry' || type === 'cannon' || type === 'stoneWall')) {
                     const badge = document.createElement('span');
                     badge.className = 'game-tile__level';
                     element.appendChild(badge);
@@ -161,16 +161,16 @@ function renderTile(tile) {
     const hp = String(object?.hp ?? 0);
     const hpChanged = view.element.dataset.hp !== hp;
     if (hpChanged) view.element.dataset.hp = hp;
-    if (destructibleItems.has(type) && object.hp < GAME_CONFIG.hpValues[type]) {
+    if (destructibleItems.has(type) && object.hp < getBuildingMaxHp(object)) {
         if (!view.healthBar) {
             const bar = document.createElement('div');
             bar.className = 'game-tile__health';
             bar.appendChild(document.createElement('div'));
             view.element.appendChild(bar);
             view.healthBar = bar;
-            renderHealthFill(bar.firstChild, object.hp, GAME_CONFIG.hpValues[type]);
+            renderHealthFill(bar.firstChild, object.hp, getBuildingMaxHp(object));
         } else if (hpChanged) {
-            renderHealthFill(view.healthBar.firstChild, object.hp, GAME_CONFIG.hpValues[type]);
+            renderHealthFill(view.healthBar.firstChild, object.hp, getBuildingMaxHp(object));
         }
     } else if (view.healthBar) {
         view.healthBar.remove();

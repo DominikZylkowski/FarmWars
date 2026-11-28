@@ -459,7 +459,7 @@ const TUTORIAL_STEPS = [
     },
     {
         title: 'Armaty strzelają same',
-        text: `Armata strzela do robaków w swoim rzędzie. Kliknij armatę, aby ulepszyć ją za kamień do poziomu 5. Płoty i murki zatrzymują robaki, a po pierwszym trafieniu potwora zobaczysz pasek życia zaatakowanego obiektu.`
+        text: `Armata strzela do robaków w swoim rzędzie. Kliknij armatę, aby ulepszyć ją za kamień do poziomu 5. Płoty i jeże przeciwpancerne zatrzymują robaki. Jeże można ulepszać do poziomu 5 i naprawiać za kamień, a po pierwszym trafieniu potwora zobaczysz pasek życia zaatakowanego obiektu.`
     },
     {
         title: 'Wstrzymaj grę',
@@ -652,15 +652,15 @@ function updateBuildingUpgrade() {
     if (!panel || (panel.hidden && !selectedBuilding)) return;
     const object = gameState.tiles[selectedBuilding?.tileId]?.object;
     const selected = object && object.id === selectedBuilding.objectId ? object : null;
-    const repair = getFenceRepair(selected);
-    const machineRepair = selected && ['cannon', 'quarry'].includes(selected.type) ? getBuildingRepair(selected) : null;
+    const repair = selected?.type === 'woodFence' ? getFenceRepair(selected) : null;
+    const machineRepair = selected && ['cannon', 'quarry', 'stoneWall'].includes(selected.type) ? getBuildingRepair(selected) : null;
     const info = repair || getProducerUpgrade(selected);
     if (!info || gameState.gamePaused || gameState.gameEnded) {
         closeBuildingUpgrade();
         return;
     }
     const unit = info.resource === 'wood' ? 'drewna' : 'kamienia';
-    const names = { tree: 'Drzewo', quarry: 'Kamieniołom', cannon: 'Armata', woodFence: 'Płot', stoneWall: 'Murek' };
+    const names = { tree: 'Drzewo', quarry: 'Kamieniołom', cannon: 'Armata', woodFence: 'Płot', stoneWall: 'Jeż przeciwpancerny' };
     const name = names[object.type];
     const button = document.getElementById('upgradeBuildingButton');
     const title = document.getElementById('buildingUpgradeTitle');
@@ -676,6 +676,10 @@ function updateBuildingUpgrade() {
         const health = fullHealth ? object.hp : `${object.hp} → ${repair.repairedHp}`;
         productionText = `Życie: ${health} / ${repair.maxHp}`;
         buttonText = fullHealth ? 'Pełne życie' : `Napraw · ${costText}`;
+    } else if (object.type === 'stoneWall') {
+        const health = info.nextMaxHp === undefined ? info.maxHp : `${info.maxHp} → ${info.nextMaxHp}`;
+        productionText = `Życie: ${Math.ceil(object.hp)} / ${info.maxHp} · Maksymalne HP: ${health}`;
+        buttonText = info.cost === undefined ? 'Maksymalny poziom' : `Ulepsz na poziom ${info.level + 1} · ${costText}`;
     } else if (object.type === 'cannon') {
         const damage = info.nextDamage === undefined ? info.damage : `${info.damage} → ${info.nextDamage}`;
         productionText = `Obrażenia: ${damage} · strzał co 1 s`;
@@ -973,7 +977,7 @@ function setupInteraction() {
     if (upgrade) upgrade.onclick = () => {
         if (!selectedBuilding) return;
         const object = gameState.tiles[selectedBuilding.tileId]?.object;
-        const type = getFenceRepair(object) ? 'repair' : 'upgrade';
+        const type = object?.type === 'woodFence' ? 'repair' : 'upgrade';
         if (handlePlayerAction({ type, ...selectedBuilding })) saveLocalGame();
     };
     if (closeUpgrade) closeUpgrade.onclick = closeBuildingUpgrade;
