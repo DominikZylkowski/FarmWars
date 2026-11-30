@@ -3335,15 +3335,26 @@ tr[data-place="3"] .ranking__place {
 }
 
 .wave-forecast {
-  margin: 6px 0;
+  margin: 0;
   padding: 8px 12px;
   border: 2px solid #85613b;
-  color: #f6df9d;
+  background: #fff1cf;
+  color: #452b16;
   font-size: 1rem;
   line-height: 1.5;
   text-align: left;
 }
 
+@media (max-height: 360px) {
+  #gameMenu.menu--overlay:not(.menu--saved-game):not(.is-hidden) {
+    max-height: calc(var(--viewport-height, 100dvh) - 16px);
+    overflow-y: auto;
+  }
+  #gameMenu.menu--overlay:not(.menu--saved-game):not(.is-hidden) .wave-forecast {
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+}
 .game-tile__enemy.mole-collection__resource {
   position: absolute;
   inset: 0;

@@ -123,13 +123,12 @@ test('v3: sekret jest małym jednorazowym bonusem, a nie głównym źródłem pu
     assert.doesNotThrow(()=>g.run('validateScoreSummary(getScoreSummary());'));
 });
 
-test('v3: nowy ranking oddziela stare premie, a archiwum zachowuje stare wyniki', async () => {
+test('v3: wspólny ranking zachowuje najlepszy wynik gracza niezależnie od wersji', async () => {
     const g=game();
     g.run(`rankingRepository.getHistory=async()=>[
         {schemaVersion:4,playerId:'a',totalScore:1000,mapId:'normal',gameMode:'standard'},
         {schemaVersion:5,playerId:'a',totalScore:100,mapId:'normal',gameMode:'standard'}];`);
-    assert.equal((await g.run("rankingRepository.getLeaderboard('normal','standard')"))[0].totalScore,100);
-    assert.equal((await g.run("rankingRepository.getLeaderboard('normal','standard','legacy')"))[0].totalScore,1000);
+    assert.equal((await g.run("rankingRepository.getLeaderboard('normal','standard')"))[0].totalScore,1000);
     assert.equal((await g.run('rankingRepository.getHistory()')).length,2);
 });
 

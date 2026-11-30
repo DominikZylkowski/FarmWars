@@ -209,15 +209,12 @@ const rankingRepository = {
         });
     },
 
-    async getLeaderboard(mapId = activeMapId, gameMode = gameState.gameMode, balance = typeof gameState === 'undefined' || gameState.balanceVersion >= 3 ? 'current' : 'legacy') {
+    async getLeaderboard(mapId = activeMapId, gameMode = gameState.gameMode) {
         getMapDefinition(mapId);
-        if (!['current', 'legacy', 'all'].includes(balance)) throw new Error('Nieznana wersja rankingu.');
         const best = new Map();
         for (const result of await (onlineRanking ? onlineRanking.getLeaderboard(mapId) : this.getHistory())) {
             if ((result.mapId ?? 'normal') !== mapId) continue;
             if ((result.gameMode ?? 'standard') !== gameMode) continue;
-            if (balance === 'current' && (result.schemaVersion ?? 1) < 5) continue;
-            if (balance === 'legacy' && (result.schemaVersion ?? 1) >= 5) continue;
             const key = result.playerId;
             const previous = best.get(key);
             if (!previous || result.totalScore > previous.totalScore) best.set(key, result);

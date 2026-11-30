@@ -102,21 +102,9 @@ async function showRanking() {
     const modeLabel = document.createElement('label');
     modeLabel.htmlFor = modeFilter.id;
     modeLabel.textContent = 'Tryb gry';
-    const balanceFilter = document.createElement('select');
-    balanceFilter.id = 'rankingBalanceFilter';
-    for (const [value, text] of [['current', 'Obecny balans'], ['legacy', 'Archiwum'], ['all', 'Wszystkie wersje']]) {
-        const option = document.createElement('option');
-        option.value = value;
-        option.textContent = text;
-        balanceFilter.appendChild(option);
-    }
-    balanceFilter.value = gameState.balanceVersion >= 3 ? 'current' : 'legacy';
-    const balanceLabel = document.createElement('label');
-    balanceLabel.htmlFor = balanceFilter.id;
-    balanceLabel.textContent = 'Zasady punktacji';
     const filters = document.createElement('div');
     filters.className = 'ranking__filters';
-    for (const [label, control] of [[modeLabel, modeFilter], [mapLabel, mapFilter], [balanceLabel, balanceFilter]]) {
+    for (const [label, control] of [[modeLabel, modeFilter], [mapLabel, mapFilter]]) {
         const field = document.createElement('div');
         field.className = 'ranking__filter';
         field.append(label, control);
@@ -130,12 +118,9 @@ async function showRanking() {
     let requestVersion = 0;
     async function refreshRanking() {
         const version = ++requestVersion;
-        description.textContent = balanceFilter.value === 'current'
-            ? 'Ranking obecnych zasad punktacji. Starsze wyniki znajdziesz w archiwum.'
-            : balanceFilter.value === 'legacy' ? 'Archiwum wyników poprzednich zasad punktacji.'
-                : 'Wyniki wszystkich wersji razem. Starsze zasady dawały inne premie.';
+        description.textContent = 'Najlepsze wyniki graczy dla wybranego trybu i mapy.';
         try {
-            const results = await rankingRepository.getLeaderboard(mapFilter.value, modeFilter.value, balanceFilter.value);
+            const results = await rankingRepository.getLeaderboard(mapFilter.value, modeFilter.value);
             if (version !== requestVersion) return;
             content.replaceChildren();
             if (!results.length) {
@@ -190,6 +175,5 @@ async function showRanking() {
     }
     mapFilter.onchange = refreshRanking;
     modeFilter.onchange = refreshRanking;
-    balanceFilter.onchange = refreshRanking;
     await refreshRanking();
 }
