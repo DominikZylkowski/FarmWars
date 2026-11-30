@@ -19,7 +19,8 @@ test('serwer używa aktualnej gospodarki, szybkości, budynków i Masterów', ()
     const engine = createEngine(42);
     assert.equal(engine.run('GAME_CONFIG.baseGameSpeed'), 1.1);
     assert.equal(engine.run('GAME_CONFIG.baseStoneCount'), 11);
-    assert.equal(engine.run('shopItems.cannon.wood'), 100);
+    assert.equal(engine.run('shopItems.cannon.wood'), 60);
+    assert.equal(engine.run('shopItems.cannon.stone'), 120);
     assert.equal(engine.run('shopItems.seedling.seeds'), 20);
     assert.equal(engine.run('GAME_CONFIG.grassPerSpawn'), 2);
     assert.equal(engine.run('GAME_CONFIG.cannonDamagePerLevel[4]'), 8);

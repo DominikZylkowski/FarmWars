@@ -1,0 +1,58 @@
+FarmWars API: błąd usługi UNKNOWN
+✔ workerd: prawdziwy DO, Hyperdrive lokalnie, wygrana, oszustwa, współbieżność i restart (10624.9228ms)
+{"scenario":"replay","roundtripWallMs":333.9241999999995,"result":{"sqlite":1,"summary":{"schemaVersion":4,"remainingResources":{"seeds":217,"wood":4906,"stone":4503},"mapId":"normal","gameMode":"standard","reachedLevel":10,"mapRows":5,"mapColumns":10,"runId":"DO-benchmark","rulesetId":"farmwars-1","finishedAt":"2026-11-30T12:20:49.071Z","totalScore":13720,"activeTimeSeconds":1622.4909090909089,"simulationTimeSeconds":1784.74,"initialGameSpeed":1.1,"gameSpeed":1.1,"speedHistory":[{"atActiveSeconds":0,"atSimulationSeconds":0,"gameSpeed":1.1}],"itemsCrafted":20,"enemiesDefeated":366,"resourcesCollected":5,"itemsByType":{"seedling":5,"cannon":10,"stoneWall":5},"enemiesByType":{"normal":275,"boss":91},"resourcesByType":{"tree":5},"points":{"time":1784,"items":200,"enemies":8685,"resources":60,"remaining":2991},"status":"won"}}}
+{"scenario":"stress","roundtripWallMs":25.999499999999898,"result":{"sqlite":1,"buildings":50,"enemies":77,"projectiles":55,"checkpointBytes":27003,"equal":true}}
+{"scenario":"history","roundtripWallMs":128.09829999999965,"result":{"sqlite":1,"entries":20001,"checkpointBytes":1244165}}
+{"scenario":"quiet-1h","roundtripWallMs":81.75780000000032,"result":{"sqlite":1,"buildings":17,"enemies":0,"projectiles":0,"activeTimeMs":3600000}}
+{"scenario":"quiet-24h","roundtripWallMs":1255.1166999999996,"result":{"sqlite":1,"buildings":17,"enemies":0,"projectiles":0,"activeTimeMs":86400000}}
+✔ lokalny DO: pełna wygrana, 50 budynków/77 przeciwników, checkpointy i 24 h symulacji (4843.0713ms)
+✔ router przekazuje strumień bez parsowania, zachowuje origin/cookie i nadpisuje podszyte IP (47.4001ms)
+FarmWars API: błąd usługi UNKNOWN
+FarmWars API: błąd usługi UNKNOWN
+✔ Durable Object i Netlify: wspólne dane, restart, CSRF, oszustwa, retry, limity i awaria (3389.9994ms)
+✔ prototyp ma osobną nazwę, SQLite namespace, brak CPU Paid i brak automatycznej publikacji (4.3165ms)
+✔ konfiguracja Free nie wymaga podwyższonego CPU ani płatnych usług (2.8105ms)
+✔ Free prowadzi do gry lokalnej i zachowuje pozostałe parametry URL (41.8348ms)
+✔ Free nie akceptuje ani nie oznacza niezbadanych wyników jako zweryfikowane (2.4285ms)
+✔ szybsza walidacja zachowuje zamknięty schemat i odrzuca pola dziedziczone (1.0224ms)
+FarmWars API: błąd usługi UNKNOWN
+✔ oba adaptery współdzielą PostgreSQL, sesje, CSRF, reguły, wynik i idempotencję (3247.7609ms)
+✔ Workers kieruje API przed assets i bezpiecznie obsługuje awarię bazy (2.3765ms)
+✔ Hyperdrive: transakcja, rollback i zamknięcie połączenia (1.6829ms)
+✔ lokalny emulator Workers serializuje transakcje i zwalnia blokadę po błędzie (130.5667ms)
+✔ audyt migracji zachowuje źródło i wykrywa zmianę dowolnego rekordu (3996.5711ms)
+✖ serwer używa aktualnej gospodarki, szybkości, budynków i Masterów (12.1065ms)
+✔ pełna legalna strategia wygrywa 10 fal i jest odtwarzana z identycznym wynikiem (2305.2364ms)
+✔ fałszywy wynik, nielegalne akcje i przyspieszenie czasu nie przechodzą weryfikacji (117.5333ms)
+✔ prawdziwy rejestr przeglądarki przechodzi replay po pauzie, zmianie szybkości i przeładowaniu (647.0122ms)
+FarmWars API: błąd usługi UNKNOWN
+✔ PostgreSQL i HTTP: sesje, CSRF, replay, retry, historia, izolacja i awaria (2261.4655ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 18
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13029.8355
+
+✖ failing tests:
+
+test at tests\netlify.test.mjs:18:1
+✖ serwer używa aktualnej gospodarki, szybkości, budynków i Masterów (12.1065ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  60 !== 100
+  
+      at TestContext.<anonymous> (file:///C:/Users/zylko/Desktop/Gra%20w%20HTML/tests/netlify.test.mjs:22:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 60,
+    expected: 100,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

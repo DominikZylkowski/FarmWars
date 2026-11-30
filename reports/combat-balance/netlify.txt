@@ -1,0 +1,14 @@
+✔ serwer używa aktualnej gospodarki, szybkości, budynków i Masterów (10.2221ms)
+✔ pełna legalna strategia wygrywa 10 fal i jest odtwarzana z identycznym wynikiem (1101.219ms)
+✔ fałszywy wynik, nielegalne akcje i przyspieszenie czasu nie przechodzą weryfikacji (61.7987ms)
+✔ prawdziwy rejestr przeglądarki przechodzi replay po pauzie, zmianie szybkości i przeładowaniu (319.4925ms)
+FarmWars API: błąd usługi UNKNOWN
+✔ PostgreSQL i HTTP: sesje, CSRF, replay, retry, historia, izolacja i awaria (1738.971ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3683.8476
