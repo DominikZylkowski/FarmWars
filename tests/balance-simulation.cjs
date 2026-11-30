@@ -10,8 +10,8 @@ const scripts = ['config', 'score', 'runtime', 'game_model', 'war_logic']
 // and one construction/upgrade action per second; deposits are collected each second.
 // Collection is idealized: every available deposit is picked up at that interval.
 function simulateBalance(seed, options = {}) {
-    const context = vm.createContext({ options, seed });
-    vm.runInContext(scripts, context);
+    const context = vm.createContext({ options, seed, verificationSteps: 0, verificationDeadline: Infinity });
+    vm.runInContext(options.legacy ? require('./legacy-combat-source.cjs').legacySource : scripts, context);
     return JSON.parse(vm.runInContext(`
         if (options.grassPerSpawn) GAME_CONFIG.grassPerSpawn = options.grassPerSpawn;
         if (options.enemySpeedIncreasePerRound !== undefined) GAME_CONFIG.enemySpeedIncreasePerRound = options.enemySpeedIncreasePerRound;
@@ -20,6 +20,7 @@ function simulateBalance(seed, options = {}) {
             GAME_CONFIG.treeUpgradeSeedCosts = options.treeSeedCosts;
         }
         initializeGameModel(seed, 1700000000000, { mapId: options.mapId ?? 'normal', gameSpeed: options.gameSpeed ?? 1, gameMode: options.gameMode });
+        if (options.balanceVersion !== undefined) gameState.balanceVersion = options.balanceVersion;
         if (options.lawnmowerEnabled !== undefined) gameState.lawnmowerEnabled = options.lawnmowerEnabled;
         else if (options.resourceBonusEnabled === false || options.enemySpeedIncreasePerRound === 0) gameState.lawnmowerEnabled = false;
         if (options.resourceBonusEnabled !== undefined) gameState.resourceBonusEnabled = options.resourceBonusEnabled;
@@ -76,17 +77,26 @@ function simulateBalance(seed, options = {}) {
                 cannons: cannons.map(id => gameState.tiles[id].object?.level ?? 0) };
         }
         function build() {
-            if (options.lawnmowerUpgrades && act({ type: 'upgradeLawnmower' })) return;
             for (const id of walls) {
                 const object = gameState.tiles[id].object;
                 if (object && object.hp <= 12.5 && act({ type: 'repair', tileId: id, objectId: object.id })) return;
             }
             const economyEnabled = gameState.level >= (options.economyDelayWave ?? 1);
             if (economyEnabled) {
+                if (options.defenseFirst && gameState.level >= 2 &&
+                    quarries.some(id => gameState.tiles[id].object?.type === 'quarry') &&
+                    trees.filter(id => gameState.tiles[id].object?.type === 'tree').length >= 2 &&
+                    cannons.filter(id => gameState.tiles[id].object?.type === 'cannon').length < GAME_CONFIG.rows) {
+                    buy(cannons, 'cannon');
+                    return;
+                }
                 if (buy(trees, 'seedling') || buy(quarries, 'quarry')) return;
+                if (options.lawnmowerUpgrades && gameState.level >= 4 && gameState.lawnmowerLevel === 0 && act({ type: 'upgradeLawnmower' })) return;
+                if (options.defenseFirst && gameState.level >= 2 && buy(cannons, 'cannon')) return;
                 if (upgrade(trees) || upgrade(quarries)) return;
             }
             if (buy(cannons, 'cannon') || buy(walls, 'stoneWall') || upgrade(cannons)) return;
+            if (options.lawnmowerUpgrades && gameState.lawnmowerLevel > 0 && act({ type: 'upgradeLawnmower' })) return;
         }
         let real = 0;
         for (real = 250; real <= (options.maxRealTimeMs ?? 3600000) && !gameState.gameEnded; real += 250) {

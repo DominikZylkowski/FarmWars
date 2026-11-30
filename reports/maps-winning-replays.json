@@ -1,46 +1,46 @@
 {
-  "measuredAt": "2026-11-28T22:31:01.663Z",
+  "measuredAt": "2026-11-30T12:15:13.894Z",
   "methodology": "One complete legal seed-1 win per map, speed 1; Node CPU excludes HTTP/PostgreSQL, Windows quantization applies.",
   "measurements": [
     {
       "mapId": "normal",
-      "events": 2129,
+      "events": 2074,
       "activeSeconds": 1622.4909090909089,
-      "replayWallMs": 800.5149999999994,
-      "replayCpuMs": 641,
-      "totalScore": 13228
+      "replayWallMs": 318.0582999999988,
+      "replayCpuMs": 422,
+      "totalScore": 13720
     },
     {
       "mapId": "large",
-      "events": 2791,
-      "activeSeconds": 1729.8181818181818,
-      "replayWallMs": 854.0096999999987,
-      "replayCpuMs": 517,
-      "totalScore": 16545
+      "events": 2852,
+      "activeSeconds": 1719.75,
+      "replayWallMs": 411.7547000000013,
+      "replayCpuMs": 515,
+      "totalScore": 19152
     },
     {
       "mapId": "veryLarge",
-      "events": 3323,
-      "activeSeconds": 1827,
-      "replayWallMs": 633.237000000001,
-      "replayCpuMs": 563,
-      "totalScore": 20017
+      "events": 3516,
+      "activeSeconds": 1830,
+      "replayWallMs": 415.20430000000124,
+      "replayCpuMs": 453,
+      "totalScore": 25457
     },
     {
       "mapId": "huge",
-      "events": 3925,
-      "activeSeconds": 1943.25,
-      "replayWallMs": 778.9474999999948,
-      "replayCpuMs": 687,
-      "totalScore": 23841
+      "events": 4028,
+      "activeSeconds": 1918.75,
+      "replayWallMs": 537.6602999999996,
+      "replayCpuMs": 563,
+      "totalScore": 32279
     },
     {
       "mapId": "gigantic",
-      "events": 5090,
-      "activeSeconds": 2143,
-      "replayWallMs": 1240.2855999999956,
-      "replayCpuMs": 1266,
-      "totalScore": 31654
+      "events": 5284,
+      "activeSeconds": 2127.2363636363634,
+      "replayWallMs": 821.4118000000017,
+      "replayCpuMs": 781,
+      "totalScore": 48963
     }
   ]
 }

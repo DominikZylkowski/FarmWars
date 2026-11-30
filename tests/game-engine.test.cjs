@@ -514,7 +514,7 @@ test('menu po zakończeniu odblokowuje wybór mapy i rozpoczyna nową partię', 
 
 
 test('naprawy maszyn: koszt według inwestycji, brak nadpłaty, zachowanie ulepszeń i zegarów', () => {
-    for (const [type, costs] of [['cannon', [50, 63, 88, 125, 175]], ['quarry', [8, 14, 27, 45, 70]]]) {
+    for (const [type, costs] of [['cannon', [30, 43, 68, 105, 155]], ['quarry', [8, 14, 27, 45, 70]]]) {
         for (let level = 1; level <= 5; level++) {
             const { run } = engine();
             run(start);
@@ -547,14 +547,14 @@ test('naprawy maszyn: koszt według inwestycji, brak nadpłaty, zachowanie uleps
 
 test('panel maszyn ma osobną naprawę również na poziomie 5 i odświeża cenę', () => {
     const game = createGame(); game.start();
-    game.run("const machine = gameState.tiles.find(tile => !tile.object); machine.object = createBoardObject('cannon', { hp: 9, level: 5 }); gameState.stoneCount = 34; inspectBuilding(machine.id);");
+    game.run("const machine = gameState.tiles.find(tile => !tile.object); machine.object = createBoardObject('cannon', { hp: 9, level: 5 }); gameState.stoneCount = 30; inspectBuilding(machine.id);");
     const repair = game.document.getElementById('repairBuildingButton');
     const upgrade = game.document.getElementById('upgradeBuildingButton');
     assert.equal(repair.hidden, false);
     assert.equal(repair.disabled, true);
-    assert.match(repair.textContent, /35 kamienia/);
+    assert.match(repair.textContent, /31 kamienia/);
     assert.equal(upgrade.disabled, true);
-    game.run('gameState.stoneCount = 35; updateBuildingUpgrade();');
+    game.run('gameState.stoneCount = 31; updateBuildingUpgrade();');
     assert.equal(repair.disabled, false);
     repair.onclick();
     assert.equal(game.run('machine.object.hp'), 10);

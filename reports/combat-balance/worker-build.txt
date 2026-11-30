@@ -1,0 +1,47 @@
+
+> check:cloudflare
+> npm run build && wrangler deploy --dry-run
+
+
+> build
+> npm run build:engine && node build-static.cjs && sass --no-source-map styles/scss/main.scss dist/styles/css/main.css
+
+
+> build:engine
+> node scripts/build-engine.mjs
+
+X [ERROR] Failed to write to log file Error: EPERM: operation not permitted, open 'C:\Users\zylko\AppData\Roaming\xdg.config\.wrangler\logs\wrangler-2026-11-30_12-16-51_898.log'
+
+      at async open (node:internal/fs/promises:637:25)
+      at async writeFile (node:internal/fs/promises:1239:14)
+      at async C:\Users\zylko\Desktop\Gra w HTML\node_modules\wrangler\wrangler-dist\cli.js:25224:4
+      at async Mutex.runWith (C:\Users\zylko\Desktop\Gra w HTML\node_modules\miniflare\dist\src\index.js:24378:20)
+      at async appendToDebugLogFile (C:\Users\zylko\Desktop\Gra w HTML\node_modules\wrangler\wrangler-dist\cli.js:25221:2) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'open',
+    path: 'C:\\Users\\zylko\\AppData\\Roaming\\xdg.config\\.wrangler\\logs\\wrangler-2026-11-30_12-16-51_898.log'
+  }
+
+
+X [ERROR] Would have written: 
+
+  --- 2026-11-30T12:16:51.898Z debug
+  🪵  Writing logs to "C:\Users\zylko\AppData\Roaming\xdg.config\.wrangler\logs\wrangler-2026-11-30_12-16-51_898.log"
+  ---
+  
+
+
+
+ ⛅️ wrangler 4.168.0
+────────────────────
+✨ Read 86 files from the assets directory C:\Users\zylko\Desktop\Gra w HTML\dist
+Total Upload: 151.37 KiB / gzip: 37.41 KiB
+Your Worker has access to the following bindings:
+Binding                                      Resource            
+env.REPLAY_VERIFIERS (D1ReplayVerifier)      Durable Object      
+env.DB (farmwars)                            D1 Database         
+env.ASSETS                                   Assets              
+
+--dry-run: exiting now.
+🪵  Logs were written to "C:\Users\zylko\AppData\Roaming\xdg.config\.wrangler\logs\wrangler-2026-11-30_12-16-51_898.log"

@@ -1,6 +1,12 @@
 // Geometria w pikselach logicznych, zapisana raz na początku partii.
 const COLLISION_GEOMETRY = Object.freeze({ normal: 120, boss: 160, master: 160, projectile: 45, hitInset: 20, contact: 55 });
 const ENEMY_TYPES = ['normal', 'boss', 'master'];
+function getWaveEnemyMultiplier() {
+    const map = getMapDefinition();
+    if (gameState.balanceVersion < 2) return map.rows / 5;
+    const ramp = Math.min(1, Math.max(0, (gameState.level - 1) / 3));
+    return map.rows / 5 + (map.enemyMultiplier - map.rows / 5) * ramp;
+}
 const enemiesById = new Map();
 let indexedEnemies = null;
 let indexedEnemyCount = -1;
@@ -20,7 +26,7 @@ function handleInvasionStart(now = getGameTime()) {
     gameState.enemiesDefeated = 0;
     const wave = GAME_CONFIG.waves[gameState.level] ?? (gameState.gameMode === 'endless'
         ? { normal: gameState.level * 5, boss: 20 + (gameState.level - 10) * 5 } : null);
-    const multiplier = getMapDefinition().enemyMultiplier;
+    const multiplier = getWaveEnemyMultiplier();
     const queue = [...Array(Math.round(wave.normal * multiplier)).fill('normal'), ...Array(Math.round(wave.boss * multiplier)).fill('boss')];
     // Jawna kolejność losowań, niezależna od implementacji Array.sort().
     for (let i = queue.length - 1; i > 0; i--) {
@@ -35,7 +41,9 @@ function handleInvasionStart(now = getGameTime()) {
     gameState.totalEnemiesInWave = queue.length;
     const data = { queue, spawned: 0 };
     if (activeMapId !== 'normal') data.rowOffset = Math.floor(gameRandom() * GAME_CONFIG.rows);
-    scheduleGameTask('wave', Math.max(500, 3000 - gameState.level * 200), true, data, now);
+    const spawnInterval = gameState.balanceVersion >= 2
+        ? Math.max(350, (3000 - gameState.level * 200) / Math.sqrt(multiplier)) : Math.max(500, 3000 - gameState.level * 200);
+    scheduleGameTask('wave', spawnInterval, true, data, now);
 }
 
 function spawnEnemy(row, type) {
@@ -74,7 +82,7 @@ function updateCannons(now = getGameTime()) {
     for (const enemy of gameState.activeEnemies) occupiedRows.add(enemy.row);
     for (const tile of gameState.tiles) {
         const cannon = tile.object;
-        if (cannon?.type === 'cannon' && occupiedRows.has(tile.row) && now - cannon.lastShot >= 1000) {
+        if (cannon?.type === 'cannon' && occupiedRows.has(tile.row) && now >= (cannon.disabledUntil ?? 0) && now - cannon.lastShot >= 1000) {
             cannon.lastShot = now;
             fireCannon(tile);
         }
@@ -181,7 +189,18 @@ function attackTile(enemyId, tileId, timerId, now) {
     }
     const object = tile.object;
     const baseDamage = enemy.type === 'normal' ? 1 : 2.5;
-    object.hp -= enemy.type === 'master' ? baseDamage * GAME_CONFIG.bossMasterMultiplier : baseDamage;
+    const element = gameState.balanceVersion >= 2 ? getEnemyElement(enemy) : 'normal';
+    let multiplier = 1;
+    if (element === 'fire') multiplier = ['tree', 'seedling', 'woodFence'].includes(object.type) ? 2 : 1.5;
+    if (element === 'shadow') multiplier = 1.25;
+    if (['earth', 'forest'].includes(element) && object.type === 'stoneWall') multiplier = 1.5;
+    if (element === 'poison' && ['cannon', 'quarry'].includes(object.type)) multiplier = 1.5;
+    if (['ice', 'electric'].includes(element) && object.type === 'cannon') {
+        object.disabledUntil = Math.max(object.disabledUntil ?? 0, now + (element === 'ice' ? 2000 : 1000));
+        object.disabledEffect = element;
+    }
+    object.hp -= (enemy.type === 'master' ? baseDamage * GAME_CONFIG.bossMasterMultiplier : baseDamage) * multiplier;
+    object.lastEnemyEffect = element;
     if (object.hp <= 0) {
         tile.object = null;
         stopEnemyAttack(enemy);
@@ -204,7 +223,7 @@ function updateGameLoop(delta, now = getGameTime()) {
         }
 
         const baseSpeed = enemy.type === 'normal' ? GAME_CONFIG.enemySpeed : GAME_CONFIG.bossSpeed;
-        const speed = baseSpeed * speedMultiplier;
+        const speed = baseSpeed * speedMultiplier * (gameState.balanceVersion >= 2 ? getMapDefinition().combatSpeedMultiplier : 1);
         enemy.offsetX += speed * delta * 60;
         const newCol = columns - 1 - Math.floor((enemy.offsetX + contact) / width);
         if (newCol < 0) {

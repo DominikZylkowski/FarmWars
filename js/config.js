@@ -4,7 +4,8 @@ const MAP_SIZES = Object.freeze(Object.fromEntries([
     ['veryLarge', 'Bardzo duża', 7, 14], ['huge', 'Ogromna', 8, 16],
     ['gigantic', 'Gigantyczna', 10, 20]
 ].map(([id, name, rows, columns]) => [id, Object.freeze({ id, name, rows, columns,
-    resourceMultiplier: rows * columns / 50, enemyMultiplier: rows / 5 })])));
+    resourceMultiplier: rows * columns / 50, enemyMultiplier: rows * columns / 50,
+    combatSpeedMultiplier: Math.sqrt(columns / 10) })])));
 let activeMapId = 'normal';
 function getMapDefinition(id = activeMapId) {
     if (!Object.hasOwn(MAP_SIZES, id)) throw new TypeError('Nieznana wielkość mapy.');
@@ -23,7 +24,7 @@ const GAME_CONFIG = {
     tileClassNames: ['game-tile--light', 'game-tile--dark'],
     baseGrassCount: 6,
     grassPerSpawn: 2,
-    grassSizeThresholds: [0.375, 0.75],
+    grassSizeThresholds: [0.25, 0.65],
     baseStoneCount: 11,
     firstWaveStoneLimit: 28,
     spawnIntervals: {
@@ -71,6 +72,10 @@ const GAME_CONFIG = {
     hedgehogUpgradeCosts: [40, 60, 90, 120],
     lawnmowerIntervals: [4000, 3000, 2000, 1500, 1000],
     lawnmowerUpgradeCosts: [40, 80, 140, 220],
+    molePurchaseCost: 50,
+    moleUpgradeSeedCosts: [25, 40, 60, 90],
+    moleAttackIntervals: [18000, 16000, 14000, 12000, 10000],
+    moleAttackChance: 0.35,
     scoring: {
         remaining: { seeds: 3, wood: 2, stone: 1 },
         pointsPerSecond: 1,
@@ -87,6 +92,8 @@ function createGameState() {
         mapId: activeMapId,
         gameMode: 'standard',
         resourceBonusEnabled: true,
+        balanceVersion: 2,
+        moleAttackAt: 0,
         lawnmowerEnabled: true,
         lawnmowerLevel: 0,
         lawnmowerRandomState: 1,
@@ -167,7 +174,7 @@ function safeSetStoredValue(key, value) {
 }
 
 const shopItems = {
-    cannon: { wood: 100, stone: 200 },
+    cannon: { wood: 60, stone: 120 },
     seedling: { seeds: 20 },
     woodFence: { wood: 100 },
     stoneWall: { stone: 120 },
@@ -211,9 +218,26 @@ function getEnemyImage(enemy) {
     if (enemy.type === 'master') return bossMasterImage;
     const skins = enemy.type === 'boss' ? bossSkinImages : wormSkinImages;
     // Skin zależy od ID, więc wczytanie zapisu nie zmienia wyglądu ani losowania fal.
-    const mixedId = Math.imul(enemy.id, 0x9e3779b1);
-    return skins[((mixedId ^ (mixedId >>> 16)) >>> 0) % skins.length];
+    return skins[getEnemySkinIndex(enemy)];
 }
+
+function getEnemySkinIndex(enemy) {
+    const count = enemy.type === 'boss' ? bossSkinImages.length : wormSkinImages.length;
+    const mixedId = Math.imul(enemy.id, 0x9e3779b1);
+    return ((mixedId ^ (mixedId >>> 16)) >>> 0) % count;
+}
+
+function getEnemyElement(enemy) {
+    if (enemy.type === 'master') return 'shadow';
+    return (enemy.type === 'boss'
+        ? ['shadow', 'earth', 'ice', 'poison', 'fire']
+        : ['normal', 'ice', 'forest', 'electric', 'fire', 'shadow'])[getEnemySkinIndex(enemy)];
+}
+
+const ENEMY_EFFECT_LABELS = { normal: 'Zwykły', ice: 'Lód: zamraża armatę na 2 s',
+    fire: 'Ogień: +50% obrażeń, podwójne przeciw drewnu', forest: 'Leśny: +50% obrażeń przeciw jeżom',
+    electric: 'Prąd: zakłóca armatę na 1 s', shadow: 'Mrok: +25% obrażeń',
+    earth: 'Ziemia: +50% obrażeń przeciw jeżom', poison: 'Kwas: +50% obrażeń przeciw maszynom' };
 
 function getBuildingImage(type, level = 1) {
     if (type === 'stoneWall') return hedgehogLevelImages[level - 1] ?? itemImages.stoneWall;

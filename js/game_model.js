@@ -36,7 +36,9 @@ function isTileOccupied(tile, includeEnemies = true) {
 
 function getShopCost(item) {
     if (!Object.hasOwn(shopItems, item)) return null;
-    return GAME_CONFIG.freeLocalPurchases ? {} : shopItems[item];
+    if (GAME_CONFIG.freeLocalPurchases) return {};
+    if (item === 'cannon' && gameState.balanceVersion < 2) return { wood: 100, stone: 200 };
+    return shopItems[item];
 }
 
 function canAfford(item) {
@@ -121,7 +123,7 @@ function spawnRandomResource(type) {
     if (!freeTiles.length) return;
     const tile = freeTiles[Math.floor(gameRandom() * freeTiles.length)];
     const roll = gameRandom();
-    const thresholds = type === 'grass' ? GAME_CONFIG.grassSizeThresholds : [0.5, 0.8];
+    const thresholds = type === 'grass' ? (gameState.balanceVersion >= 2 ? GAME_CONFIG.grassSizeThresholds : [0.375, 0.75]) : [0.5, 0.8];
     let size = roll < thresholds[0] ? 1 : roll < thresholds[1] ? 2 : 3;
     if (type === 'stone' && gameState.level === 1 && !gameState.isInvasionActive) {
         const bonus = Math.min(size - 1, gameState.firstWaveStoneBonus ?? 0);
@@ -174,36 +176,71 @@ function initializeGameModel(seed, epochMs, preferences = {}) {
 
 function unlockLawnmower(now = getGameTime()) {
     if (!gameState.lawnmowerEnabled || gameState.level < 4 || gameState.lawnmowerLevel) return;
+    if (gameState.balanceVersion >= 2) return;
+    activateMole(now);
+}
+
+function activateMole(now = getGameTime()) {
     gameState.lawnmowerLevel = 1;
     gameState.lawnmowerRandomState = (randomState ^ 0x9e3779b9) >>> 0 || 1;
-    scheduleGameTask('lawnmower', GAME_CONFIG.lawnmowerIntervals[0], true, null, now);
+    scheduleGameTask('lawnmower', getMoleInterval(1), true, null, now);
+}
+
+function getMoleInterval(level = gameState.lawnmowerLevel) {
+    return (gameState.balanceVersion >= 2 ? GAME_CONFIG.moleAttackIntervals : GAME_CONFIG.lawnmowerIntervals)[level - 1];
 }
 
 function collectWithLawnmower() {
     if (!gameState.lawnmowerEnabled || !gameState.lawnmowerLevel || gameState.gamePaused || gameState.gameEnded) return;
+    if (gameState.balanceVersion >= 2 && gameState.isInvasionActive && getGameTime() >= gameState.moleAttackAt) {
+        gameState.moleAttackAt = getGameTime() + GAME_CONFIG.moleAttackIntervals[gameState.lawnmowerLevel - 1];
+        const targets = gameState.activeEnemies.filter(enemy => enemy.type === 'normal');
+        if (targets.length && moleRandom() < GAME_CONFIG.moleAttackChance + (gameState.lawnmowerLevel - 1) * 0.05) {
+            const target = targets[Math.floor(moleRandom() * targets.length)];
+            damageEnemy(target, target.hp);
+            return;
+        }
+    }
+    if (gameState.balanceVersion >= 2) return;
     const deposits = gameState.tiles.filter(tile => ['grass', 'stone'].includes(tile.object?.type));
     if (!deposits.length) return;
+    collectResource(deposits[Math.floor(moleRandom() * deposits.length)].id);
+}
+
+function moleRandom() {
     let state = gameState.lawnmowerRandomState;
     state ^= state << 13;
     state ^= state >>> 17;
     state ^= state << 5;
     gameState.lawnmowerRandomState = state >>> 0 || 1;
-    collectResource(deposits[Math.floor(gameState.lawnmowerRandomState / 4294967296 * deposits.length)].id);
+    return gameState.lawnmowerRandomState / 4294967296;
 }
 
 function upgradeLawnmower() {
     const level = gameState.lawnmowerLevel;
-    if (!gameState.lawnmowerEnabled || !gameState.gameStarted || gameState.gamePaused || gameState.gameEnded || level < 1 || level >= 5) return false;
-    const cost = GAME_CONFIG.freeLocalPurchases ? 0 : GAME_CONFIG.lawnmowerUpgradeCosts[level - 1];
-    if (gameState.stoneCount < cost) return false;
-    gameState.stoneCount -= cost;
+    if (!gameState.lawnmowerEnabled || !gameState.gameStarted || gameState.gamePaused || gameState.gameEnded || gameState.level < 4 || level >= 5) return false;
+    if (level === 0) {
+        if (gameState.balanceVersion < 2) return false;
+        const price = GAME_CONFIG.freeLocalPurchases ? 0 : GAME_CONFIG.molePurchaseCost;
+        if (gameState.seedCount < price) return false;
+        gameState.seedCount -= price;
+        activateMole();
+        gameState.moleAttackAt = getGameTime() + GAME_CONFIG.moleAttackIntervals[0];
+        return true;
+    }
+    const newRules = gameState.balanceVersion >= 2;
+    const cost = GAME_CONFIG.freeLocalPurchases ? 0 : (newRules ? GAME_CONFIG.moleUpgradeSeedCosts : GAME_CONFIG.lawnmowerUpgradeCosts)[level - 1];
+    const balance = newRules ? 'seedCount' : 'stoneCount';
+    if (gameState[balance] < cost) return false;
+    gameState[balance] -= cost;
     gameState.lawnmowerLevel++;
     for (const timer of gameTimers.values()) if (timer.type === 'lawnmower') {
-        const interval = GAME_CONFIG.lawnmowerIntervals[gameState.lawnmowerLevel - 1];
+        const interval = getMoleInterval();
         timer.interval = interval;
         timer.due = Math.min(timer.due, getGameTime() + interval);
         nextTimerDue = Math.min(nextTimerDue, timer.due);
     }
+    if (newRules) gameState.moleAttackAt = Math.min(gameState.moleAttackAt, getGameTime() + getMoleInterval());
     return true;
 }
 
@@ -281,7 +318,8 @@ function getBuildingRepair(object) {
     const maxHp = GAME_CONFIG.hpValues[object.type];
     const restoredHp = Math.max(0, Math.min(maxHp / 2, maxHp - object.hp));
     const upgrades = object.type === 'cannon' ? GAME_CONFIG.cannonUpgradeCosts : GAME_CONFIG.producerUpgradeCosts;
-    const investment = shopItems[object.type].stone + upgrades.slice(0, (object.level ?? 1) - 1).reduce((sum, cost) => sum + cost, 0);
+    const baseStone = object.placementCost?.stone ?? (object.type === 'cannon' && gameState.balanceVersion < 2 ? 200 : shopItems[object.type].stone);
+    const investment = baseStone + upgrades.slice(0, (object.level ?? 1) - 1).reduce((sum, cost) => sum + cost, 0);
     return {
         resource: 'stone',
         cost: GAME_CONFIG.freeLocalPurchases ? 0 : Math.ceil(investment * restoredHp / maxHp / 2),

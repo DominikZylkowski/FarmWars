@@ -1,5 +1,7 @@
 import { createReplaySession, rulesVersion, endlessRulesVersion, mapDefinitions } from './generated/game-runtime.mjs';
 import replayCodec from '../js/replay_codec.js';
+import { createReplaySession as createLegacyReplaySession, rulesVersion as legacyRulesVersion,
+    endlessRulesVersion as legacyEndlessRulesVersion } from './legacy/pre-combat-update.mjs';
 export { rulesVersion, endlessRulesVersion };
 const repairCompatibleRules = ['332898804e765afc7078b3a1644e6a652c37a67a2fcd9d851a6f965072e65219',
     'adc198191ad6a8726d8a7ce2c8a238a31c81535c1e688a34b0ab26de87500057',
@@ -10,7 +12,7 @@ const repairCompatibleRules = ['332898804e765afc7078b3a1644e6a652c37a67a2fcd9d85
     '7618e7e8a46b43bc95740852de904d3d9763110e91a5d64227a8b6442a26110e',
     '9c4f17961ba2763e9f4c7e6eb01a6cbe6819589921da141062ff7cd7599675ed'];
 export function isEndlessRulesVersion(version) {
-    return version === endlessRulesVersion || [repairCompatibleRules[1], repairCompatibleRules[3], repairCompatibleRules[5], repairCompatibleRules[7], 'c530e03296b9cf47cf6be0d165d0b6f3b3a3a0c90d003b90ac2b309f343dcff7',
+    return version === endlessRulesVersion || version === legacyEndlessRulesVersion || [repairCompatibleRules[1], repairCompatibleRules[3], repairCompatibleRules[5], repairCompatibleRules[7], 'c530e03296b9cf47cf6be0d165d0b6f3b3a3a0c90d003b90ac2b309f343dcff7',
         'eed3a8d2af82b3ef678e1707be4f046e63a0b771a9f4bd37ad279b8e3186d17c'].includes(version);
 }
 export function serverMap(id = 'normal') {
@@ -68,13 +70,14 @@ export function replayChunk(run, replay, checkpoint = null, now = Date.now(), st
     const endless = isEndlessRulesVersion(run.rules_version);
     const previousSpeedRules = ['fb5f98c19d93dabaf2172b0cdcf15a27ff8c5e805951da5470edc3170f850668',
         '9c6b8f7f14ca9259aacdb8638873ab302c7ebff44970f5868f398d1309a3e7a8'].includes(run.rules_version);
-    if (run.rules_version !== rulesVersion && !endless && !repairCompatibleRules.includes(run.rules_version) && !previousClassic && !previousSpeedRules && !legacyNormal && !optimizedCompatible) throw new ApiError(409, 'Reguły tej partii są już nieaktualne. Rozpocznij nową grę.', 'RULES_CHANGED');
+    if (run.rules_version !== rulesVersion && run.rules_version !== legacyRulesVersion && !endless && !repairCompatibleRules.includes(run.rules_version) && !previousClassic && !previousSpeedRules && !legacyNormal && !optimizedCompatible) throw new ApiError(409, 'Reguły tej partii są już nieaktualne. Rozpocznij nową grę.', 'RULES_CHANGED');
     if (replay.endMs > now - new Date(run.created_at).getTime() + 1000) throw new ApiError(422, 'Czas gry przekracza czas od rozpoczęcia partii.', 'INVALID_REPLAY');
     let result;
     try {
-        result = createReplaySession(Number(run.seed), Number(run.initial_speed), run.client_run_id, map.id,
+        const sessionFactory = run.rules_version === rulesVersion || run.rules_version === endlessRulesVersion ? createReplaySession : createLegacyReplaySession;
+        result = sessionFactory(Number(run.seed), Number(run.initial_speed), run.client_run_id, map.id,
             legacyNormal || optimizedCompatible ? 0 : undefined, endless ? 'endless' : 'standard',
-            run.rules_version === rulesVersion || run.rules_version === endlessRulesVersion || repairCompatibleRules.includes(run.rules_version), checkpoint, run.rules_version === rulesVersion || run.rules_version === endlessRulesVersion).process(replay, staged);
+            run.rules_version === rulesVersion || run.rules_version === endlessRulesVersion || run.rules_version === legacyRulesVersion || run.rules_version === legacyEndlessRulesVersion || repairCompatibleRules.includes(run.rules_version), checkpoint, run.rules_version === rulesVersion || run.rules_version === endlessRulesVersion || run.rules_version === legacyRulesVersion || run.rules_version === legacyEndlessRulesVersion).process(replay, staged);
     } catch {
         throw new ApiError(422, 'Nie udało się zweryfikować przebiegu partii.', 'INVALID_REPLAY');
     }

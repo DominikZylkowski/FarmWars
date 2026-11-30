@@ -10,17 +10,18 @@ import { validateReplay } from '../server/engine.mjs';
 const require = createRequire(import.meta.url);
 const { createGame } = require('./game-harness.cjs');
 const { simulateBalance } = require('./balance-simulation.cjs');
+const { createLegacyEngine } = require('./legacy-combat-source.cjs');
 
 test('Normalna: identyczne surowce, RNG, wszystkie kolejki fal i pełna wygrana sprzed zmiany', () => {
     const golden = JSON.parse(readFileSync('tests/fixtures/normal-map-baseline.json', 'utf8'));
     for (const sample of golden.samples) {
-        const engine = createEngine(sample.seed);
+        const engine = createLegacyEngine(sample.seed);
         assert.deepEqual(JSON.parse(engine.run('JSON.stringify(gameState.tiles)')), sample.tiles);
         assert.equal(engine.run('randomState'), sample.randomState);
         const waves = JSON.parse(engine.run(`JSON.stringify(Array.from({length:10},(_,i)=>{gameState.level=i+1;gameState.isInvasionActive=false;gameTimers.clear();handleInvasionStart();return [...gameTimers.values()].find(t=>t.type==='wave').data.queue;}))`));
         assert.deepEqual(waves, sample.waves);
     }
-    const win = simulateBalance(1, { captureReplay: true, enemySpeedIncreasePerRound: 0, resourceBonusEnabled: false });
+    const win = simulateBalance(1, { legacy: true, captureReplay: true, enemySpeedIncreasePerRound: 0, resourceBonusEnabled: false });
     assert.equal(win.status, golden.win.status);
     assert.equal(win.summary.totalScore, golden.win.totalScore);
     assert.deepEqual(win.summary.points, golden.win.points);
@@ -78,9 +79,10 @@ test('skalowanie fal, wszystkie wiersze i ułamkowe spawny bez podwójnego mnoż
             const counts = JSON.parse(e.run(`gameState.level=${level}; gameState.isInvasionActive=false; gameTimers.clear(); handleInvasionStart();
                 JSON.stringify([...gameTimers.values()].find(t=>t.type==='wave').data.queue.reduce((a,t)=>(a[t]=(a[t]||0)+1,a),{}))`));
             const base = JSON.parse(e.run(`JSON.stringify(GAME_CONFIG.waves[${level}])`));
-            assert.equal(counts.normal, Math.round(base.normal * map.enemyMultiplier));
-            assert.equal(counts.boss || 0, Math.round(base.boss * map.enemyMultiplier));
-            assert.equal(counts.master || 0, Math.round(Math.max(0, level - 3) * map.enemyMultiplier));
+            const multiplier = e.run('getWaveEnemyMultiplier()');
+            assert.equal(counts.normal, Math.round(base.normal * multiplier));
+            assert.equal(counts.boss || 0, Math.round(base.boss * multiplier));
+            assert.equal(counts.master || 0, Math.round(Math.max(0, level - 3) * multiplier));
         }
         if (map.id !== 'normal') {
             e.run('gameState.level=1; gameState.isInvasionActive=false;gameTimers.clear(); handleInvasionStart();');

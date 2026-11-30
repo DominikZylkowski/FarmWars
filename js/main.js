@@ -835,12 +835,15 @@ function updateLawnmowerUI() {
     if (!button) return;
     const level = gameState.lawnmowerLevel;
     const active = level > 0 && gameState.lawnmowerEnabled;
-    const disabled = !active || !gameState.gameStarted || gameState.gamePaused || gameState.gameEnded;
+    const available = gameState.lawnmowerEnabled && gameState.level >= 4;
+    const newRules = gameState.balanceVersion >= 2;
+    const disabled = !available || !gameState.gameStarted || gameState.gamePaused || gameState.gameEnded;
     button.disabled = disabled;
-    const label = active ? 'Poz. ' + level + ' · ' + GAME_CONFIG.lawnmowerIntervals[level - 1] / 1000 + ' s' : 'Po 3. rundzie';
+    const label = active ? 'Poz. ' + level + ' · ' + getMoleInterval(level) / 1000 + ' s'
+        : available ? 'Kup · ' + GAME_CONFIG.molePurchaseCost + ' nasion' : 'Po 3. rundzie';
     const text = document.getElementById('lawnmowerLabel');
     if (text.textContent !== label) text.textContent = label;
-    button.setAttribute('aria-label', active ? 'Kret, poziom ' + level + '. Kliknij, aby ulepszyć.' : 'Kret dostępny po 3. rundzie');
+    button.setAttribute('aria-label', active ? 'Kret, poziom ' + level + '. Kliknij, aby ulepszyć.' : label);
     const image = document.getElementById('lawnmowerImage');
     const src = 'assets/images/mole_lvl' + Math.max(1, level) + '.png';
     if (image.dataset.level !== String(Math.max(1, level))) {
@@ -852,13 +855,19 @@ function updateLawnmowerUI() {
     if (disabled) panel.hidden = true;
     if (panel.hidden) return;
     const description = document.getElementById('lawnmowerDescription');
-    const detail = 'Poziom ' + level + '/5 · Zbiera jedną losową kępkę trawy albo złoże kamienia co ' + GAME_CONFIG.lawnmowerIntervals[level - 1] / 1000 + ' s. Ilość zależy od wielkości złoża.';
+    const detail = level === 0 ? 'Kup kreta za ' + GAME_CONFIG.molePurchaseCost + ' nasion. W walce zabiera małe potwory pod ziemię. Dostępny po ukończeniu 3. rundy.'
+        : newRules ? 'Poziom ' + level + '/5 · Co ' + getMoleInterval(level) / 1000 + ' s walki ma '
+        + Math.round((GAME_CONFIG.moleAttackChance + (level - 1) * 0.05) * 100)
+        + '% szans na zabranie jednego małego potwora pod ziemię. Bossowie i Master są odporni. Nie zbiera surowców.'
+        : 'Poziom ' + level + '/5 · Zbiera losową trawę albo kamień co ' + getMoleInterval(level) / 1000 + ' s (poprzednie zasady partii).';
     if (description.textContent !== detail) description.textContent = detail;
     const upgrade = document.getElementById('upgradeLawnmowerButton');
-    const cost = GAME_CONFIG.freeLocalPurchases ? 0 : GAME_CONFIG.lawnmowerUpgradeCosts[level - 1];
-    const title = level >= 5 ? 'Maksymalny poziom' : 'Ulepsz · ' + cost + ' kamienia → ' + GAME_CONFIG.lawnmowerIntervals[level] / 1000 + ' s';
+    const cost = GAME_CONFIG.freeLocalPurchases ? 0 : level === 0 ? GAME_CONFIG.molePurchaseCost
+        : (newRules ? GAME_CONFIG.moleUpgradeSeedCosts : GAME_CONFIG.lawnmowerUpgradeCosts)[level - 1];
+    const unit = newRules ? ' nasion' : ' kamienia';
+    const title = level === 0 ? 'Kup · ' + cost + unit : level >= 5 ? 'Maksymalny poziom' : 'Ulepsz · ' + cost + unit + ' → ' + getMoleInterval(level + 1) / 1000 + ' s';
     if (upgrade.textContent !== title) upgrade.textContent = title;
-    upgrade.disabled = level >= 5 || gameState.stoneCount < cost;
+    upgrade.disabled = level >= 5 || gameState[newRules ? 'seedCount' : 'stoneCount'] < cost;
 }
 
 function updateResourcesUI() {

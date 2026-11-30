@@ -1,0 +1,249 @@
+{
+  "methodology": "60 legalnych rozgrywek: 5 map × 3 ziarna × 2 strategie × stara/nowa wersja. Strategia gospodarcza: 4 trafienia/s, obronna: 2 trafienia/s. Obie zbierają wszystkie dostępne zasoby co 2 s i budują raz na sekundę. Nie jest to model zachowania każdego gracza.",
+  "changes": {
+    "molePurchaseSeeds": 50,
+    "moleUpgradeSeeds": [
+      25,
+      40,
+      60,
+      90
+    ],
+    "moleAttackSeconds": [
+      18,
+      16,
+      14,
+      12,
+      10
+    ],
+    "moleChancePercent": [
+      35,
+      40,
+      45,
+      50,
+      55
+    ],
+    "moleTargets": "Tylko normalne małe potwory. Natychmiastowe zabicie, normalne punkty i animacja. Bez zbierania zasobów.",
+    "seedYieldIncreasePercent": 12,
+    "cannonPrice": {
+      "before": {
+        "wood": 100,
+        "stone": 200
+      },
+      "after": {
+        "wood": 60,
+        "stone": 120
+      }
+    },
+    "mapPressure": "Liczba przeciwników rośnie do mnożnika powierzchni od rundy 4; większe mapy mają szybszy napływ i ruch wrogów."
+  },
+  "results": [
+    {
+      "version": "before",
+      "strategy": "economy",
+      "mapId": "normal",
+      "wins": 3,
+      "outOf": 3,
+      "medianReachedWave": 10,
+      "medianFirstCannonSeconds": 625,
+      "medianGameSeconds": 1627.5363636363636
+    },
+    {
+      "version": "before",
+      "strategy": "economy",
+      "mapId": "large",
+      "wins": 3,
+      "outOf": 3,
+      "medianReachedWave": 10,
+      "medianFirstCannonSeconds": 589,
+      "medianGameSeconds": 1731.3090909090909
+    },
+    {
+      "version": "before",
+      "strategy": "economy",
+      "mapId": "veryLarge",
+      "wins": 3,
+      "outOf": 3,
+      "medianReachedWave": 10,
+      "medianFirstCannonSeconds": 480,
+      "medianGameSeconds": 1827.2818181818182
+    },
+    {
+      "version": "before",
+      "strategy": "economy",
+      "mapId": "huge",
+      "wins": 3,
+      "outOf": 3,
+      "medianReachedWave": 10,
+      "medianFirstCannonSeconds": 521,
+      "medianGameSeconds": 1936.7363636363634
+    },
+    {
+      "version": "before",
+      "strategy": "economy",
+      "mapId": "gigantic",
+      "wins": 3,
+      "outOf": 3,
+      "medianReachedWave": 10,
+      "medianFirstCannonSeconds": 461,
+      "medianGameSeconds": 2144.25
+    },
+    {
+      "version": "before",
+      "strategy": "defense",
+      "mapId": "normal",
+      "wins": 0,
+      "outOf": 3,
+      "medianReachedWave": 4,
+      "medianFirstCannonSeconds": 584,
+      "medianGameSeconds": 595.4909090909091
+    },
+    {
+      "version": "before",
+      "strategy": "defense",
+      "mapId": "large",
+      "wins": 0,
+      "outOf": 3,
+      "medianReachedWave": 4,
+      "medianFirstCannonSeconds": 480,
+      "medianGameSeconds": 601.3363636363636
+    },
+    {
+      "version": "before",
+      "strategy": "defense",
+      "mapId": "veryLarge",
+      "wins": 0,
+      "outOf": 3,
+      "medianReachedWave": 4,
+      "medianFirstCannonSeconds": 437,
+      "medianGameSeconds": 623.2636363636364
+    },
+    {
+      "version": "before",
+      "strategy": "defense",
+      "mapId": "huge",
+      "wins": 0,
+      "outOf": 3,
+      "medianReachedWave": 4,
+      "medianFirstCannonSeconds": 330,
+      "medianGameSeconds": 651.2454545454544
+    },
+    {
+      "version": "before",
+      "strategy": "defense",
+      "mapId": "gigantic",
+      "wins": 1,
+      "outOf": 3,
+      "medianReachedWave": 5,
+      "medianFirstCannonSeconds": 229,
+      "medianGameSeconds": 975.6999999999999
+    },
+    {
+      "version": "after",
+      "strategy": "economy",
+      "mapId": "normal",
+      "wins": 3,
+      "outOf": 3,
+      "medianReachedWave": 10,
+      "medianFirstCannonSeconds": 539,
+      "medianGameSeconds": 1619
+    },
+    {
+      "version": "after",
+      "strategy": "economy",
+      "mapId": "large",
+      "wins": 3,
+      "outOf": 3,
+      "medianReachedWave": 10,
+      "medianFirstCannonSeconds": 463,
+      "medianGameSeconds": 1716.590909090909
+    },
+    {
+      "version": "after",
+      "strategy": "economy",
+      "mapId": "veryLarge",
+      "wins": 3,
+      "outOf": 3,
+      "medianReachedWave": 10,
+      "medianFirstCannonSeconds": 453,
+      "medianGameSeconds": 1827.25
+    },
+    {
+      "version": "after",
+      "strategy": "economy",
+      "mapId": "huge",
+      "wins": 3,
+      "outOf": 3,
+      "medianReachedWave": 10,
+      "medianFirstCannonSeconds": 448,
+      "medianGameSeconds": 1915.1636363636362
+    },
+    {
+      "version": "after",
+      "strategy": "economy",
+      "mapId": "gigantic",
+      "wins": 3,
+      "outOf": 3,
+      "medianReachedWave": 10,
+      "medianFirstCannonSeconds": 421,
+      "medianGameSeconds": 2126
+    },
+    {
+      "version": "after",
+      "strategy": "defense",
+      "mapId": "normal",
+      "wins": 0,
+      "outOf": 3,
+      "medianReachedWave": 4,
+      "medianFirstCannonSeconds": 403,
+      "medianGameSeconds": 580.5818181818181
+    },
+    {
+      "version": "after",
+      "strategy": "defense",
+      "mapId": "large",
+      "wins": 0,
+      "outOf": 3,
+      "medianReachedWave": 4,
+      "medianFirstCannonSeconds": 320,
+      "medianGameSeconds": 602.3636363636364
+    },
+    {
+      "version": "after",
+      "strategy": "defense",
+      "mapId": "veryLarge",
+      "wins": 0,
+      "outOf": 3,
+      "medianReachedWave": 3,
+      "medianFirstCannonSeconds": 296,
+      "medianGameSeconds": 453.3727272727272
+    },
+    {
+      "version": "after",
+      "strategy": "defense",
+      "mapId": "huge",
+      "wins": 0,
+      "outOf": 3,
+      "medianReachedWave": 3,
+      "medianFirstCannonSeconds": 235,
+      "medianGameSeconds": 470.9272727272727
+    },
+    {
+      "version": "after",
+      "strategy": "defense",
+      "mapId": "gigantic",
+      "wins": 0,
+      "outOf": 3,
+      "medianReachedWave": 3,
+      "medianFirstCannonSeconds": 184,
+      "medianGameSeconds": 496.6272727272727
+    }
+  ],
+  "interpretation": "Strategia gospodarcza wygrała 15/15 partii przed i po zmianie. Słabsza strategia traci przewagę łatwej ogromnej mapy; pierwsza armata pojawia się wcześniej, ale sama w sobie nie wystarcza do wygrania. To pierwsza iteracja balansu, wymagająca także opinii prawdziwych graczy.",
+  "verification": [
+    "135 testów regresji + 5 testów mechanik walki",
+    "20 symulacji ekonomii: wczesne i opóźnione inwestycje",
+    "100 wariantów mapa/prędkość/tryb na izolowanej D1",
+    "Przeglądarka: zakup za nasiona, lód, mysz i dotyk",
+    "Build oraz dry run Cloudflare"
+  ]
+}

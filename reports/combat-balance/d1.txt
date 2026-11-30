@@ -1,0 +1,13 @@
+
+> test:d1
+> node scripts/build-engine.mjs && node --test tests/d1-http.test.mjs
+
+✔ D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 100 wariantów mapa/prędkość/tryb, wygrana, wyścigi i restart (23757.8077ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24480.4786

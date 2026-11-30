@@ -13,7 +13,7 @@ test('każda mapa i typ: rundy 1–5 bez zmian, potem +5% bazowej prędkości na
                 gameState.activeEnemies=[];gameState.isInvasionActive=true;gameState.level=${level};
                 spawnEnemy(0,'normal');spawnEnemy(1,'boss');spawnEnemy(2,'master');updateGameLoop(0.01,0);
                 JSON.stringify(gameState.activeEnemies.map(e=>e.offsetX));`));
-            const factor = 1 + Math.max(0, level - 5) * 0.05;
+            const factor = (1 + Math.max(0, level - 5) * 0.05) * engine.run('getMapDefinition().combatSpeedMultiplier');
             for (let i = 0; i < 3; i++) assert.ok(Math.abs(offsets[i] - [0.6875, 0.5625, 0.5625][i] * factor * 0.01 * 60) < 1e-12);
         }
     }
@@ -36,7 +36,7 @@ test('przyspieszenie nie zależy od FPS; nowy zapis zachowuje regułę, stary za
 });
 
 test('rozpoczęta wcześniej partia zachowuje zgodny replay po zmianie ruchu', () => {
-    const win = simulateBalance(1, { captureReplay: true, enemySpeedIncreasePerRound: 0, resourceBonusEnabled: false });
+    const win = simulateBalance(1, { legacy: true, captureReplay: true, enemySpeedIncreasePerRound: 0, resourceBonusEnabled: false });
     const result = replayResult({ seed: 1, initial_speed: 1, client_run_id: 'old-speed', map_id: 'normal',
         rules_version: '0fd129190d91557c66e363cef6efce6c262ee34568ba8d426e2a0d0efe046be8',
         created_at: new Date(Date.now() - 86400000) }, win.replay);

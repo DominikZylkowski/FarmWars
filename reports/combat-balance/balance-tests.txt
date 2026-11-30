@@ -1,0 +1,17 @@
+
+> test:balance
+> node --test tests/balance.test.cjs
+
+✔ rozwinięta gospodarka umożliwia pełne ulepszenie przed ostatnią walką (10351.9483ms)
+ℹ Pełny układ przed 10. falą: 10/10; bez przetrzymywania przeciwników.
+✔ odkładanie inwestycji w produkcję do 3. fali nadal opóźnia pełny rozwój (11124.3072ms)
+ℹ Pełny układ przy opóźnionej gospodarce: 10/10.
+ℹ Mediana czasu pełnego rozwoju: 1179 s przy wczesnych inwestycjach, 1326 s przy opóźnionych.
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21697.3564

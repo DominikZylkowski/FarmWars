@@ -48,7 +48,7 @@ test('progi 0/4/5/9/10/14/15 i zachowanie ustawień punktacji w zapisie', () => 
 test('rozpoczęte wcześniej partie klasyczne i bez końca zachowują starą punktację na serwerze', () => {
     for (const [mode, version] of [['standard', '84a44419573dd09ff8a1efc7738607fb2cec28badc33084d962e53e5298a7600'],
         ['endless', 'eed3a8d2af82b3ef678e1707be4f046e63a0b771a9f4bd37ad279b8e3186d17c']]) {
-        const full = simulateBalance(1, { captureReplay: true, gameMode: mode, resourceBonusEnabled: false });
+        const full = simulateBalance(1, { legacy: true, captureReplay: true, gameMode: mode, resourceBonusEnabled: false });
         const summary = replayResult({ seed: 1, initial_speed: 1, client_run_id: 'legacy-stock', map_id: 'normal',
             rules_version: version, created_at: new Date(Date.now() - 86400000) }, full.replay);
         assert.equal(summary.totalScore, full.summary.totalScore);
@@ -61,7 +61,7 @@ test('rozpoczęte wcześniej partie klasyczne i bez końca zachowują starą pun
 test('partie sprzed napraw maszyn zachowują bonus zapasów i dają się zapisać', () => {
     for (const [mode, version] of [['standard', '12c7435be858ab6c8ae4857bc3524b4747cd714aafdab185e8c3743f26835cdb'],
         ['endless', '6ed66c38eb8846bff47a8abd733da9890979f0b34b355a8480496b64cf2fb100']]) {
-        const full = simulateBalance(1, { captureReplay: true, gameMode: mode, lawnmowerEnabled: false });
+        const full = simulateBalance(1, { legacy: true, captureReplay: true, gameMode: mode, lawnmowerEnabled: false });
         const summary = replayResult({ seed: 1, initial_speed: 1, client_run_id: 'previous-repairs', map_id: 'normal',
             rules_version: version, created_at: new Date(Date.now() - 86400000) }, full.replay);
         assert.equal(summary.totalScore, full.summary.totalScore);

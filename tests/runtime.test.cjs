@@ -332,8 +332,8 @@ test('tryb usuwania zwraca ćwierć faktycznej ceny i nie zbiera złóż', () =>
     assert.equal(button.getAttribute('aria-pressed'), 'true');
     game.run('handleGridClick({ target: { closest: () => tileViews[plot.id].element } });');
     assert.equal(game.run('plot.object'), null);
-    assert.equal(game.run('gameState.woodCount'), 25);
-    assert.equal(game.run('gameState.stoneCount'), 50);
+    assert.equal(game.run('gameState.woodCount'), 15);
+    assert.equal(game.run('gameState.stoneCount'), 30);
     assert.equal(button.getAttribute('aria-pressed'), 'false');
 });
 

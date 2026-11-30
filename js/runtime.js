@@ -157,6 +157,8 @@ function isSnapshotBoardValid(state) {
         const object = tile.object;
         if (object === null) return true;
         if (!hasUniqueId(object) || !Number.isFinite(object.hp)) return false;
+        if (object.disabledUntil !== undefined && (!Number.isFinite(object.disabledUntil) || object.disabledUntil < 0 ||
+            !['ice', 'electric'].includes(object.disabledEffect))) return false;
         if (object.type === 'grass' || object.type === 'stone') return [1, 2, 3].includes(object.size);
         if (object.type === 'seedling') return Number.isFinite(object.growthAt);
         if (object.type === 'cannon') return Number.isFinite(object.lastShot) &&
@@ -212,6 +214,9 @@ function restoreGameState(snapshot, now = 0) {
         throw new TypeError('Nieprawidłowe ustawienia punktacji.');
     }
     if (state) {
+        state.balanceVersion ??= 1;
+        state.moleAttackAt ??= 0;
+        if (![1, 2].includes(state.balanceVersion) || !Number.isFinite(state.moleAttackAt) || state.moleAttackAt < 0) throw new TypeError('Nieprawidłowy zapis kreta.');
         state.resourceBonusEnabled ??= false;
         state.lawnmowerEnabled ??= false;
         state.lawnmowerLevel ??= 0;

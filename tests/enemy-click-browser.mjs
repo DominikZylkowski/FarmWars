@@ -1,6 +1,6 @@
 import { chromium } from 'playwright-core';
 import { createServer } from 'node:http';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve, sep, extname } from 'node:path';
 import assert from 'node:assert/strict';
 
@@ -27,6 +27,32 @@ try {
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         await page.goto(`http://127.0.0.1:${server.address().port}/`);
+        await page.evaluate(() => {
+            initializeGameModel(42, 0);
+            renderBoard();fitBoardToViewport();
+            document.getElementById('gameMenu').classList.add('is-hidden');
+            gameState.gameStarted=true;gameState.gamePaused=false;gameState.level=4;gameState.seedCount=49;
+            startScore('mole-ui');renderGameState();
+        });
+        await page.locator('#lawnmowerButton').click();
+        assert.equal(await page.locator('#upgradeLawnmowerButton').isDisabled(), true);
+        await page.evaluate(() => {gameState.seedCount=50;renderGameState();});
+        await page.locator('#upgradeLawnmowerButton').click();
+        assert.equal(await page.evaluate(() => gameState.lawnmowerLevel), 1);
+        assert.equal(await page.evaluate(() => gameState.seedCount), 0);
+        await page.locator('#closeLawnmowerButton').click();
+        await page.evaluate(() => {
+            gameState.isInvasionActive=true;
+            for(let i=0;i<60;i++)spawnEnemy(0,'normal');
+            const ice=gameState.activeEnemies.find(e=>getEnemyElement(e)==='ice');
+            gameState.activeEnemies=[ice];
+            gameState.tiles[0].object=createBoardObject('cannon',{hp:10,level:1,lastShot:0});
+            ice.offsetX=(GAME_CONFIG.columns-2)*100;
+            attackTile(ice.id,0,null,getGameTime());renderGameState();
+        });
+        assert.equal(await page.locator('.game-tile--frozen').count(), 1);
+        mkdirSync('reports/combat-balance', {recursive:true});
+        await page.screenshot({path:`reports/combat-balance/${mobile?'mobile':'desktop'}.png`});
         for (const map of mobile ? ['normal'] : ['normal', 'gigantic']) for (const type of ['normal', 'boss', 'master']) {
             await page.evaluate(({ map, type }) => {
                 initializeGameModel(42, Date.now() - performance.now(), { mapId: map });

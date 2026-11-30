@@ -18,9 +18,17 @@ const moleCollectionViews = [];
 // Efekt należy wyłącznie do widoku. Serwer nadal wykonuje niezmieniony zbiór.
 const collectMoleResourceModel = collectWithLawnmower;
 collectWithLawnmower = function () {
+    const enemies = [...gameState.activeEnemies];
     const deposits = gameState.tiles.filter(tile => ['grass', 'stone'].includes(tile.object?.type))
         .map(tile => ({ tileId: tile.id, object: tile.object }));
     collectMoleResourceModel();
+    const captured = enemies.find(enemy => !gameState.activeEnemies.includes(enemy));
+    if (captured) {
+        const column = Math.max(0, Math.min(GAME_CONFIG.columns - 1,
+            Math.round(GAME_CONFIG.columns - 1 - captured.offsetX / gameState.geometry.tileWidth)));
+        pendingMoleCollections.push({ tileId: captured.row * GAME_CONFIG.columns + column,
+            type: 'enemy', image: getEnemyImage(captured), level: gameState.lawnmowerLevel, at: getGameTime() });
+    }
     const collected = deposits.find(entry => gameState.tiles[entry.tileId].object !== entry.object);
     if (collected) pendingMoleCollections.push({ tileId: collected.tileId, type: collected.object.type,
         size: collected.object.size, level: gameState.lawnmowerLevel, at: getGameTime() });
@@ -36,8 +44,8 @@ function renderMoleCollections() {
     if (gameState.gameEnded || !gameState.gameStarted) return clearMoleCollections();
     const now = getGameTime();
     for (const event of pendingMoleCollections.splice(0)) {
-        const duration = Math.min(1100, GAME_CONFIG.lawnmowerIntervals[event.level - 1] * 0.9);
-        if (now - event.at >= duration || gameState.tiles[event.tileId].object) continue;
+        const duration = Math.min(1100, getMoleInterval(event.level) * 0.9);
+        if (now - event.at >= duration || (event.type !== 'enemy' && gameState.tiles[event.tileId].object)) continue;
         const element = document.createElement('div');
         element.className = 'mole-collection';
         element.setAttribute('aria-hidden', 'true');
@@ -54,6 +62,7 @@ function renderMoleCollections() {
         burrow.appendChild(mole);
         const resource = document.createElement('div');
         resource.className = `game-tile__${event.type} game-tile__${event.type}--size-${event.size} mole-collection__resource`;
+        if (event.type === 'enemy') resource.style.backgroundImage = `url('${event.image}')`;
         element.append(hole, dirt, burrow, resource);
         tileViews[event.tileId].element.appendChild(element);
         moleCollectionViews.push({ ...event, duration, element, hole, dirt, mole, resource });
@@ -61,7 +70,7 @@ function renderMoleCollections() {
     for (let i = moleCollectionViews.length - 1; i >= 0; i--) {
         const view = moleCollectionViews[i];
         const t = Math.max(0, (now - view.at) / view.duration);
-        if (t >= 1 || gameState.tiles[view.tileId].object) {
+        if (t >= 1 || (view.type !== 'enemy' && gameState.tiles[view.tileId].object)) {
             view.element.remove();
             moleCollectionViews.splice(i, 1);
             continue;
@@ -139,6 +148,12 @@ function renderTile(tile) {
     const id = object?.id ?? null;
     const type = object?.type ?? null;
     const damaged = object?.lastDamagedAt + 100 > simulatedUntil;
+    const disabledEffect = object?.disabledUntil > getGameTime() ? object.disabledEffect : '';
+    view.element.classList.toggle('game-tile--frozen', disabledEffect === 'ice');
+    view.element.classList.toggle('game-tile--electrified', disabledEffect === 'electric');
+    const hitEffect = object?.lastDamagedAt + 600 > getGameTime() ? object.lastEnemyEffect : '';
+    view.element.classList.toggle('game-tile--burning', hitEffect === 'fire');
+    view.element.classList.toggle('game-tile--corroded', hitEffect === 'poison');
     // Zmiany modelu sprawdzamy bez tworzenia podpisów i bez dotykania DOM.
     if (type !== 'seedling' && view.model === object && view.modelHp === object?.hp &&
         view.modelLevel === object?.level && view.modelShot === object?.lastShot && view.damaged === damaged &&
@@ -363,6 +378,8 @@ function renderGameState() {
     for (const tile of gameState.tiles) renderTile(tile);
     syncEntities(enemyViews, gameState.activeEnemies, createEnemyView, (element, enemy) => {
         const size = `${COLLISION_GEOMETRY[enemy.type] * scale}px`;
+        const effect = ENEMY_EFFECT_LABELS[getEnemyElement(enemy)];
+        if (element.title !== effect) element.title = effect;
         if (element.style.width !== size) element.style.width = size;
         if (element.style.height !== size) element.style.height = size;
         const transform = `translate(-50%, -50%) translateX(-${enemy.offsetX * scale}px)`;

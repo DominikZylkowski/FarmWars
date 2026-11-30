@@ -1,0 +1,13 @@
+✔ trawa daje średnio 12% więcej nasion, stary zapis zachowuje poprzedni plon (112.9599ms)
+✔ zakup kreta: blokada do rundy 4, pełna cena, jeden timer i zapis (25.7134ms)
+✔ efekty zgodne z grafiką: lód i prąd blokują strzelanie, ogień uszkadza drewno (88.7135ms)
+✔ kret losowo zabiera jednego wroga, ma cooldown, animację i odporność Mastera (21.2441ms)
+✔ nowy kret nie zbiera trawy i kamienia; wszystkie ulepszenia kosztują nasiona (19.1858ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 383.9207
