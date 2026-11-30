@@ -20,7 +20,8 @@ const server = createServer((request, response) => {
 await new Promise(done => server.listen(0, '127.0.0.1', done));
 const executablePath = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
 const browser = await chromium.launch({ executablePath, headless: true });
-mkdirSync('reports/mobile-ui', { recursive: true });
+const outputDirectory = process.env.FARMWARS_UI_REPORT_DIR || 'reports/mobile-ui';
+mkdirSync(outputDirectory, { recursive: true });
 try {
     for (const [width, height] of [[568, 320], [640, 360], [844, 390], [1024, 600], [768, 1024], [1280, 720], [1920, 1080]]) {
         const page = await browser.newPage({ viewport: { width, height }, isMobile: width <= 1024, hasTouch: width <= 1024, userAgent: width <= 1024 ? 'Mozilla/5.0 Android Mobile' : undefined });
@@ -86,7 +87,7 @@ try {
             assert.ok(layout.yOverflow <= 1, `${width}x${height} ending vertical overflow: ${JSON.stringify(layout)}`);
             assert.ok(layout.buttonTop >= 0 && layout.buttonBottom <= height + 1, 'Menu button outside viewport');
         }
-        await page.screenshot({ path: `reports/mobile-ui/end-${width}x${height}.png` });
+        await page.screenshot({ path: `${outputDirectory}/end-${width}x${height}.png` });
         await page.evaluate(async () => {
             rankingRepository.getLeaderboard = async () => Array.from({ length: 8 }, (_, i) => ({
                 totalScore: 1234567890123 - i, nickname: 'DługiNickGracza1234567', status: 'lost',
@@ -102,7 +103,7 @@ try {
         });
         assert.equal(rank.rows, 8);
         assert.ok(rank.overflow <= 1 && rank.contentOverflow <= 1, `${width}x${height} ranking overflow: ${JSON.stringify(rank)}`);
-        await page.screenshot({ path: `reports/mobile-ui/ranking-${width}x${height}.png` });
+        await page.screenshot({ path: `${outputDirectory}/ranking-${width}x${height}.png` });
         assert.deepEqual(errors, []);
         console.log(`OK ${width}x${height}: 4 zakończenia, ranking, brak błędów konsoli`);
         await page.close();

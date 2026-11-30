@@ -476,7 +476,7 @@ const TUTORIAL_STORAGE_KEY = 'farmwarsTutorialCompletedV2';
 const TUTORIAL_STEPS = [
     {
         title: 'Zbieraj surowce',
-        text: 'Klikaj kępki trawy, żeby zbierać nasiona, i złoża kamienia, żeby zdobywać kamień.'
+        text: 'Klikaj trawę po nasiona i złoża po kamień. Zapas na start pozwala od razu posadzić drzewo, postawić kamieniołom i pierwszą armatę. Najpierw zabezpiecz kilka linii, potem rozwijaj produkcję.'
     },
     {
         title: 'Buduj z topbaru',
@@ -484,14 +484,18 @@ const TUTORIAL_STEPS = [
     },
     {
         title: 'Posadź drzewo',
-        text: `${GAME_CONFIG.freeLocalPurchases ? 'Sadzonka jest darmowa.' : `Sadzonka kosztuje ${shopItems.seedling.seeds} nasion.`} Wyrasta po ${GAME_CONFIG.treeGrowthTime / 1000} sekundach czasu gry. Dojrzałe drzewo samo dodaje ${GAME_CONFIG.treeWoodPerLevel[0]} drewna co ${GAME_CONFIG.treeProductionInterval / 1000} sekund. Kliknij drzewo, aby je ulepszyć. Ulepszenia wymagają drewna i nasion.`
+        text: `${GAME_CONFIG.freeLocalPurchases ? 'Sadzonka jest darmowa.' : `Sadzonka kosztuje ${shopItems.seedling.seeds} nasion.`} Wyrasta po ${GAME_CONFIG.treeGrowthTime / 1000} sekundach czasu gry. Dojrzałe drzewo samo dodaje ${balanceValue('treeWoodPerLevel')[0]} drewna co ${balanceValue('treeProductionInterval') / 1000} sekund. Kliknij drzewo, aby je ulepszyć. Ulepszenia wymagają drewna i nasion.`
     }, {
         title: 'Postaw kamieniołom',
-        text: `${GAME_CONFIG.freeLocalPurchases ? 'Kamieniołom jest darmowy.' : `Kamieniołom kosztuje ${shopItems.quarry.stone} kamienia i ${shopItems.quarry.wood} drewna.`} Na poziomie 1 daje ${GAME_CONFIG.quarryStonePerLevel[0]} kamienia co ${GAME_CONFIG.quarryProductionInterval / 1000} sekund. Kliknij kamieniołom lub dojrzałe drzewo, aby je ulepszyć.`
+        text: `${GAME_CONFIG.freeLocalPurchases ? 'Kamieniołom jest darmowy.' : `Kamieniołom kosztuje ${shopItems.quarry.stone} kamienia i ${shopItems.quarry.wood} drewna.`} Na poziomie 1 daje ${balanceValue('quarryStonePerLevel')[0]} kamienia co ${balanceValue('quarryProductionInterval') / 1000} sekund. Kliknij kamieniołom lub dojrzałe drzewo, aby je ulepszyć.`
     },
     {
         title: 'Armaty strzelają same',
         text: `Armata strzela do robaków w swoim rzędzie. Kliknij armatę, aby ulepszyć ją za kamień do poziomu 5. Płoty i jeże przeciwpancerne zatrzymują robaki. Jeże można ulepszać do poziomu 5 i naprawiać za kamień, a po pierwszym trafieniu potwora zobaczysz pasek życia zaatakowanego obiektu.`
+    },
+    {
+        title: 'Przygotuj się na falę',
+        text: 'W menu sprawdzisz zapowiedź fali. Klikaj lub przytrzymaj potwora, aby atakować: 3 obrażenia, maksymalnie raz na 0,2 s czasu gry. Po rundach 4 i 8 masz czas na odbudowę. Farma ma 3 punkty ochrony. Lód zatrzymuje strzelanie, ogień mocniej niszczy drewno, a kret od rundy 4 zabiera małe potwory. W walce produkcja wynosi 75%.'
     },
     {
         title: 'Wstrzymaj grę',
@@ -595,16 +599,23 @@ function updateTimerUI() {
     const statusBox = document.getElementById('statusContainer');
     if (!statusBox) return;
     const speed = `<span class="topBar__speed" id="gameSpeedStatus">${formatGameSpeed(gameState.gameSpeed)}</span>`;
-    const wave = `<span class="topBar__level">Fala <strong id="levelDisplay">${gameState.level}</strong></span>`;
+    const wave = `<span class="topBar__level">Fala <strong id="levelDisplay">${gameState.level}</strong>${gameState.balanceVersion >= 3 ? `<small class="farm-protection">Ochrona ${gameState.farmHealth}/3</small>` : ''}</span>`;
+    const forecast = gameState.balanceVersion >= 3 ? getWaveDefinition() : null;
+    statusBox.title = forecast ? `${forecast.name}. Małe: ${Math.round(forecast.normal * getWaveEnemyMultiplier())}, bossowie: ${Math.round(forecast.boss * getWaveEnemyMultiplier())}, Master: ${Math.round(forecast.master * getWaveEnemyMultiplier())}. Produkcja podczas walki: 75%.` : '';
+    const preview = document.getElementById('waveForecast');
+    if (preview) {
+        preview.hidden = !forecast;
+        preview.textContent = forecast ? `Fala ${gameState.level} · ${statusBox.title} Ochrona farmy: ${gameState.farmHealth}/3.` : '';
+    }
 
     if (gameState.isInvasionActive) {
         statusBox.innerHTML = `${wave}
             <span class="topBar__combat-count">
-                <span>Pokonano</span>
+                <span>${gameState.balanceVersion >= 3 ? 'Postęp' : 'Pokonano'}</span>
                 <span class="topBar__combat-value"><strong id="defeatedCount">${gameState.enemiesDefeated}</strong><span> / ${gameState.totalEnemiesInWave}</span></span>
             </span>
             ${speed}
-            <progress class="topBar__countdown topBar__countdown--combat" value="${gameState.enemiesDefeated}" max="${Math.max(1, gameState.totalEnemiesInWave)}" aria-label="Pokonani przeciwnicy"></progress>`;
+            <progress class="topBar__countdown topBar__countdown--combat" value="${gameState.enemiesDefeated}" max="${Math.max(1, gameState.totalEnemiesInWave)}" aria-label="Postęp fali"></progress>`;
     } else {
         const min = Math.floor(gameState.prepTime / 60);
         const sec = gameState.prepTime % 60;
@@ -612,7 +623,7 @@ function updateTimerUI() {
             ${wave}
             <span class="topBar__timer-label">Atak za <strong id="prepTimer">${min}:${String(sec).padStart(2, '0')}</strong></span>
             ${speed}
-            <progress class="topBar__countdown" value="${gameState.prepTime}" max="${GAME_CONFIG.preparationSeconds}" aria-label="Czas do ataku"></progress>
+            <progress class="topBar__countdown" value="${gameState.prepTime}" max="${getPreparationSeconds()}" aria-label="Czas do ataku"></progress>
         `;
     }
 }

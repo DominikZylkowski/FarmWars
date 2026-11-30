@@ -1,0 +1,2311 @@
+{
+  "runs": 237,
+  "methodology": {
+    "seeds": [
+      1,
+      42,
+      99
+    ],
+    "maxMinutesPerGame": 60,
+    "profiles": {
+      "casual": "1 atak/s, do 2 złóż/s",
+      "regular": "2 ataki/s, do 2 złóż/s",
+      "fast": "4 ataki/s, do 4 złóż/s"
+    },
+    "strategy": "Gospodarka przed pełną obroną; legalne zakupy i ulepszenia, bez dodawania zasobów. Jeden zakup/ulepszenie na sekundę. Normalna obsługa kreta. Osobny wariant z naprawami maszyn i ulepszaniem jeży.",
+    "limitations": "Automatyczna obsługa, natychmiastowy wybór celu i zbiór kilku złóż w jednej chwili. To porównanie konkretnych strategii na trzech ziarnach, nie odsetek wygranych wszystkich graczy. Active oznacza przerwanie pomiaru po godzinie, nie wygraną w Infinity."
+  },
+  "groups": [
+    {
+      "mapId": "normal",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 21,
+      "medianRemainingWood": 59
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 2,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 4,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 538,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 4607,
+      "medianRemainingWood": 4942
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 538,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 4466,
+      "medianRemainingWood": 4853
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 22,
+      "medianRemainingWood": 59
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 14,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 4,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 13,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 538,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 9692,
+      "medianRemainingWood": 7781
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 14,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 14,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 14,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 538,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 9701,
+      "medianRemainingWood": 8381
+    },
+    {
+      "mapId": "large",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 30,
+      "medianRemainingWood": 73
+    },
+    {
+      "mapId": "large",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 464,
+      "medianEconomyAndCannonsLevel5Wave": 7,
+      "medianRemainingStone": 7931,
+      "medianRemainingWood": 7186
+    },
+    {
+      "mapId": "large",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 463,
+      "medianEconomyAndCannonsLevel5Wave": 7,
+      "medianRemainingStone": 7492,
+      "medianRemainingWood": 6986
+    },
+    {
+      "mapId": "large",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 30,
+      "medianRemainingWood": 73
+    },
+    {
+      "mapId": "large",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 15,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 15,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 14,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 470,
+      "medianEconomyAndCannonsLevel5Wave": 7,
+      "medianRemainingStone": 17479,
+      "medianRemainingWood": 12973
+    },
+    {
+      "mapId": "large",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 15,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 16,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 16,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 463,
+      "medianEconomyAndCannonsLevel5Wave": 7,
+      "medianRemainingStone": 16541,
+      "medianRemainingWood": 13816
+    },
+    {
+      "mapId": "veryLarge",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 3,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 18,
+      "medianRemainingWood": 328
+    },
+    {
+      "mapId": "veryLarge",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 463,
+      "medianEconomyAndCannonsLevel5Wave": 7,
+      "medianRemainingStone": 11061,
+      "medianRemainingWood": 9548
+    },
+    {
+      "mapId": "veryLarge",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 461,
+      "medianEconomyAndCannonsLevel5Wave": 7,
+      "medianRemainingStone": 10381,
+      "medianRemainingWood": 9352
+    },
+    {
+      "mapId": "veryLarge",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 16,
+      "medianRemainingWood": 99
+    },
+    {
+      "mapId": "veryLarge",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 3,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 463,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 11,
+      "medianRemainingWood": 304
+    },
+    {
+      "mapId": "veryLarge",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 19,
+          "status": "active"
+        },
+        {
+          "seed": 42,
+          "wave": 18,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 18,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 461,
+      "medianEconomyAndCannonsLevel5Wave": 7,
+      "medianRemainingStone": 31761,
+      "medianRemainingWood": 21769
+    },
+    {
+      "mapId": "huge",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 19,
+      "medianRemainingWood": 106
+    },
+    {
+      "mapId": "huge",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 2,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 4,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 452,
+      "medianEconomyAndCannonsLevel5Wave": 7,
+      "medianRemainingStone": 13091,
+      "medianRemainingWood": 11813
+    },
+    {
+      "mapId": "huge",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 448,
+      "medianEconomyAndCannonsLevel5Wave": 7,
+      "medianRemainingStone": 13556,
+      "medianRemainingWood": 11572
+    },
+    {
+      "mapId": "huge",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 18,
+      "medianRemainingWood": 46
+    },
+    {
+      "mapId": "huge",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 3,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 452,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 3,
+      "medianRemainingWood": 170
+    },
+    {
+      "mapId": "huge",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 18,
+          "status": "active"
+        },
+        {
+          "seed": 42,
+          "wave": 18,
+          "status": "active"
+        },
+        {
+          "seed": 99,
+          "wave": 18,
+          "status": "active"
+        }
+      ],
+      "medianFirstCannonSeconds": 448,
+      "medianEconomyAndCannonsLevel5Wave": 7,
+      "medianRemainingStone": 41323,
+      "medianRemainingWood": 26385
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 28,
+      "medianRemainingWood": 37
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 1,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 3,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 434,
+      "medianEconomyAndCannonsLevel5Wave": 6,
+      "medianRemainingStone": 35,
+      "medianRemainingWood": 216
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 419,
+      "medianEconomyAndCannonsLevel5Wave": 6,
+      "medianRemainingStone": 21785,
+      "medianRemainingWood": 16988
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 35,
+      "medianRemainingWood": 66
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 3,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 434,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 5,
+      "medianRemainingWood": 150
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 16,
+          "status": "active"
+        },
+        {
+          "seed": 42,
+          "wave": 16,
+          "status": "active"
+        },
+        {
+          "seed": 99,
+          "wave": 16,
+          "status": "active"
+        }
+      ],
+      "medianFirstCannonSeconds": 419,
+      "medianEconomyAndCannonsLevel5Wave": 6,
+      "medianRemainingStone": 52329,
+      "medianRemainingWood": 33218
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 0.75,
+      "gameMode": "standard",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 1,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 3,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 747,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 19,
+      "medianRemainingWood": 203
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 0.75,
+      "gameMode": "standard",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 717,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 4512,
+      "medianRemainingWood": 4850
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 0.75,
+      "gameMode": "standard",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 717,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 4420,
+      "medianRemainingWood": 4794
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 0.75,
+      "gameMode": "endless",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 27,
+      "medianRemainingWood": 64
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 0.75,
+      "gameMode": "endless",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 14,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 13,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 14,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 717,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 9750,
+      "medianRemainingWood": 8325
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 0.75,
+      "gameMode": "endless",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 14,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 14,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 14,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 717,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 9147,
+      "medianRemainingWood": 8416
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1.5,
+      "gameMode": "standard",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 1,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 22,
+      "medianRemainingWood": 18
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1.5,
+      "gameMode": "standard",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 1,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 3,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 374,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 18,
+      "medianRemainingWood": 203
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1.5,
+      "gameMode": "standard",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 360,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 4484,
+      "medianRemainingWood": 4835
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1.5,
+      "gameMode": "endless",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 1,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 22,
+      "medianRemainingWood": 18
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1.5,
+      "gameMode": "endless",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 21,
+      "medianRemainingWood": 64
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1.5,
+      "gameMode": "endless",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 13,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 13,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 13,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 360,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 8901,
+      "medianRemainingWood": 7547
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 3,
+      "gameMode": "standard",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 1,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 22,
+      "medianRemainingWood": 10
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 3,
+      "gameMode": "standard",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 1,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 22,
+      "medianRemainingWood": 18
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 3,
+      "gameMode": "standard",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 1,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 3,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 186,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 40,
+      "medianRemainingWood": 203
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 3,
+      "gameMode": "endless",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 1,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 22,
+      "medianRemainingWood": 10
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 3,
+      "gameMode": "endless",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 1,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 22,
+      "medianRemainingWood": 18
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 3,
+      "gameMode": "endless",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 3,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 26,
+      "medianRemainingWood": 57
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 0.75,
+      "gameMode": "standard",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 12,
+      "medianRemainingWood": 35
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 0.75,
+      "gameMode": "standard",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 572,
+      "medianEconomyAndCannonsLevel5Wave": 6,
+      "medianRemainingStone": 22377,
+      "medianRemainingWood": 17384
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 0.75,
+      "gameMode": "standard",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 596,
+      "medianEconomyAndCannonsLevel5Wave": 6,
+      "medianRemainingStone": 21647,
+      "medianRemainingWood": 16931
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 0.75,
+      "gameMode": "endless",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 4,
+      "medianRemainingWood": 26
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 0.75,
+      "gameMode": "endless",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 13,
+          "status": "active"
+        },
+        {
+          "seed": 42,
+          "wave": 13,
+          "status": "active"
+        },
+        {
+          "seed": 99,
+          "wave": 13,
+          "status": "active"
+        }
+      ],
+      "medianFirstCannonSeconds": 573,
+      "medianEconomyAndCannonsLevel5Wave": 6,
+      "medianRemainingStone": 31496,
+      "medianRemainingWood": 23111
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 0.75,
+      "gameMode": "endless",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 13,
+          "status": "active"
+        },
+        {
+          "seed": 42,
+          "wave": 13,
+          "status": "active"
+        },
+        {
+          "seed": 99,
+          "wave": 13,
+          "status": "active"
+        }
+      ],
+      "medianFirstCannonSeconds": 596,
+      "medianEconomyAndCannonsLevel5Wave": 6,
+      "medianRemainingStone": 33660,
+      "medianRemainingWood": 23336
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1.5,
+      "gameMode": "standard",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 1,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 3,
+      "medianRemainingWood": 37
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1.5,
+      "gameMode": "standard",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 17,
+      "medianRemainingWood": 37
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1.5,
+      "gameMode": "standard",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 288,
+      "medianEconomyAndCannonsLevel5Wave": 6,
+      "medianRemainingStone": 22344,
+      "medianRemainingWood": 17377
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1.5,
+      "gameMode": "endless",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 1,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 3,
+      "medianRemainingWood": 37
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1.5,
+      "gameMode": "endless",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 20,
+      "medianRemainingWood": 33
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1.5,
+      "gameMode": "endless",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 21,
+          "status": "active"
+        },
+        {
+          "seed": 42,
+          "wave": 21,
+          "status": "active"
+        },
+        {
+          "seed": 99,
+          "wave": 21,
+          "status": "active"
+        }
+      ],
+      "medianFirstCannonSeconds": 288,
+      "medianEconomyAndCannonsLevel5Wave": 6,
+      "medianRemainingStone": 87176,
+      "medianRemainingWood": 52556
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 3,
+      "gameMode": "standard",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 1,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 34,
+      "medianRemainingWood": 11
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 3,
+      "gameMode": "standard",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 1,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 11,
+      "medianRemainingWood": 19
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 3,
+      "gameMode": "standard",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 80,
+      "medianRemainingWood": 53
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 3,
+      "gameMode": "endless",
+      "profile": "casual",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 1,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 34,
+      "medianRemainingWood": 11
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 3,
+      "gameMode": "endless",
+      "profile": "regular",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 1,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 1,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 11,
+      "medianRemainingWood": 19
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 3,
+      "gameMode": "endless",
+      "profile": "fast",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 2,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 2,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": null,
+      "medianEconomyAndCannonsLevel5Wave": null,
+      "medianRemainingStone": 58,
+      "medianRemainingWood": 34
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "stopClicksAfter5",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 538,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 4585,
+      "medianRemainingWood": 4853
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "stopClicksAfter5",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 13,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 13,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 14,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 538,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 8291,
+      "medianRemainingWood": 7574
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "stopClicksAfter5",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 419,
+      "medianEconomyAndCannonsLevel5Wave": 6,
+      "medianRemainingStone": 21869,
+      "medianRemainingWood": 17003
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "stopClicksAfter5",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 16,
+          "status": "active"
+        },
+        {
+          "seed": 42,
+          "wave": 16,
+          "status": "active"
+        },
+        {
+          "seed": 99,
+          "wave": 16,
+          "status": "active"
+        }
+      ],
+      "medianFirstCannonSeconds": 419,
+      "medianEconomyAndCannonsLevel5Wave": 6,
+      "medianRemainingStone": 52324,
+      "medianRemainingWood": 33218
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "stopClicksAfter8",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 538,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 4531,
+      "medianRemainingWood": 4853
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "stopClicksAfter8",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 14,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 13,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 11,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 538,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 7908,
+      "medianRemainingWood": 7545
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1,
+      "gameMode": "standard",
+      "profile": "stopClicksAfter8",
+      "samples": 3,
+      "wins": 3,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 42,
+          "wave": 10,
+          "status": "won"
+        },
+        {
+          "seed": 99,
+          "wave": 10,
+          "status": "won"
+        }
+      ],
+      "medianFirstCannonSeconds": 419,
+      "medianEconomyAndCannonsLevel5Wave": 6,
+      "medianRemainingStone": 21869,
+      "medianRemainingWood": 17003
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "stopClicksAfter8",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 16,
+          "status": "active"
+        },
+        {
+          "seed": 42,
+          "wave": 16,
+          "status": "active"
+        },
+        {
+          "seed": 99,
+          "wave": 16,
+          "status": "active"
+        }
+      ],
+      "medianFirstCannonSeconds": 419,
+      "medianEconomyAndCannonsLevel5Wave": 6,
+      "medianRemainingStone": 52337,
+      "medianRemainingWood": 33218
+    },
+    {
+      "mapId": "normal",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "maintainedDefense",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 17,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 16,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 17,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 538,
+      "medianEconomyAndCannonsLevel5Wave": 9,
+      "medianRemainingStone": 2556,
+      "medianRemainingWood": 11414
+    },
+    {
+      "mapId": "large",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "maintainedDefense",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 19,
+          "status": "lost"
+        },
+        {
+          "seed": 42,
+          "wave": 18,
+          "status": "lost"
+        },
+        {
+          "seed": 99,
+          "wave": 18,
+          "status": "lost"
+        }
+      ],
+      "medianFirstCannonSeconds": 463,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 11917,
+      "medianRemainingWood": 16901
+    },
+    {
+      "mapId": "veryLarge",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "maintainedDefense",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 19,
+          "status": "active"
+        },
+        {
+          "seed": 42,
+          "wave": 19,
+          "status": "active"
+        },
+        {
+          "seed": 99,
+          "wave": 19,
+          "status": "active"
+        }
+      ],
+      "medianFirstCannonSeconds": 461,
+      "medianEconomyAndCannonsLevel5Wave": 8,
+      "medianRemainingStone": 30909,
+      "medianRemainingWood": 22969
+    },
+    {
+      "mapId": "huge",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "maintainedDefense",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 18,
+          "status": "active"
+        },
+        {
+          "seed": 42,
+          "wave": 18,
+          "status": "active"
+        },
+        {
+          "seed": 99,
+          "wave": 18,
+          "status": "active"
+        }
+      ],
+      "medianFirstCannonSeconds": 448,
+      "medianEconomyAndCannonsLevel5Wave": 7,
+      "medianRemainingStone": 38854,
+      "medianRemainingWood": 26388
+    },
+    {
+      "mapId": "gigantic",
+      "gameSpeed": 1,
+      "gameMode": "endless",
+      "profile": "maintainedDefense",
+      "samples": 3,
+      "wins": 0,
+      "reachedWaves": [
+        {
+          "seed": 1,
+          "wave": 16,
+          "status": "active"
+        },
+        {
+          "seed": 42,
+          "wave": 16,
+          "status": "active"
+        },
+        {
+          "seed": 99,
+          "wave": 16,
+          "status": "active"
+        }
+      ],
+      "medianFirstCannonSeconds": 419,
+      "medianEconomyAndCannonsLevel5Wave": 7,
+      "medianRemainingStone": 49212,
+      "medianRemainingWood": 33230
+    }
+  ]
+}

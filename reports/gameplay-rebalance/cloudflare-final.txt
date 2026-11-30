@@ -1,0 +1,48 @@
+
+> check:cloudflare
+> npm run build && wrangler deploy --dry-run
+
+
+> build
+> npm run build:engine && node build-static.cjs && sass --no-source-map styles/scss/main.scss dist/styles/css/main.css
+
+
+> build:engine
+> node scripts/build-engine.mjs
+
+
+ ⛅️ wrangler 4.168.0
+────────────────────
+✨ Read 86 files from the assets directory C:\Users\zylko\Desktop\Gra w HTML\dist
+Total Upload: 276.33 KiB / gzip: 65.30 KiB
+Your Worker has access to the following bindings:
+Binding                                      Resource            
+env.REPLAY_VERIFIERS (D1ReplayVerifier)      Durable Object      
+env.DB (farmwars)                            D1 Database         
+env.ASSETS                                   Assets              
+
+--dry-run: exiting now.
+
+> check:cloudflare:prototype
+> npm run build && wrangler deploy --dry-run --config wrangler.prototype.jsonc
+
+
+> build
+> npm run build:engine && node build-static.cjs && sass --no-source-map styles/scss/main.scss dist/styles/css/main.css
+
+
+> build:engine
+> node scripts/build-engine.mjs
+
+
+ ⛅️ wrangler 4.168.0
+────────────────────
+✨ Read 86 files from the assets directory C:\Users\zylko\Desktop\Gra w HTML\dist
+Total Upload: 471.15 KiB / gzip: 105.13 KiB
+Your Worker has access to the following bindings:
+Binding                                                      Resource               
+env.REPLAY_VERIFIERS (ReplayVerifier)                        Durable Object         
+env.HYPERDRIVE (00000000000000000000000000000000)            Hyperdrive Config      
+env.ASSETS                                                   Assets                 
+
+--dry-run: exiting now.

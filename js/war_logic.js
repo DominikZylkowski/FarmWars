@@ -3,6 +3,7 @@ const COLLISION_GEOMETRY = Object.freeze({ normal: 120, boss: 160, master: 160, 
 const ENEMY_TYPES = ['normal', 'boss', 'master'];
 function getWaveEnemyMultiplier() {
     const map = getMapDefinition();
+    if (gameState.balanceVersion >= 3) return map.rows / 5 * (1 + Math.min(1, (gameState.level - 1) / 3) * (map.columns / 10 - 1) * GAME_CONFIG.flowBalance.mapPressure);
     if (gameState.balanceVersion < 2) return map.rows / 5;
     const ramp = Math.min(1, Math.max(0, (gameState.level - 1) / 3));
     return map.rows / 5 + (map.enemyMultiplier - map.rows / 5) * ramp;
@@ -24,8 +25,7 @@ function handleInvasionStart(now = getGameTime()) {
     if (gameState.gamePaused || gameState.gameEnded || gameState.isInvasionActive) return;
     gameState.isInvasionActive = true;
     gameState.enemiesDefeated = 0;
-    const wave = GAME_CONFIG.waves[gameState.level] ?? (gameState.gameMode === 'endless'
-        ? { normal: gameState.level * 5, boss: 20 + (gameState.level - 10) * 5 } : null);
+    const wave = getWaveDefinition();
     const multiplier = getWaveEnemyMultiplier();
     const queue = [...Array(Math.round(wave.normal * multiplier)).fill('normal'), ...Array(Math.round(wave.boss * multiplier)).fill('boss')];
     // Jawna kolejność losowań, niezależna od implementacji Array.sort().
@@ -33,29 +33,59 @@ function handleInvasionStart(now = getGameTime()) {
         const index = Math.floor(gameRandom() * (i + 1));
         [queue[i], queue[index]] = [queue[index], queue[i]];
     }
-    const firstBossWave = Object.keys(GAME_CONFIG.waves).find(level => GAME_CONFIG.waves[level].boss > 0);
-    const masterCount = Math.round(Math.max(0, gameState.level - firstBossWave) * multiplier);
+    const masterCount = Math.round((wave.master ?? Math.max(0, gameState.level - 3)) * multiplier);
     for (let i = 0; i < masterCount; i++) {
-        queue.splice(Math.floor(gameRandom() * (queue.length + 1)), 0, 'master');
+        if (gameState.balanceVersion >= 3) queue.push('master');
+        else queue.splice(Math.floor(gameRandom() * (queue.length + 1)), 0, 'master');
     }
     gameState.totalEnemiesInWave = queue.length;
     const data = { queue, spawned: 0 };
-    if (activeMapId !== 'normal') data.rowOffset = Math.floor(gameRandom() * GAME_CONFIG.rows);
-    const spawnInterval = gameState.balanceVersion >= 2
-        ? Math.max(350, (3000 - gameState.level * 200) / Math.sqrt(multiplier)) : Math.max(500, 3000 - gameState.level * 200);
+    if (activeMapId !== 'normal' || gameState.balanceVersion >= 3) data.rowOffset = Math.floor(gameRandom() * GAME_CONFIG.rows);
+    const spawnInterval = gameState.balanceVersion >= 3 ? getWaveSpawnInterval()
+        : gameState.balanceVersion >= 2 ? Math.max(350, (3000 - gameState.level * 200) / Math.sqrt(multiplier)) : Math.max(500, 3000 - gameState.level * 200);
     scheduleGameTask('wave', spawnInterval, true, data, now);
+}
+
+function getWaveDefinition() {
+    if (gameState.balanceVersion >= 3) {
+        const index = (gameState.level - 1) % 10;
+        const cycle = Math.floor((gameState.level - 1) / 10);
+        const base = GAME_CONFIG.flowBalance.waves[index];
+        const growth = 1 + cycle * 0.45;
+        return { normal: Math.round(base.normal * growth), boss: Math.round(base.boss * growth + cycle * 2),
+            master: base.master + cycle, name: GAME_CONFIG.flowBalance.waveNames[index] };
+    }
+    return GAME_CONFIG.waves[gameState.level] ?? (gameState.gameMode === 'endless'
+        ? { normal: gameState.level * 5, boss: 20 + (gameState.level - 10) * 5 } : null);
+}
+
+function getWaveSpawnInterval() {
+    const index = (gameState.level - 1) % 10;
+    const cycle = Math.floor((gameState.level - 1) / 10);
+    return Math.max(300 / (GAME_CONFIG.rows / 5), GAME_CONFIG.flowBalance.waveIntervals[index] / getWaveEnemyMultiplier() / (1 + cycle * 0.08));
 }
 
 function spawnEnemy(row, type) {
     if (gameState.gamePaused || gameState.gameEnded || !gameState.isInvasionActive ||
         !Number.isInteger(row) || row < 0 || row >= GAME_CONFIG.rows || !ENEMY_TYPES.includes(type)) return;
-    const baseHp = GAME_CONFIG.hpValues[type === 'normal' ? 'worm' : 'worm_boss'];
-    const healthMultiplier = gameState.gameMode === 'endless' ? 1 + (gameState.level - 1) * 0.05 : 1;
-    const hp = (type === 'master' ? baseHp * GAME_CONFIG.bossMasterMultiplier : baseHp) * healthMultiplier;
+    let baseHp = balanceValue('hpValues')[type === 'normal' ? 'worm' : 'worm_boss'];
+    if (gameState.balanceVersion >= 3 && gameState.level <= 4) {
+        baseHp = type === 'normal' ? (gameState.level <= 2 ? GAME_CONFIG.flowBalance.earlyEnemyHp : GAME_CONFIG.flowBalance.learningEnemyHp)
+            : GAME_CONFIG.flowBalance.learningBossHp;
+    }
+    const healthMultiplier = gameState.gameMode === 'endless'
+        ? gameState.balanceVersion >= 3 ? 1 + Math.max(0, gameState.level - 10) * GAME_CONFIG.flowBalance.endlessHpPerRound : 1 + (gameState.level - 1) * 0.05 : 1;
+    const hp = (type === 'master' ? baseHp * (gameState.balanceVersion >= 3 ? GAME_CONFIG.flowBalance.masterHpMultiplier : GAME_CONFIG.bossMasterMultiplier) : baseHp) * healthMultiplier;
     gameState.activeEnemies.push({
         id: ++nextEntityId, hp, maxHp: hp, offsetX: 0, row, currentCol: GAME_CONFIG.columns - 1,
         attackTimer: null, type
     });
+    if (gameState.balanceVersion >= 3) {
+        const enemy = gameState.activeEnemies.at(-1);
+        const pools = type === 'boss' ? [1, 2, 4, 3, 0] : [0, 1, 4, 2, 3, 5];
+        const unlocked = Math.max(1, Math.min(pools.length, gameState.level - 1));
+        enemy.skinIndex = pools[getEnemySkinIndex(enemy) % unlocked];
+    }
 }
 
 function damageEnemy(enemy, amount) {
@@ -95,7 +125,7 @@ function fireCannon(tile) {
     gameState.activeProjectiles.push({
         id: ++nextEntityId, column: tile.column, xOffset: 0, row: tile.row,
         originX: muzzle.x, originY: muzzle.y, diameter: muzzle.diameter,
-        damage: GAME_CONFIG.cannonDamagePerLevel[level - 1]
+        damage: balanceValue('cannonDamagePerLevel')[level - 1]
     });
 }
 
@@ -195,9 +225,11 @@ function attackTile(enemyId, tileId, timerId, now) {
     if (element === 'shadow') multiplier = 1.25;
     if (['earth', 'forest'].includes(element) && object.type === 'stoneWall') multiplier = 1.5;
     if (element === 'poison' && ['cannon', 'quarry'].includes(object.type)) multiplier = 1.5;
-    if (['ice', 'electric'].includes(element) && object.type === 'cannon') {
+    if (['ice', 'electric'].includes(element) && object.type === 'cannon' &&
+        (gameState.balanceVersion < 3 || now >= (object.effectResistUntil ?? 0))) {
         object.disabledUntil = Math.max(object.disabledUntil ?? 0, now + (element === 'ice' ? 2000 : 1000));
         object.disabledEffect = element;
+        if (gameState.balanceVersion >= 3) object.effectResistUntil = now + GAME_CONFIG.flowBalance.statusEffectRecoveryMs;
     }
     object.hp -= (enemy.type === 'master' ? baseDamage * GAME_CONFIG.bossMasterMultiplier : baseDamage) * multiplier;
     object.lastEnemyEffect = element;
@@ -223,12 +255,20 @@ function updateGameLoop(delta, now = getGameTime()) {
         }
 
         const baseSpeed = enemy.type === 'normal' ? GAME_CONFIG.enemySpeed : GAME_CONFIG.bossSpeed;
-        const speed = baseSpeed * speedMultiplier * (gameState.balanceVersion >= 2 ? getMapDefinition().combatSpeedMultiplier : 1);
+        const speed = baseSpeed * speedMultiplier * (gameState.balanceVersion >= 3 ? GAME_CONFIG.columns / 10 : gameState.balanceVersion >= 2 ? getMapDefinition().combatSpeedMultiplier : 1);
         enemy.offsetX += speed * delta * 60;
         const newCol = columns - 1 - Math.floor((enemy.offsetX + contact) / width);
         if (newCol < 0) {
-            gameOver();
-            return;
+            if (gameState.balanceVersion < 3) { gameOver(); return; }
+            cancelGameTask(enemy.attackTimer);
+            gameState.breaches++;
+            gameState.farmHealth--;
+            // Przebicie zużywa punkt ochrony, bez przyznania punktów za zabicie.
+            gameState.activeEnemies = gameState.activeEnemies.filter(candidate => candidate !== enemy);
+            gameState.enemiesDefeated++;
+            if (gameState.farmHealth <= 0) { gameOver(); return; }
+            if (gameState.enemiesDefeated >= gameState.totalEnemiesInWave && !gameState.activeEnemies.length) handleLevelComplete();
+            continue;
         }
         for (let col = enemy.currentCol; col >= newCol; col--) {
             const tile = gameState.tiles[rowStart + col];
@@ -253,6 +293,6 @@ function handleLevelComplete() {
     else {
         gameState.level++;
         unlockLawnmower();
-        gameState.prepTime = GAME_CONFIG.preparationSeconds;
+        gameState.prepTime = getPreparationSeconds();
     }
 }

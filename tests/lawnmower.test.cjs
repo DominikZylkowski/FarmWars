@@ -67,7 +67,7 @@ test('ręczne zebranie nasion dodaje ten sam bufor powiadomień co kamień', () 
 
 test('serwer odtwarza pełną legalną partię z ulepszeniami kosiarki', async () => {
     const { replayResult, rulesVersion } = await import('../server/engine.mjs');
-    const fixture = simulateBalance(1, { captureReplay: true, lawnmowerUpgrades: true });
+    const fixture = simulateBalance(1, { strategy:'mixed', captureReplay: true, lawnmowerUpgrades: true });
     assert.ok(fixture.replay.events.some(e => e.type === 'upgradeLawnmower'));
     const summary = replayResult({ seed: 1, initial_speed: 1, client_run_id: 'mower-replay', map_id: 'normal',
         rules_version: rulesVersion, created_at: new Date(Date.now() - 86400000) }, fixture.replay);

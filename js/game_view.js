@@ -4,7 +4,9 @@ let renderedHud = '';
 const tileViews = [];
 const tileIds = new WeakMap();
 const enemyViews = new Map();
+const enemyDepths = new WeakMap();
 let enemyLayer = null;
+let heldEnemyId = null;
 const projectileViews = new Map();
 const projectileOrigins = new Map();
 let entitySyncGeneration = 0;
@@ -14,7 +16,6 @@ let projectileLayoutKey = '';
 const destructibleItems = new Set(['woodFence', 'stoneWall', 'tree', 'cannon', 'quarry']);
 const pendingMoleCollections = [];
 const moleCollectionViews = [];
-
 // Efekt należy wyłącznie do widoku. Serwer nadal wykonuje niezmieniony zbiór.
 const collectMoleResourceModel = collectWithLawnmower;
 collectWithLawnmower = function () {
@@ -96,13 +97,19 @@ function scheduleGameFrame() {
         gameFrameId = null;
         if (gameState.gamePaused || gameState.gameEnded || document.hidden) return;
         advanceGameTo(performance.now());
-        renderGameState();
+        let heldAttackRendered = false;
+        if (heldEnemyId !== null) {
+            if (!findEnemyById(heldEnemyId)) heldEnemyId = null;
+            else if (getGameTime() >= gameState.nextPlayerHitAt) heldAttackRendered = handlePlayerAction({type:'hit',enemyId:heldEnemyId});
+        }
+        if (!heldAttackRendered) renderGameState();
         if (!gameState.gameEnded && performance.now() >= nextLocalSaveAt) saveLocalGame();
         scheduleGameFrame();
     });
 }
 
 function stopGameFrame() {
+    heldEnemyId = null;
     if (gameFrameId !== null) cancelAnimationFrame(gameFrameId);
     gameFrameId = null;
 }
@@ -122,6 +129,7 @@ function captureBoardGeometry() {
 }
 
 function renderBoard() {
+    heldEnemyId = null;
     clearMoleCollections();
     const grid = document.getElementById('gameGrid');
     if (!grid) return;
@@ -325,14 +333,19 @@ function createEnemyView(enemy) {
         if (event.button !== 0 || event.isPrimary === false) return;
         event.preventDefault();
         element.classList.add('used_boardCursor');
+        if (gameState.balanceVersion >= 3 && !gameState.gamePaused && !gameState.gameEnded) {
+            heldEnemyId = enemy.id;
+            if (event.isTrusted) element.setPointerCapture?.(event.pointerId);
+        }
         handlePlayerAction({ type: 'hit', enemyId: enemy.id });
     });
     element.addEventListener('pointerup', event => {
         event.stopPropagation();
         element.classList.remove('used_boardCursor');
+        heldEnemyId = null;
     });
-    element.addEventListener('pointerleave', () => element.classList.remove('used_boardCursor'));
-    element.addEventListener('pointercancel', () => element.classList.remove('used_boardCursor'));
+    element.addEventListener('pointerleave', () => { element.classList.remove('used_boardCursor'); heldEnemyId = null; });
+    element.addEventListener('pointercancel', () => { element.classList.remove('used_boardCursor'); heldEnemyId = null; });
     element.addEventListener('click', event => {
         event.stopPropagation();
         // Kliknięcie klawiaturą lub przez technologię asystującą. Mysz i dotyk
@@ -377,6 +390,12 @@ function renderGameState() {
     // Cała geometria jest odczytana przed pierwszym zapisem stylów tej klatki.
     for (const tile of gameState.tiles) renderTile(tile);
     syncEntities(enemyViews, gameState.activeEnemies, createEnemyView, (element, enemy) => {
+        // W zwartej grupie przedni wróg pozostaje dostępny pod myszą/dotykiem.
+        const depth = Math.floor(enemy.offsetX / 10);
+        if (enemyDepths.get(element) !== depth) {
+            enemyDepths.set(element, depth);
+            element.style.zIndex = String(1000 + depth);
+        }
         const size = `${COLLISION_GEOMETRY[enemy.type] * scale}px`;
         const effect = ENEMY_EFFECT_LABELS[getEnemyElement(enemy)];
         if (element.title !== effect) element.title = effect;
@@ -417,7 +436,7 @@ function renderGameState() {
             element.style.transform = `translate(-50%, -50%) ${activeMapId === 'normal' ? '' : `translateX(${projectile.xOffset * scale}px) `}rotate(${projectile.xOffset * 2}deg)`;
         });
     }
-    const hud = [gameState.level, gameState.prepTime, gameState.isInvasionActive, gameState.enemiesDefeated,
+    const hud = [gameState.level, gameState.prepTime, gameState.isInvasionActive, gameState.enemiesDefeated, gameState.farmHealth,
         gameState.totalEnemiesInWave, gameState.seedCount, gameState.stoneCount, gameState.woodCount,
         gameState.gameSpeed, scoreState.totalScore].join(',');
     if (hud !== renderedHud) {

@@ -83,14 +83,14 @@ function validateScoreSummary(summary) {
     const rules = GAME_CONFIG.scoring;
     const countMaps = { items: summary.itemsByType, enemies: summary.enemiesByType, resources: summary.resourcesByType };
     const expected = { time: 0, items: 0, enemies: 0, resources: 0 };
-    if (![1, 2, 3, 4].includes(summary.schemaVersion) || summary.rulesetId !== GAME_CONFIG.rulesetId ||
+    if (![1, 2, 3, 4, 5].includes(summary.schemaVersion) || summary.rulesetId !== GAME_CONFIG.rulesetId ||
         !Number.isFinite(summary.activeTimeSeconds) || summary.activeTimeSeconds < 0 ||
         summary.activeTimeSeconds > Number.MAX_SAFE_INTEGER / 1000 || !isRecord(summary.points)) {
         throw new Error('Nieprawidłowe statystyki wyniku.');
     }
     const speedStatistics = summary.schemaVersion >= 2 ? validateSpeedStatistics(summary) : {};
     const scoringTime = summary.schemaVersion >= 3 ? speedStatistics.simulationTimeSeconds : summary.activeTimeSeconds;
-    expected.time = Math.floor(scoringTime) * rules.pointsPerSecond;
+    expected.time = Math.floor(summary.schemaVersion >= 5 ? Math.min(scoringTime, GAME_CONFIG.flowBalance.idleScoreAllowance + summary.enemiesDefeated * GAME_CONFIG.flowBalance.timeCreditPerKill) : scoringTime) * rules.pointsPerSecond;
     for (const [category, counts] of Object.entries(countMaps)) {
         if (!isRecord(counts)) throw new Error('Nieprawidłowe statystyki wyniku.');
         for (const [type, count] of Object.entries(counts)) {
@@ -102,16 +102,18 @@ function validateScoreSummary(summary) {
             throw new Error('Niespójne liczniki wyniku.');
         }
     }
-    if (summary.schemaVersion === 4) {
+    if (summary.schemaVersion === 4 || (summary.schemaVersion >= 5 && summary.remainingResources !== undefined)) {
         if (!isRecord(summary.remainingResources) || Object.keys(summary.remainingResources).length !== 3 ||
             !['seeds', 'wood', 'stone'].every(type => Object.hasOwn(summary.remainingResources, type) && isCount(summary.remainingResources[type]))) {
             throw new Error('Nieprawidłowy bonus za pozostałe surowce.');
         }
-        expected.remaining = calculateRemainingResourceBonus(summary.remainingResources);
+        expected.remaining = calculateRemainingResourceBonus(summary.remainingResources,
+            summary.schemaVersion >= 5 ? map.rows * map.columns * GAME_CONFIG.flowBalance.reserveCreditPerTile + summary.enemiesDefeated * GAME_CONFIG.flowBalance.reserveCreditPerKill : Infinity);
     }
     if (Object.hasOwn(summary.points, 'secret')) {
-        if (summary.points.secret !== 2500) throw new Error('Nieprawidłowy bonus za sekret.');
-        expected.secret = 2500;
+        const secret = summary.schemaVersion >= 5 ? GAME_CONFIG.flowBalance.secretBonus : 2500;
+        if (summary.points.secret !== secret) throw new Error('Nieprawidłowy bonus za sekret.');
+        expected.secret = secret;
     }
     if (Object.keys(summary.points).length !== Object.keys(expected).length || Object.entries(expected).some(([category, points]) =>
         !Object.hasOwn(summary.points, category) || !isCount(points) || summary.points[category] !== points) || !isCount(summary.totalScore) ||
@@ -124,7 +126,7 @@ function validateScoreSummary(summary) {
         mapId: map.id, mapRows: map.rows, mapColumns: map.columns,
         gameMode: summary.gameMode ?? 'standard',
         ...(isCount(summary.reachedLevel) ? { reachedLevel: summary.reachedLevel } : {}),
-        ...(summary.schemaVersion === 4 ? { remainingResources: { ...summary.remainingResources } } : {}),
+        ...((summary.schemaVersion === 4 || summary.remainingResources) ? { remainingResources: { ...summary.remainingResources } } : {}),
         runId: summary.runId, finishedAt: summary.finishedAt, totalScore: summary.totalScore,
         activeTimeSeconds: summary.activeTimeSeconds, itemsCrafted: summary.itemsCrafted,
         enemiesDefeated: summary.enemiesDefeated, resourcesCollected: summary.resourcesCollected,
@@ -207,12 +209,15 @@ const rankingRepository = {
         });
     },
 
-    async getLeaderboard(mapId = activeMapId, gameMode = gameState.gameMode) {
+    async getLeaderboard(mapId = activeMapId, gameMode = gameState.gameMode, balance = typeof gameState === 'undefined' || gameState.balanceVersion >= 3 ? 'current' : 'legacy') {
         getMapDefinition(mapId);
+        if (!['current', 'legacy', 'all'].includes(balance)) throw new Error('Nieznana wersja rankingu.');
         const best = new Map();
         for (const result of await (onlineRanking ? onlineRanking.getLeaderboard(mapId) : this.getHistory())) {
             if ((result.mapId ?? 'normal') !== mapId) continue;
             if ((result.gameMode ?? 'standard') !== gameMode) continue;
+            if (balance === 'current' && (result.schemaVersion ?? 1) < 5) continue;
+            if (balance === 'legacy' && (result.schemaVersion ?? 1) >= 5) continue;
             const key = result.playerId;
             const previous = best.get(key);
             if (!previous || result.totalScore > previous.totalScore) best.set(key, result);

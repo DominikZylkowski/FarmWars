@@ -62,7 +62,7 @@ test('ranking online pobiera wspólne wyniki i odświeża je przy ponownym otwar
         assert.equal(action, 'leaderboard');
         assert.equal(url.searchParams.get('mapId'), 'normal');
         return { ok: true, json: async () => ({ results: [
-            { playerId: 'other-computer', nickname: 'Gracz', totalScore: 123, mapId: 'normal', gameMode: 'standard' }
+            { schemaVersion:5,playerId: 'other-computer', nickname: 'Gracz', totalScore: 123, mapId: 'normal', gameMode: 'standard' }
         ], nextOffset: null }) };
     });
     for (let i = 0; i < 2; i++) {

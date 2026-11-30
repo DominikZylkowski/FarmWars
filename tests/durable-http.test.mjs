@@ -109,7 +109,7 @@ test('workerd: prawdziwy DO, Hyperdrive lokalnie, wygrana, oszustwa, współbie�
         // Rejestr prawdziwego klienta: pauza, zmiana szybkości i reload.
         const pausedRun = (await call('start', { clientRunId: 'pause-reload', gameSpeed: 3 }, a)).body;
         await db.query("UPDATE game_runs SET seed=42,created_at=CURRENT_TIMESTAMP-INTERVAL '1 day' WHERE id=$1", [pausedRun.runId]);
-        const browser = { baseGameSpeed: 1.1, location: new URL('https://game.test/'),
+        const browser = { balanceVersion:3, baseGameSpeed: 1.1, location: new URL('https://game.test/'),
             fetch: async url => ({ ok: true, json: async () => url.searchParams.get('action') === 'session'
                 ? { csrf: 'token' } : { ...pausedRun, seed: 42, gameSpeed: 3 } }) };
         const game = createGame({ gameSpeed: '3' }, browser);

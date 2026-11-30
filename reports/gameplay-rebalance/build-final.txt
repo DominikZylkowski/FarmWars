@@ -1,0 +1,12 @@
+
+> build
+> npm run build:engine && node build-static.cjs && sass --no-source-map styles/scss/main.scss dist/styles/css/main.css
+
+
+> build:engine
+> node scripts/build-engine.mjs
+
+
+> sass-compile
+> sass styles/scss:styles/css
+

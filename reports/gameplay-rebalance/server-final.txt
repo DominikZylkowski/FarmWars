@@ -1,0 +1,37 @@
+✖ D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 100 wariantów mapa/prędkość/tryb, wygrana, wyścigi i restart (9221.4425ms)
+FarmWars API: błąd usługi UNKNOWN
+✔ workerd: prawdziwy DO, Hyperdrive lokalnie, wygrana, oszustwa, współbieżność i restart (11559.0543ms)
+✔ serwer używa aktualnej gospodarki, szybkości, budynków i Masterów (13.9996ms)
+✔ pełna legalna strategia wygrywa 10 fal i jest odtwarzana z identycznym wynikiem (818.6717ms)
+✔ fałszywy wynik, nielegalne akcje i przyspieszenie czasu nie przechodzą weryfikacji (83.1691ms)
+✔ prawdziwy rejestr przeglądarki przechodzi replay po pauzie, zmianie szybkości i przeładowaniu (452.0505ms)
+FarmWars API: błąd usługi UNKNOWN
+✔ PostgreSQL i HTTP: sesje, CSRF, replay, retry, historia, izolacja i awaria (2895.6686ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12712.511
+
+✖ failing tests:
+
+test at tests\d1-http.test.mjs:14:1
+✖ D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 100 wariantów mapa/prędkość/tryb, wygrana, wyścigi i restart (9221.4425ms)
+  AssertionError [ERR_ASSERTION]: {"status":422,"body":{"error":"Nie udało się zweryfikować przebiegu partii.","code":"INVALID_REPLAY"}}
+  
+  422 !== 200
+  
+      at TestContext.<anonymous> (file:///C:/Users/zylko/Desktop/Gra%20w%20HTML/tests/d1-http.test.mjs:107:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 422,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

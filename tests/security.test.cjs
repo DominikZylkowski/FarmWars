@@ -18,7 +18,7 @@ function repository(storage = new Map(), locks) {
         vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', file), 'utf8'), context);
     }
     const run = code => vm.runInContext(code, context);
-    run(`startScore(); finishScore('lost');`);
+    run(`Object.assign(gameState,createGameState(2));startScore(); finishScore('lost');`);
     return { run, context, storage };
 }
 

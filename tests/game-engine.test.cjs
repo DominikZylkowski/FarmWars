@@ -13,6 +13,8 @@ function engine() {
     const context = vm.createContext({});
     const run = code => vm.runInContext(code, context);
     for (const script of scripts) run(script);
+    run(`const initializeLegacyModel = initializeGameModel;
+        initializeGameModel = (seed, epoch, preferences = {}) => initializeLegacyModel(seed, epoch, {balanceVersion:2,...preferences});`);
     run('GAME_CONFIG.baseGameSpeed = 1; resetScore();');
     return {
         run,
@@ -21,7 +23,7 @@ function engine() {
     };
 }
 
-const start = `initializeGameModel(123456, 1700000000000);
+const start = `initializeGameModel(123456, 1700000000000, {balanceVersion:2});
     gameState.gameStarted = true; startScore('replay-test'); setSimulationPaused(false, 0);`;
 
 test('wersja Netlify nie rezerwuje pustego pasa na żadnym urządzeniu', () => {

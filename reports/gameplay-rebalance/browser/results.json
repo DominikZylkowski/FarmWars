@@ -1,0 +1,50 @@
+[
+  {
+    "mobile": false,
+    "mode": "standard",
+    "wave": 3,
+    "seeds": 0,
+    "stone": 113,
+    "wood": 78,
+    "health": 3,
+    "clicks": 25,
+    "heldAttackTested": true,
+    "consoleErrors": []
+  },
+  {
+    "mobile": false,
+    "mode": "endless",
+    "wave": 3,
+    "seeds": 0,
+    "stone": 113,
+    "wood": 78,
+    "health": 3,
+    "clicks": 25,
+    "heldAttackTested": true,
+    "consoleErrors": []
+  },
+  {
+    "mobile": true,
+    "mode": "standard",
+    "wave": 3,
+    "seeds": 7,
+    "stone": 120,
+    "wood": 76,
+    "health": 3,
+    "clicks": 26,
+    "heldAttackTested": false,
+    "consoleErrors": []
+  },
+  {
+    "mobile": true,
+    "mode": "endless",
+    "wave": 3,
+    "seeds": 15,
+    "stone": 118,
+    "wood": 76,
+    "health": 3,
+    "clicks": 26,
+    "heldAttackTested": false,
+    "consoleErrors": []
+  }
+]

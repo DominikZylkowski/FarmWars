@@ -1,0 +1,17 @@
+[{"adapter":"PostgreSQL/PGlite","speed":1,"activeHours":4.008224747474747,"simulationHours":4.409047222222222,"actions":43663,"rawBytes":1953200,"packedBytes":796818,"chunks":53,"maxRequestWallMs":400.48229999999967,"totalWallMs":13531.5007,"score":750714,"wave":44,"restart":"passed","isolation":"passed","idempotency":"passed"},{"adapter":"PostgreSQL/PGlite","speed":3,"activeHours":1.3360749158249157,"simulationHours":4.409047222222222,"actions":43663,"rawBytes":2248635,"packedBytes":1092253,"chunks":18,"maxRequestWallMs":866.7602000000006,"totalWallMs":11836.4616,"score":750714,"wave":44,"restart":"passed","isolation":"passed","idempotency":"passed"},{"adapter":"workerd/D1/SQLite DO","speed":1,"activeHours":4.008224747474747,"simulationHours":4.409047222222222,"actions":43663,"rawBytes":1953200,"packedBytes":796818,"chunks":53,"maxRequestWallMs":522.7927000000054,"totalWallMs":15085.161300000003,"score":750714,"wave":44,"restart":"passed","isolation":"passed","idempotency":"passed"},{"adapter":"workerd/D1/SQLite DO","speed":3,"activeHours":1.3360749158249157,"simulationHours":4.409047222222222,"actions":43663,"rawBytes":2248635,"packedBytes":1092253,"chunks":18,"maxRequestWallMs":1071.1880999999994,"totalWallMs":13718.373400000004,"score":750714,"wave":44,"restart":"passed","isolation":"passed","idempotency":"passed"}]
+✔ ponad 4 h / 43 tys. legalnych akcji: Netlify/PostgreSQL i workerd/D1/SQLite DO, restart i zapis (56794.4863ms)
+✔ adapter HTTP rejestruje partię raz i odczytuje wszystkie strony prywatnej historii (4.015ms)
+✔ adapter ponawia połączenie po awarii i pomija API w trybie lokalnym (3.5424ms)
+✔ ranking online pobiera wspólne wyniki i odświeża je przy ponownym otwarciu (1.8249ms)
+✔ stare linki mode=local przez HTTP nadal korzystają z serwera (2.2271ms)
+✔ nieaktualny token sesji jest odświeżany i zapis startu jest ponawiany raz (1.7149ms)
+✔ wynik odzyskuje partię po zmianie cookie również w trakcie etapowej weryfikacji (3.017ms)
+✔ ranking odnawia wygasłą sesję również podczas odczytu (1.6156ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57588.2408

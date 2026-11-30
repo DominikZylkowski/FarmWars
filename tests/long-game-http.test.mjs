@@ -8,6 +8,7 @@ import { Miniflare, Log, LogLevel, convertV4MiniflareOptions } from 'miniflare';
 import { PGlite } from '@electric-sql/pglite';
 import { createHandler } from '../server/api.mjs';
 import codec from '../js/replay_codec.js';
+import { endlessRulesVersion as fixtureRulesVersion } from '../server/legacy/four-hour-rules.mjs';
 const fixture = JSON.parse(gunzipSync(readFileSync('tests/fixtures/four-hour-endless.json.gz')));
 
 async function exercise(dispatch, query, restart, name, speed = 1) {
@@ -24,7 +25,8 @@ async function exercise(dispatch, query, restart, name, speed = 1) {
     const start = await call('start', { clientRunId: `four-hours-${speed}`, mapId: 'gigantic', gameMode: 'endless', gameSpeed: speed });
     assert.equal(start.status, 200);
     const id = start.body.runId;
-    await query('UPDATE game_runs SET seed=1,created_at=$1 WHERE id=$2', [new Date(Date.now() - 86400000), id]);
+    // Fixture jest zapisem historycznej partii, nie rozgrywką według nowych reguł.
+    await query('UPDATE game_runs SET seed=1,created_at=$1,rules_version=$3 WHERE id=$2', [new Date(Date.now() - 86400000), id, fixtureRulesVersion]);
     const replay = speed === 1 ? fixture.replay : { events: fixture.replay.events.map(e => ({ ...e, at: e.at / speed })), endMs: fixture.replay.endMs / speed };
     const input = { runId: id, nickname: 'Four hours QA', replay: codec.pack(replay), summary: { totalScore: 999999999 } };
     const bytes = Buffer.byteLength(JSON.stringify(input));

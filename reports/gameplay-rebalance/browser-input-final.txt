@@ -1,0 +1,9 @@
+OK mysz: normal, normal, 9 punktów trafienia
+OK mysz: normal, boss, 9 punktów trafienia
+OK mysz: normal, master, 9 punktów trafienia
+OK mysz: gigantic, normal, 9 punktów trafienia
+OK mysz: gigantic, boss, 9 punktów trafienia
+OK mysz: gigantic, master, 9 punktów trafienia
+OK dotyk: normal, normal, 9 punktów trafienia
+OK dotyk: normal, boss, 9 punktów trafienia
+OK dotyk: normal, master, 9 punktów trafienia

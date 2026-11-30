@@ -1,0 +1,10 @@
+normal 1x: 143.2 FPS / 88.1 low
+normal 3x: 138.4 FPS / 28.0 low
+large 1x: 133.9 FPS / 71.4 low
+large 3x: 135.6 FPS / 59.1 low
+veryLarge 1x: 75.5 FPS / 32.0 low
+veryLarge 3x: 124.7 FPS / 59.0 low
+huge 1x: 86.1 FPS / 34.2 low
+huge 3x: 109.2 FPS / 34.5 low
+gigantic 1x: 67.3 FPS / 28.8 low
+gigantic 3x: 85.1 FPS / 30.0 low

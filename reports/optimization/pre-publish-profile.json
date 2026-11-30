@@ -1,0 +1,1624 @@
+{
+  "label": "pre-publish-profile",
+  "scene": "gameplay",
+  "balanceVersion": 3,
+  "measuredAt": "2026-11-30T18:54:02.393Z",
+  "rulesVersion": "7f0bff616c9172412d2ee564771fa1dc4910fe904280e596a41e4a7b17bea84c",
+  "rows": [
+    {
+      "mapId": "normal",
+      "speed": 1,
+      "fps": 138,
+      "low1": 66.92160611854604,
+      "frameMs": {
+        "mean": 7.246376811594203,
+        "p99": 13.900000000000546
+      },
+      "maxFrameMs": 20.800000000000182,
+      "renderMs": {
+        "mean": 1.7298118668404852,
+        "p99": 3.2000000001862645
+      },
+      "simulationMs": {
+        "mean": 0.04732272069626279,
+        "p99": 0.20000000018626451
+      },
+      "heapPeak": 3125527,
+      "projectilesPeak": 35,
+      "enemies": 48,
+      "buildings": 20,
+      "browserCpuMs": 7585.576000000002,
+      "workingSetBytes": 725721088,
+      "replayWallMs": 21.119699999999284,
+      "replayCpuMs": 32,
+      "trace": [
+        {
+          "name": "UpdateLayoutTree",
+          "count": 1235,
+          "totalMs": 1392.5800000000013,
+          "maxMs": 4.193
+        },
+        {
+          "name": "FireAnimationFrame",
+          "count": 1381,
+          "totalMs": 1336.7189999999996,
+          "maxMs": 6.007
+        },
+        {
+          "name": "v8.callFunction",
+          "count": 1481,
+          "totalMs": 1318.2650000000015,
+          "maxMs": 5.989
+        },
+        {
+          "name": "FunctionCall",
+          "count": 1481,
+          "totalMs": 1298.1200000000024,
+          "maxMs": 5.975
+        },
+        {
+          "name": "Layout",
+          "count": 1066,
+          "totalMs": 224.513,
+          "maxMs": 1.005
+        },
+        {
+          "name": "Layerize",
+          "count": 690,
+          "totalMs": 176.15000000000043,
+          "maxMs": 1.905
+        },
+        {
+          "name": "PrePaint",
+          "count": 690,
+          "totalMs": 153.47000000000006,
+          "maxMs": 1.331
+        },
+        {
+          "name": "V8.GC_MC_BACKGROUND_MARKING",
+          "count": 131,
+          "totalMs": 66.39600000000004,
+          "maxMs": 2.294
+        },
+        {
+          "name": "MajorGC",
+          "count": 11,
+          "totalMs": 34.116,
+          "maxMs": 4.989
+        },
+        {
+          "name": "V8.GCFinalizeMC",
+          "count": 11,
+          "totalMs": 32.048,
+          "maxMs": 4.763
+        },
+        {
+          "name": "V8.GC_MARK_COMPACTOR",
+          "count": 11,
+          "totalMs": 31.898000000000003,
+          "maxMs": 4.751
+        },
+        {
+          "name": "V8.GCIncrementalMarking",
+          "count": 191,
+          "totalMs": 18.753999999999994,
+          "maxMs": 0.665
+        },
+        {
+          "name": "Paint",
+          "count": 535,
+          "totalMs": 18.146000000000008,
+          "maxMs": 0.535
+        },
+        {
+          "name": "V8.GC_MC_INCREMENTAL",
+          "count": 191,
+          "totalMs": 18.138999999999992,
+          "maxMs": 0.664
+        },
+        {
+          "name": "V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING",
+          "count": 191,
+          "totalMs": 13.328999999999995,
+          "maxMs": 0.653
+        },
+        {
+          "name": "MinorGC",
+          "count": 21,
+          "totalMs": 10.320999999999998,
+          "maxMs": 0.677
+        },
+        {
+          "name": "V8.GCScavenger",
+          "count": 21,
+          "totalMs": 8.147,
+          "maxMs": 0.562
+        },
+        {
+          "name": "V8.GC_MC_BACKGROUND_SWEEPING",
+          "count": 50,
+          "totalMs": 7.811,
+          "maxMs": 0.464
+        },
+        {
+          "name": "V8.GC_HEAP_EMBEDDER_TRACING_EPILOGUE",
+          "count": 11,
+          "totalMs": 7.713,
+          "maxMs": 2.356
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE",
+          "count": 22,
+          "totalMs": 7.240999999999999,
+          "maxMs": 1.138
+        },
+        {
+          "name": "V8.GC_SCAVENGER",
+          "count": 21,
+          "totalMs": 6.171,
+          "maxMs": 0.461
+        },
+        {
+          "name": "V8.GC_MC_CLEAR",
+          "count": 11,
+          "totalMs": 6.117999999999999,
+          "maxMs": 0.996
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE",
+          "count": 21,
+          "totalMs": 5.875,
+          "maxMs": 0.449
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_JOIN_JOB",
+          "count": 11,
+          "totalMs": 5.823,
+          "maxMs": 0.951
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_UPDATE_POINTERS",
+          "count": 11,
+          "totalMs": 4.489999999999999,
+          "maxMs": 0.649
+        },
+        {
+          "name": "V8.GCIncrementalMarkingStart",
+          "count": 11,
+          "totalMs": 4.154,
+          "maxMs": 0.627
+        },
+        {
+          "name": "V8.GC_MC_INCREMENTAL_START",
+          "count": 11,
+          "totalMs": 3.853,
+          "maxMs": 0.581
+        },
+        {
+          "name": "V8.GC_MC_MARK",
+          "count": 11,
+          "totalMs": 3.3939999999999997,
+          "maxMs": 1.207
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+          "count": 21,
+          "totalMs": 3.3840000000000003,
+          "maxMs": 0.264
+        },
+        {
+          "name": "V8.GCHandleGCRequest",
+          "count": 1,
+          "totalMs": 3.036,
+          "maxMs": 3.036
+        },
+        {
+          "name": "V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL",
+          "count": 11,
+          "totalMs": 2.495,
+          "maxMs": 1.151
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_COPY",
+          "count": 11,
+          "totalMs": 2.2349999999999994,
+          "maxMs": 0.368
+        },
+        {
+          "name": "MarkCompactCollector::EvacuatePagesInParallel",
+          "count": 11,
+          "totalMs": 2.1640000000000006,
+          "maxMs": 0.364
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_UPDATE_POINTERS_TO_NEW_ROOTS",
+          "count": 11,
+          "totalMs": 2.1530000000000005,
+          "maxMs": 0.379
+        },
+        {
+          "name": "Evacuator::EvacuatePage",
+          "count": 36,
+          "totalMs": 1.741999999999999,
+          "maxMs": 0.199
+        },
+        {
+          "name": "V8.GCMarkTransitiveClosureFixpoint",
+          "count": 34,
+          "totalMs": 1.692,
+          "maxMs": 0.811
+        },
+        {
+          "name": "FullEvacuator::RawEvacuatePage",
+          "count": 36,
+          "totalMs": 1.670999999999999,
+          "maxMs": 0.196
+        },
+        {
+          "name": "V8.GC_MC_MARK_EMBEDDER_PROLOGUE",
+          "count": 22,
+          "totalMs": 1.619,
+          "maxMs": 0.245
+        },
+        {
+          "name": "V8.GC_MC_MARK_WEAK_CLOSURE_EPHEMERON_MARKING",
+          "count": 34,
+          "totalMs": 1.5989999999999998,
+          "maxMs": 0.804
+        },
+        {
+          "name": "V8.GCReachTransitiveClosureWithEmbedder",
+          "count": 34,
+          "totalMs": 1.5519999999999998,
+          "maxMs": 0.802
+        },
+        {
+          "name": "V8.GC_HEAP_ENSURE_SWEEPING_COMPLETED",
+          "count": 23,
+          "totalMs": 1.5329999999999995,
+          "maxMs": 0.147
+        },
+        {
+          "name": "V8.GC_HEAP_EXTERNAL_PROLOGUE",
+          "count": 32,
+          "totalMs": 1.4329999999999998,
+          "maxMs": 0.283
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_COPY_PARALLEL",
+          "count": 11,
+          "totalMs": 1.376,
+          "maxMs": 0.256
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_UPDATE_POINTERS_SLOTS_MAIN",
+          "count": 11,
+          "totalMs": 1.2409999999999999,
+          "maxMs": 0.225
+        },
+        {
+          "name": "EventDispatch",
+          "count": 100,
+          "totalMs": 1.2400000000000002,
+          "maxMs": 0.068
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_STRING_TABLE",
+          "count": 88,
+          "totalMs": 1.1960000000000002,
+          "maxMs": 0.052
+        },
+        {
+          "name": "LiveObjectVisitor::VisitMarkedObjectsNoFail",
+          "count": 22,
+          "totalMs": 1.1789999999999996,
+          "maxMs": 0.191
+        },
+        {
+          "name": "V8.GC_MC_INCREMENTAL_EXTERNAL_PROLOGUE",
+          "count": 11,
+          "totalMs": 1.112,
+          "maxMs": 0.265
+        },
+        {
+          "name": "ConcurrentMarking::RunMajor Finished",
+          "count": 127,
+          "totalMs": 1.1079999999999968,
+          "maxMs": 0.49
+        },
+        {
+          "name": "HitTest",
+          "count": 5,
+          "totalMs": 1.0879999999999999,
+          "maxMs": 0.244
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_EXTERNAL_STRING_TABLE",
+          "count": 11,
+          "totalMs": 0.961,
+          "maxMs": 0.141
+        },
+        {
+          "name": "V8.GC_MC_MARK_EMBEDDER_TRACING",
+          "count": 33,
+          "totalMs": 0.919,
+          "maxMs": 0.66
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_FINALIZE",
+          "count": 21,
+          "totalMs": 0.8340000000000001,
+          "maxMs": 0.073
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_UPDATE_POINTERS_POINTER_TABLES",
+          "count": 11,
+          "totalMs": 0.8330000000000001,
+          "maxMs": 0.12
+        },
+        {
+          "name": "V8.GC_MC_MARK_ROOTS",
+          "count": 33,
+          "totalMs": 0.7920000000000004,
+          "maxMs": 0.063
+        },
+        {
+          "name": "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL",
+          "count": 30,
+          "totalMs": 0.7060000000000004,
+          "maxMs": 0.056
+        },
+        {
+          "name": "V8.GC_HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES",
+          "count": 11,
+          "totalMs": 0.6420000000000001,
+          "maxMs": 0.155
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS",
+          "count": 21,
+          "totalMs": 0.5640000000000002,
+          "maxMs": 0.082
+        },
+        {
+          "name": "V8.GC_MC_SWEEP",
+          "count": 45,
+          "totalMs": 0.5190000000000001,
+          "maxMs": 0.056
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY",
+          "count": 21,
+          "totalMs": 0.5110000000000002,
+          "maxMs": 0.031
+        },
+        {
+          "name": "RememberedSetUpdatingItem::Process",
+          "count": 68,
+          "totalMs": 0.47900000000000015,
+          "maxMs": 0.118
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_UPDATE_POINTERS_PARALLEL",
+          "count": 11,
+          "totalMs": 0.4690000000000001,
+          "maxMs": 0.13
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_SWEEP_EXTERNAL_POINTER_TABLE",
+          "count": 11,
+          "totalMs": 0.46199999999999997,
+          "maxMs": 0.068
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_WEAK_GLOBAL_HANDLES",
+          "count": 11,
+          "totalMs": 0.437,
+          "maxMs": 0.061
+        },
+        {
+          "name": "V8.GC_MC_BACKGROUND_EVACUATE_COPY",
+          "count": 2,
+          "totalMs": 0.422,
+          "maxMs": 0.218
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_ROOTS",
+          "count": 21,
+          "totalMs": 0.41300000000000014,
+          "maxMs": 0.027
+        },
+        {
+          "name": "V8.GCPhantomHandleProcessingCallback",
+          "count": 11,
+          "totalMs": 0.40200000000000014,
+          "maxMs": 0.069
+        },
+        {
+          "name": "LiveObjectVisitor::VisitMarkedObjects",
+          "count": 14,
+          "totalMs": 0.397,
+          "maxMs": 0.151
+        },
+        {
+          "name": "V8.GC_HEAP_EXTERNAL_SECOND_PASS_CALLBACKS",
+          "count": 11,
+          "totalMs": 0.3430000000000001,
+          "maxMs": 0.062
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_WEAK_REFERENCES_TRIVIAL",
+          "count": 11,
+          "totalMs": 0.343,
+          "maxMs": 0.046
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_SWEEP_JS_DISPATCH_TABLE",
+          "count": 11,
+          "totalMs": 0.326,
+          "maxMs": 0.04
+        },
+        {
+          "name": "ParseHTML",
+          "count": 10,
+          "totalMs": 0.308,
+          "maxMs": 0.067
+        },
+        {
+          "name": "V8.GC_SCAVENGER_TRACED_HANDLES_RESET_PARALLEL",
+          "count": 21,
+          "totalMs": 0.2760000000000001,
+          "maxMs": 0.021
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_PARALLEL",
+          "count": 12,
+          "totalMs": 0.24900000000000003,
+          "maxMs": 0.046
+        },
+        {
+          "name": "V8.GC_SCAVENGER_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL",
+          "count": 21,
+          "totalMs": 0.24200000000000005,
+          "maxMs": 0.017
+        },
+        {
+          "name": "V8.GC_MC_FINISH",
+          "count": 11,
+          "totalMs": 0.21499999999999997,
+          "maxMs": 0.028
+        },
+        {
+          "name": "Sweeper::ConcurrentMajorSweeper Finished",
+          "count": 164,
+          "totalMs": 0.20800000000000016,
+          "maxMs": 0.005
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_SWEEP_TRUSTED_POINTER_TABLE",
+          "count": 11,
+          "totalMs": 0.174,
+          "maxMs": 0.035
+        },
+        {
+          "name": "V8.GC_MC_PROLOGUE",
+          "count": 11,
+          "totalMs": 0.16299999999999998,
+          "maxMs": 0.029
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_MAPS",
+          "count": 11,
+          "totalMs": 0.13399999999999998,
+          "maxMs": 0.016
+        },
+        {
+          "name": "V8.GC_MC_BACKGROUND_EVACUATE_UPDATE_POINTERS",
+          "count": 12,
+          "totalMs": 0.13000000000000003,
+          "maxMs": 0.041
+        },
+        {
+          "name": "V8.GC_HEAP_EPILOGUE",
+          "count": 32,
+          "totalMs": 0.12300000000000005,
+          "maxMs": 0.007
+        },
+        {
+          "name": "V8.GC_MC_SWEEP_START_JOBS",
+          "count": 11,
+          "totalMs": 0.11399999999999999,
+          "maxMs": 0.014
+        },
+        {
+          "name": "Major concurrent marking rescheduled",
+          "count": 59,
+          "totalMs": 0.09900000000000006,
+          "maxMs": 0.005
+        },
+        {
+          "name": "V8.GC_HEAP_EPILOGUE_SAFEPOINT",
+          "count": 32,
+          "totalMs": 0.09900000000000005,
+          "maxMs": 0.01
+        },
+        {
+          "name": "V8.GC_MC_COMPLETE_SWEEPING",
+          "count": 12,
+          "totalMs": 0.09900000000000003,
+          "maxMs": 0.013
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_EPILOGUE",
+          "count": 11,
+          "totalMs": 0.07900000000000001,
+          "maxMs": 0.048
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_WEAK_COLLECTIONS",
+          "count": 11,
+          "totalMs": 0.07700000000000001,
+          "maxMs": 0.01
+        },
+        {
+          "name": "V8.DeoptimizeCode",
+          "count": 3,
+          "totalMs": 0.077,
+          "maxMs": 0.032
+        },
+        {
+          "name": "V8.GC_MC_MARK_FULL_CLOSURE_SERIAL",
+          "count": 11,
+          "totalMs": 0.07500000000000001,
+          "maxMs": 0.01
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_WEAK_REFERENCES_NON_TRIVIAL",
+          "count": 11,
+          "totalMs": 0.07400000000000001,
+          "maxMs": 0.018
+        },
+        {
+          "name": "V8.GC_HEAP_EXTERNAL_EPILOGUE",
+          "count": 32,
+          "totalMs": 0.07300000000000002,
+          "maxMs": 0.007
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_PROLOGUE",
+          "count": 11,
+          "totalMs": 0.052000000000000005,
+          "maxMs": 0.007
+        },
+        {
+          "name": "ClearStringTableJob started",
+          "count": 48,
+          "totalMs": 0.05000000000000004,
+          "maxMs": 0.002
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES",
+          "count": 21,
+          "totalMs": 0.05000000000000002,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_TIME_TO_SAFEPOINT",
+          "count": 39,
+          "totalMs": 0.04800000000000003,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_UPDATE_POINTERS_WEAK",
+          "count": 11,
+          "totalMs": 0.048,
+          "maxMs": 0.009
+        },
+        {
+          "name": "V8.GC_SCAVENGER_FREE_REMEMBERED_SET",
+          "count": 20,
+          "totalMs": 0.04100000000000001,
+          "maxMs": 0.005
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_WEAK_LISTS",
+          "count": 11,
+          "totalMs": 0.03900000000000001,
+          "maxMs": 0.005
+        },
+        {
+          "name": "V8.GC_HEAP_PROLOGUE",
+          "count": 30,
+          "totalMs": 0.03800000000000002,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_HEAP_DUMP_STATISTICS",
+          "count": 28,
+          "totalMs": 0.03700000000000002,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_MC_MARK_FINISH_INCREMENTAL",
+          "count": 11,
+          "totalMs": 0.036000000000000004,
+          "maxMs": 0.005
+        },
+        {
+          "name": "V8.GC_MC_INCREMENTAL_EXTERNAL_EPILOGUE",
+          "count": 11,
+          "totalMs": 0.030000000000000002,
+          "maxMs": 0.005
+        },
+        {
+          "name": "V8.GC_MC_MARK_RETAIN_MAPS",
+          "count": 11,
+          "totalMs": 0.028999999999999998,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_FLUSHABLE_BYTECODE",
+          "count": 11,
+          "totalMs": 0.027000000000000007,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_HEAP_PROLOGUE_SAFEPOINT",
+          "count": 24,
+          "totalMs": 0.02600000000000001,
+          "maxMs": 0.002
+        },
+        {
+          "name": "PageEvacuationJob started",
+          "count": 10,
+          "totalMs": 0.026000000000000002,
+          "maxMs": 0.008
+        },
+        {
+          "name": "ClearWeaknessProcessor start",
+          "count": 21,
+          "totalMs": 0.025000000000000012,
+          "maxMs": 0.003
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_RESTORE_AND_QUARANTINE_PINNED",
+          "count": 19,
+          "totalMs": 0.024000000000000007,
+          "maxMs": 0.002
+        },
+        {
+          "name": "ComputeWeaknessProcessor start",
+          "count": 18,
+          "totalMs": 0.023000000000000007,
+          "maxMs": 0.003
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_JS_WEAK_REFERENCES",
+          "count": 11,
+          "totalMs": 0.022000000000000002,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_SCAVENGER_RESIZE_NEW_SPACE",
+          "count": 20,
+          "totalMs": 0.02100000000000001,
+          "maxMs": 0.002
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_SWEEP_WASM_CODE_POINTER_TABLE",
+          "count": 10,
+          "totalMs": 0.021000000000000005,
+          "maxMs": 0.008
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_WEAK_REFERENCES_TRUSTED",
+          "count": 11,
+          "totalMs": 0.021000000000000005,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_FLUSHED_JS_FUNCTIONS",
+          "count": 9,
+          "totalMs": 0.020000000000000004,
+          "maxMs": 0.006
+        },
+        {
+          "name": "V8.GC_MC_EPILOGUE",
+          "count": 10,
+          "totalMs": 0.020000000000000004,
+          "maxMs": 0.005
+        },
+        {
+          "name": "Parallel scavenge started",
+          "count": 17,
+          "totalMs": 0.01800000000000001,
+          "maxMs": 0.002
+        },
+        {
+          "name": "V8.GC_CONSERVATIVE_STACK_SCANNING",
+          "count": 11,
+          "totalMs": 0.018000000000000002,
+          "maxMs": 0.003
+        },
+        {
+          "name": "Major concurrent marking started",
+          "count": 11,
+          "totalMs": 0.016000000000000007,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_MC_SWEEP_NEW_LO",
+          "count": 11,
+          "totalMs": 0.016000000000000004,
+          "maxMs": 0.002
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_CLEAN_UP",
+          "count": 9,
+          "totalMs": 0.015000000000000003,
+          "maxMs": 0.003
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_REBALANCE",
+          "count": 11,
+          "totalMs": 0.015000000000000003,
+          "maxMs": 0.003
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_UPDATE_POINTERS_CLIENT_HEAPS",
+          "count": 10,
+          "totalMs": 0.014000000000000002,
+          "maxMs": 0.002
+        },
+        {
+          "name": "V8.GC_MC_MARK_CLIENT_HEAPS",
+          "count": 11,
+          "totalMs": 0.013000000000000005,
+          "maxMs": 0.002
+        },
+        {
+          "name": "PointersUpdatingJob started",
+          "count": 10,
+          "totalMs": 0.013000000000000001,
+          "maxMs": 0.002
+        },
+        {
+          "name": "ClearTrivialWeakRefJob started",
+          "count": 11,
+          "totalMs": 0.012000000000000004,
+          "maxMs": 0.002
+        },
+        {
+          "name": "ClearTrustedWeakRefJob started",
+          "count": 10,
+          "totalMs": 0.011000000000000003,
+          "maxMs": 0.002
+        },
+        {
+          "name": "ClearNonTrivialWeakRefs started",
+          "count": 8,
+          "totalMs": 0.009000000000000001,
+          "maxMs": 0.002
+        },
+        {
+          "name": "v8.newInstance",
+          "count": 1,
+          "totalMs": 0.009,
+          "maxMs": 0.009
+        }
+      ]
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 1,
+      "fps": 65.93143131143856,
+      "low1": 28.776978417266093,
+      "frameMs": {
+        "mean": 15.167272727272161,
+        "p99": 27.900000000000546
+      },
+      "maxFrameMs": 41.59999999999991,
+      "renderMs": {
+        "mean": 3.6864048338317934,
+        "p99": 7.7000000001862645
+      },
+      "simulationMs": {
+        "mean": 0.08368580059353768,
+        "p99": 0.2999999998137355
+      },
+      "heapPeak": 4470016,
+      "projectilesPeak": 190,
+      "enemies": 110,
+      "buildings": 40,
+      "browserCpuMs": 9938.321000000002,
+      "workingSetBytes": 862109696,
+      "replayWallMs": 38.29639999999927,
+      "replayCpuMs": 109,
+      "trace": [
+        {
+          "name": "UpdateLayoutTree",
+          "count": 661,
+          "totalMs": 1768.5819999999992,
+          "maxMs": 8.277
+        },
+        {
+          "name": "FireAnimationFrame",
+          "count": 660,
+          "totalMs": 1295.6879999999996,
+          "maxMs": 13.171
+        },
+        {
+          "name": "v8.callFunction",
+          "count": 860,
+          "totalMs": 1288.1660000000018,
+          "maxMs": 13.146
+        },
+        {
+          "name": "FunctionCall",
+          "count": 860,
+          "totalMs": 1278.6229999999982,
+          "maxMs": 13.131
+        },
+        {
+          "name": "Layerize",
+          "count": 331,
+          "totalMs": 342.8810000000001,
+          "maxMs": 2.713
+        },
+        {
+          "name": "PrePaint",
+          "count": 331,
+          "totalMs": 157.31300000000005,
+          "maxMs": 2.256
+        },
+        {
+          "name": "Layout",
+          "count": 228,
+          "totalMs": 152.66300000000004,
+          "maxMs": 2.022
+        },
+        {
+          "name": "V8.GC_MC_BACKGROUND_MARKING",
+          "count": 162,
+          "totalMs": 81.76699999999998,
+          "maxMs": 2.953
+        },
+        {
+          "name": "Paint",
+          "count": 1010,
+          "totalMs": 52.03100000000006,
+          "maxMs": 2.377
+        },
+        {
+          "name": "MajorGC",
+          "count": 12,
+          "totalMs": 43.589999999999996,
+          "maxMs": 5.463
+        },
+        {
+          "name": "V8.GCFinalizeMC",
+          "count": 12,
+          "totalMs": 41.624,
+          "maxMs": 5.259
+        },
+        {
+          "name": "V8.GC_MARK_COMPACTOR",
+          "count": 12,
+          "totalMs": 41.416,
+          "maxMs": 5.244
+        },
+        {
+          "name": "V8.GCIncrementalMarking",
+          "count": 295,
+          "totalMs": 29.768999999999977,
+          "maxMs": 0.938
+        },
+        {
+          "name": "V8.GC_MC_INCREMENTAL",
+          "count": 295,
+          "totalMs": 28.874000000000006,
+          "maxMs": 0.935
+        },
+        {
+          "name": "V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING",
+          "count": 295,
+          "totalMs": 20.247000000000003,
+          "maxMs": 0.687
+        },
+        {
+          "name": "V8.GCHandleGCRequest",
+          "count": 3,
+          "totalMs": 13.959999999999999,
+          "maxMs": 5.883
+        },
+        {
+          "name": "V8.GC_HEAP_EMBEDDER_TRACING_EPILOGUE",
+          "count": 12,
+          "totalMs": 9.977999999999998,
+          "maxMs": 2.546
+        },
+        {
+          "name": "MinorGC",
+          "count": 16,
+          "totalMs": 9.568,
+          "maxMs": 0.954
+        },
+        {
+          "name": "V8.GC_MC_MARK",
+          "count": 12,
+          "totalMs": 8.668999999999999,
+          "maxMs": 2.555
+        },
+        {
+          "name": "V8.GC_MC_BACKGROUND_SWEEPING",
+          "count": 64,
+          "totalMs": 7.829999999999997,
+          "maxMs": 0.275
+        },
+        {
+          "name": "V8.GCScavenger",
+          "count": 16,
+          "totalMs": 7.733,
+          "maxMs": 0.835
+        },
+        {
+          "name": "V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL",
+          "count": 12,
+          "totalMs": 7.106,
+          "maxMs": 2.445
+        },
+        {
+          "name": "V8.GC_MC_CLEAR",
+          "count": 12,
+          "totalMs": 6.815000000000001,
+          "maxMs": 0.97
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_JOIN_JOB",
+          "count": 12,
+          "totalMs": 6.494999999999999,
+          "maxMs": 0.935
+        },
+        {
+          "name": "V8.GCIncrementalMarkingStart",
+          "count": 12,
+          "totalMs": 6.181000000000001,
+          "maxMs": 1.096
+        },
+        {
+          "name": "V8.GC_MC_INCREMENTAL_START",
+          "count": 12,
+          "totalMs": 5.828,
+          "maxMs": 1.039
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE",
+          "count": 24,
+          "totalMs": 5.624999999999999,
+          "maxMs": 0.683
+        },
+        {
+          "name": "V8.GC_SCAVENGER",
+          "count": 16,
+          "totalMs": 5.542999999999998,
+          "maxMs": 0.586
+        },
+        {
+          "name": "V8.GCMarkTransitiveClosureFixpoint",
+          "count": 40,
+          "totalMs": 5.484999999999998,
+          "maxMs": 1.259
+        },
+        {
+          "name": "V8.GC_MC_MARK_WEAK_CLOSURE_EPHEMERON_MARKING",
+          "count": 40,
+          "totalMs": 5.275000000000001,
+          "maxMs": 1.253
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE",
+          "count": 16,
+          "totalMs": 5.271,
+          "maxMs": 0.567
+        },
+        {
+          "name": "V8.GCReachTransitiveClosureWithEmbedder",
+          "count": 40,
+          "totalMs": 5.211999999999997,
+          "maxMs": 1.25
+        },
+        {
+          "name": "V8.GC_MC_MARK_EMBEDDER_TRACING",
+          "count": 39,
+          "totalMs": 4.2719999999999985,
+          "maxMs": 1.171
+        },
+        {
+          "name": "V8.GC_HEAP_EXTERNAL_PROLOGUE",
+          "count": 28,
+          "totalMs": 3.9179999999999984,
+          "maxMs": 0.816
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_UPDATE_POINTERS",
+          "count": 12,
+          "totalMs": 3.351,
+          "maxMs": 0.318
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+          "count": 16,
+          "totalMs": 3.3319999999999994,
+          "maxMs": 0.336
+        },
+        {
+          "name": "HitTest",
+          "count": 5,
+          "totalMs": 3.089,
+          "maxMs": 0.794
+        },
+        {
+          "name": "V8.GC_MC_INCREMENTAL_EXTERNAL_PROLOGUE",
+          "count": 12,
+          "totalMs": 2.4650000000000003,
+          "maxMs": 0.723
+        },
+        {
+          "name": "V8.GC_MC_MARK_EMBEDDER_PROLOGUE",
+          "count": 24,
+          "totalMs": 2.185,
+          "maxMs": 0.242
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_COPY",
+          "count": 12,
+          "totalMs": 2.1069999999999998,
+          "maxMs": 0.368
+        },
+        {
+          "name": "MarkCompactCollector::EvacuatePagesInParallel",
+          "count": 12,
+          "totalMs": 2.073,
+          "maxMs": 0.363
+        },
+        {
+          "name": "EventDispatch",
+          "count": 200,
+          "totalMs": 1.981999999999997,
+          "maxMs": 0.068
+        },
+        {
+          "name": "V8.GC_HEAP_ENSURE_SWEEPING_COMPLETED",
+          "count": 23,
+          "totalMs": 1.774,
+          "maxMs": 0.22
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_UPDATE_POINTERS_TO_NEW_ROOTS",
+          "count": 12,
+          "totalMs": 1.7590000000000001,
+          "maxMs": 0.162
+        },
+        {
+          "name": "Evacuator::EvacuatePage",
+          "count": 44,
+          "totalMs": 1.7169999999999999,
+          "maxMs": 0.153
+        },
+        {
+          "name": "FullEvacuator::RawEvacuatePage",
+          "count": 44,
+          "totalMs": 1.655999999999999,
+          "maxMs": 0.151
+        },
+        {
+          "name": "LiveObjectVisitor::VisitMarkedObjectsNoFail",
+          "count": 38,
+          "totalMs": 1.3649999999999998,
+          "maxMs": 0.149
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_COPY_PARALLEL",
+          "count": 12,
+          "totalMs": 1.2449999999999999,
+          "maxMs": 0.262
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_STRING_TABLE",
+          "count": 96,
+          "totalMs": 1.22,
+          "maxMs": 0.029
+        },
+        {
+          "name": "V8.GC_MC_MARK_ROOTS",
+          "count": 36,
+          "totalMs": 0.9470000000000004,
+          "maxMs": 0.051
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_UPDATE_POINTERS_SLOTS_MAIN",
+          "count": 12,
+          "totalMs": 0.7850000000000001,
+          "maxMs": 0.084
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_UPDATE_POINTERS_POINTER_TABLES",
+          "count": 12,
+          "totalMs": 0.6630000000000001,
+          "maxMs": 0.069
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_SWEEP_EXTERNAL_POINTER_TABLE",
+          "count": 12,
+          "totalMs": 0.659,
+          "maxMs": 0.082
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_FINALIZE",
+          "count": 16,
+          "totalMs": 0.622,
+          "maxMs": 0.106
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_WEAK_GLOBAL_HANDLES",
+          "count": 12,
+          "totalMs": 0.6020000000000001,
+          "maxMs": 0.095
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_EXTERNAL_STRING_TABLE",
+          "count": 12,
+          "totalMs": 0.573,
+          "maxMs": 0.071
+        },
+        {
+          "name": "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL",
+          "count": 31,
+          "totalMs": 0.5390000000000001,
+          "maxMs": 0.054
+        },
+        {
+          "name": "V8.GC_MC_BACKGROUND_EVACUATE_COPY",
+          "count": 4,
+          "totalMs": 0.5389999999999999,
+          "maxMs": 0.18
+        },
+        {
+          "name": "V8.GC_MC_SWEEP",
+          "count": 47,
+          "totalMs": 0.4450000000000001,
+          "maxMs": 0.066
+        },
+        {
+          "name": "ConcurrentMarking::RunMajor Finished",
+          "count": 158,
+          "totalMs": 0.44300000000000034,
+          "maxMs": 0.009
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_SWEEP_JS_DISPATCH_TABLE",
+          "count": 12,
+          "totalMs": 0.4370000000000001,
+          "maxMs": 0.096
+        },
+        {
+          "name": "ParseHTML",
+          "count": 10,
+          "totalMs": 0.42699999999999994,
+          "maxMs": 0.118
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_WEAK_REFERENCES_TRIVIAL",
+          "count": 12,
+          "totalMs": 0.42200000000000004,
+          "maxMs": 0.047
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY",
+          "count": 16,
+          "totalMs": 0.41400000000000015,
+          "maxMs": 0.052
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_ROOTS",
+          "count": 16,
+          "totalMs": 0.40400000000000014,
+          "maxMs": 0.05
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_PARALLEL",
+          "count": 16,
+          "totalMs": 0.3600000000000001,
+          "maxMs": 0.043
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS",
+          "count": 16,
+          "totalMs": 0.3540000000000001,
+          "maxMs": 0.043
+        },
+        {
+          "name": "V8.GC_MC_FINISH",
+          "count": 12,
+          "totalMs": 0.267,
+          "maxMs": 0.097
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_UPDATE_POINTERS_PARALLEL",
+          "count": 12,
+          "totalMs": 0.262,
+          "maxMs": 0.041
+        },
+        {
+          "name": "V8.GC_MC_PROLOGUE",
+          "count": 12,
+          "totalMs": 0.257,
+          "maxMs": 0.058
+        },
+        {
+          "name": "Sweeper::ConcurrentMajorSweeper Finished",
+          "count": 187,
+          "totalMs": 0.22200000000000017,
+          "maxMs": 0.005
+        },
+        {
+          "name": "RememberedSetUpdatingItem::Process",
+          "count": 70,
+          "totalMs": 0.2150000000000001,
+          "maxMs": 0.013
+        },
+        {
+          "name": "V8.GCPhantomHandleProcessingCallback",
+          "count": 12,
+          "totalMs": 0.19800000000000004,
+          "maxMs": 0.028
+        },
+        {
+          "name": "LiveObjectVisitor::VisitMarkedObjects",
+          "count": 6,
+          "totalMs": 0.197,
+          "maxMs": 0.08
+        },
+        {
+          "name": "V8.GC_HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES",
+          "count": 12,
+          "totalMs": 0.19500000000000006,
+          "maxMs": 0.024
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_SWEEP_TRUSTED_POINTER_TABLE",
+          "count": 12,
+          "totalMs": 0.169,
+          "maxMs": 0.019
+        },
+        {
+          "name": "V8.GC_SCAVENGER_TRACED_HANDLES_RESET_PARALLEL",
+          "count": 16,
+          "totalMs": 0.16700000000000004,
+          "maxMs": 0.02
+        },
+        {
+          "name": "V8.GC_SCAVENGER_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL",
+          "count": 16,
+          "totalMs": 0.16200000000000003,
+          "maxMs": 0.017
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_WEAK_COLLECTIONS",
+          "count": 12,
+          "totalMs": 0.16100000000000003,
+          "maxMs": 0.018
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_MAPS",
+          "count": 12,
+          "totalMs": 0.147,
+          "maxMs": 0.016
+        },
+        {
+          "name": "Major concurrent marking rescheduled",
+          "count": 75,
+          "totalMs": 0.1300000000000001,
+          "maxMs": 0.006
+        },
+        {
+          "name": "V8.GC_HEAP_EXTERNAL_SECOND_PASS_CALLBACKS",
+          "count": 12,
+          "totalMs": 0.12599999999999997,
+          "maxMs": 0.019
+        },
+        {
+          "name": "V8.GC_MC_MARK_FULL_CLOSURE_SERIAL",
+          "count": 12,
+          "totalMs": 0.12200000000000003,
+          "maxMs": 0.018
+        },
+        {
+          "name": "V8.GC_HEAP_EPILOGUE",
+          "count": 28,
+          "totalMs": 0.11600000000000005,
+          "maxMs": 0.01
+        },
+        {
+          "name": "V8.GC_MC_COMPLETE_SWEEPING",
+          "count": 11,
+          "totalMs": 0.10999999999999999,
+          "maxMs": 0.017
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_WEAK_REFERENCES_NON_TRIVIAL",
+          "count": 12,
+          "totalMs": 0.101,
+          "maxMs": 0.029
+        },
+        {
+          "name": "V8.GC_HEAP_EPILOGUE_SAFEPOINT",
+          "count": 28,
+          "totalMs": 0.09800000000000003,
+          "maxMs": 0.011
+        },
+        {
+          "name": "V8.GC_MC_SWEEP_START_JOBS",
+          "count": 12,
+          "totalMs": 0.09799999999999999,
+          "maxMs": 0.01
+        },
+        {
+          "name": "V8.DeoptimizeCode",
+          "count": 4,
+          "totalMs": 0.078,
+          "maxMs": 0.031
+        },
+        {
+          "name": "V8.GC_HEAP_EXTERNAL_EPILOGUE",
+          "count": 28,
+          "totalMs": 0.07500000000000004,
+          "maxMs": 0.006
+        },
+        {
+          "name": "ClearStringTableJob started",
+          "count": 61,
+          "totalMs": 0.06600000000000004,
+          "maxMs": 0.003
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_PROLOGUE",
+          "count": 12,
+          "totalMs": 0.061,
+          "maxMs": 0.007
+        },
+        {
+          "name": "V8.GC_MC_BACKGROUND_EVACUATE_UPDATE_POINTERS",
+          "count": 12,
+          "totalMs": 0.05800000000000001,
+          "maxMs": 0.008
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_WEAK_LISTS",
+          "count": 12,
+          "totalMs": 0.056000000000000015,
+          "maxMs": 0.009
+        },
+        {
+          "name": "V8.GC_MC_MARK_FINISH_INCREMENTAL",
+          "count": 12,
+          "totalMs": 0.054,
+          "maxMs": 0.007
+        },
+        {
+          "name": "V8.GC_TIME_TO_SAFEPOINT",
+          "count": 38,
+          "totalMs": 0.05200000000000003,
+          "maxMs": 0.003
+        },
+        {
+          "name": "V8.GC_MC_MARK_RETAIN_MAPS",
+          "count": 12,
+          "totalMs": 0.04500000000000001,
+          "maxMs": 0.007
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES",
+          "count": 16,
+          "totalMs": 0.04500000000000001,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_MC_INCREMENTAL_EXTERNAL_EPILOGUE",
+          "count": 12,
+          "totalMs": 0.041,
+          "maxMs": 0.008
+        },
+        {
+          "name": "V8.GC_HEAP_PROLOGUE",
+          "count": 26,
+          "totalMs": 0.03500000000000002,
+          "maxMs": 0.002
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_FLUSHABLE_BYTECODE",
+          "count": 12,
+          "totalMs": 0.035,
+          "maxMs": 0.007
+        },
+        {
+          "name": "V8.GC_HEAP_PROLOGUE_SAFEPOINT",
+          "count": 24,
+          "totalMs": 0.02800000000000001,
+          "maxMs": 0.002
+        },
+        {
+          "name": "V8.GC_HEAP_DUMP_STATISTICS",
+          "count": 25,
+          "totalMs": 0.02800000000000001,
+          "maxMs": 0.002
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_JS_WEAK_REFERENCES",
+          "count": 12,
+          "totalMs": 0.026000000000000002,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_SCAVENGER_SCAVENGE_RESTORE_AND_QUARANTINE_PINNED",
+          "count": 14,
+          "totalMs": 0.026000000000000002,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_SCAVENGER_FREE_REMEMBERED_SET",
+          "count": 13,
+          "totalMs": 0.02500000000000001,
+          "maxMs": 0.005
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_SWEEP_WASM_CODE_POINTER_TABLE",
+          "count": 12,
+          "totalMs": 0.024,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_UPDATE_POINTERS_WEAK",
+          "count": 12,
+          "totalMs": 0.024,
+          "maxMs": 0.003
+        },
+        {
+          "name": "ComputeWeaknessProcessor start",
+          "count": 16,
+          "totalMs": 0.022000000000000006,
+          "maxMs": 0.003
+        },
+        {
+          "name": "ClearWeaknessProcessor start",
+          "count": 16,
+          "totalMs": 0.022000000000000006,
+          "maxMs": 0.003
+        },
+        {
+          "name": "Major concurrent marking started",
+          "count": 11,
+          "totalMs": 0.021000000000000005,
+          "maxMs": 0.003
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_FLUSHED_JS_FUNCTIONS",
+          "count": 11,
+          "totalMs": 0.021,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_MC_CLEAR_WEAK_REFERENCES_TRUSTED",
+          "count": 12,
+          "totalMs": 0.019000000000000006,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_CONSERVATIVE_STACK_SCANNING",
+          "count": 11,
+          "totalMs": 0.019000000000000003,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_EPILOGUE",
+          "count": 12,
+          "totalMs": 0.019000000000000003,
+          "maxMs": 0.004
+        },
+        {
+          "name": "Parallel scavenge started",
+          "count": 16,
+          "totalMs": 0.019000000000000003,
+          "maxMs": 0.002
+        },
+        {
+          "name": "V8.GC_SCAVENGER_RESIZE_NEW_SPACE",
+          "count": 15,
+          "totalMs": 0.018000000000000006,
+          "maxMs": 0.002
+        },
+        {
+          "name": "PageEvacuationJob started",
+          "count": 12,
+          "totalMs": 0.017000000000000005,
+          "maxMs": 0.003
+        },
+        {
+          "name": "V8.GC_MC_MARK_CLIENT_HEAPS",
+          "count": 12,
+          "totalMs": 0.016000000000000004,
+          "maxMs": 0.002
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_UPDATE_POINTERS_CLIENT_HEAPS",
+          "count": 12,
+          "totalMs": 0.016000000000000004,
+          "maxMs": 0.004
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_REBALANCE",
+          "count": 12,
+          "totalMs": 0.015000000000000001,
+          "maxMs": 0.002
+        },
+        {
+          "name": "PointersUpdatingJob started",
+          "count": 12,
+          "totalMs": 0.014000000000000002,
+          "maxMs": 0.002
+        },
+        {
+          "name": "V8.GC_MC_EPILOGUE",
+          "count": 12,
+          "totalMs": 0.014000000000000002,
+          "maxMs": 0.002
+        },
+        {
+          "name": "ClearTrustedWeakRefJob started",
+          "count": 11,
+          "totalMs": 0.013000000000000005,
+          "maxMs": 0.002
+        },
+        {
+          "name": "ClearTrivialWeakRefJob started",
+          "count": 11,
+          "totalMs": 0.012000000000000004,
+          "maxMs": 0.002
+        },
+        {
+          "name": "V8.GC_MC_SWEEP_NEW_LO",
+          "count": 11,
+          "totalMs": 0.011000000000000003,
+          "maxMs": 0.001
+        },
+        {
+          "name": "ClearNonTrivialWeakRefs started",
+          "count": 8,
+          "totalMs": 0.011000000000000003,
+          "maxMs": 0.003
+        },
+        {
+          "name": "V8.GC_MC_EVACUATE_CLEAN_UP",
+          "count": 9,
+          "totalMs": 0.010000000000000002,
+          "maxMs": 0.002
+        },
+        {
+          "name": "v8.newInstance",
+          "count": 1,
+          "totalMs": 0.005,
+          "maxMs": 0.005
+        },
+        {
+          "name": "ConcurrentMarking::RunMajor Preempted",
+          "count": 1,
+          "totalMs": 0.003,
+          "maxMs": 0.003
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "methodology": "Headless Chrome 1920x1080; synthetic browser scene independent of RNG after replacing the board and clearing timers; server probe seed 42. All fields level-5 cannons, wave-10 maximum enemies, HP/maxHP 1000000; 2s warm-up, 5s RAF sample. 1% low = 1000 / mean slowest ceil(1% N) frame intervals. CPU sums Chrome processes; RAM is total working set, heap separate. No forced GC or FPS cap. Simulation fixed 10ms. Render/simulation instrumented separately. Node replay CPU excludes HTTP/DB.",
+  "browser": "158.0.8127.37"
+}

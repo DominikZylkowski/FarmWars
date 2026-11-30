@@ -1,0 +1,2 @@
+OK Chrome: zmiana cookie, automatyczne odzyskanie, wynik zapisany
+OK Chrome: zmiana cookie + odświeżenie, automatyczne odzyskanie, wynik zapisany

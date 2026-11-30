@@ -1,0 +1,151 @@
+{
+  "balanceVersion": 2,
+  "mapId": "gigantic",
+  "gameSpeed": 1.25,
+  "profile": "novice",
+  "seed": 1,
+  "status": "lost",
+  "initialResources": {
+    "grass": 24,
+    "stone": 44,
+    "seedsAvailable": 51,
+    "stoneAvailable": 77
+  },
+  "preparations": [
+    {
+      "realSeconds": 0.25,
+      "wave": 1,
+      "preparation": true,
+      "maxed": false,
+      "stone": 0,
+      "seeds": 0,
+      "wood": 0,
+      "farmHealth": 1,
+      "breaches": 0,
+      "trees": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "quarries": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cannons": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "firstMax": null,
+  "finalPreparation": null,
+  "lastPreparation": null,
+  "hits": 28,
+  "milestones": {
+    "seedling": {
+      "realSeconds": 12,
+      "simulationSeconds": 16.5,
+      "wave": 1
+    },
+    "tree": {
+      "realSeconds": 24,
+      "simulationSeconds": 33,
+      "wave": 1
+    },
+    "quarry": {
+      "realSeconds": 120,
+      "simulationSeconds": 165,
+      "wave": 1
+    }
+  },
+  "end": {
+    "realSeconds": 124.53818181818183,
+    "wave": 1,
+    "preparation": true,
+    "maxed": false,
+    "stone": 38,
+    "seeds": 135,
+    "wood": 46,
+    "farmHealth": 1,
+    "breaches": 0,
+    "trees": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "quarries": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cannons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

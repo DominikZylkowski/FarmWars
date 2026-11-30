@@ -23,7 +23,7 @@ test('format kompaktowy zachowuje dokładne czasy i argumenty 200 000 akcji; nie
 });
 
 test('weryfikacja etapowa po serializacji daje identyczny legalny wynik', () => {
-    const game = simulateBalance(1, { captureReplay: true, gameMode: 'endless' });
+    const game = simulateBalance(1, { strategy:'swarm',cannonColumns:4,playUntilMs:1200000,captureReplay: true, gameMode: 'endless' });
     let checkpoint = null, result, chunks = 0;
     do {
         result = createReplaySession(1, 1, 'balance', 'normal', undefined, 'endless', true, checkpoint).process(game.replay, true);
@@ -43,7 +43,7 @@ test('PostgreSQL: serwerowy checkpoint, restart, izolacja, konflikt wejścia i f
         const owner = 'a'.repeat(32);
         await db.query('INSERT INTO game_sessions(id,token_hash,csrf,created_at,expires_at) VALUES($1,$2,$3,$4,$5)', [owner, 'b'.repeat(64), 'c'.repeat(64), '2026-01-01', '2030-01-01']);
         const run = await registerRun(db, owner, { clientRunId: 'staged', gameMode: 'endless' });
-        const game = simulateBalance(1, { captureReplay: true, gameMode: 'endless' });
+        const game = simulateBalance(1, { strategy:'swarm',cannonColumns:4,playUntilMs:1200000,captureReplay: true, gameMode: 'endless' });
         await db.query('UPDATE game_runs SET seed=1,created_at=$1 WHERE id=$2', [new Date(Date.now() - 86400000), run.runId]);
         assert.equal(run.rulesVersion, endlessRulesVersion);
         // Ten sam zakończony replay z końcem żądania >1 h wymusza ścieżkę etapową.

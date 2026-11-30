@@ -1,0 +1,167 @@
+✖ rozwinięta gospodarka umożliwia pełne ulepszenie przed ostatnią walką (11044.993ms)
+✖ odkładanie inwestycji w produkcję do 3. fali nadal opóźnia pełny rozwój (6989.0894ms)
+✖ D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 100 wariantów mapa/prędkość/tryb, wygrana, wyścigi i restart (6454.994ms)
+✖ workerd: prawdziwy DO, Hyperdrive lokalnie, wygrana, oszustwa, współbieżność i restart (7979.7545ms)
+{"scenario":"replay","roundtripWallMs":282.0221999999999,"result":{"sqlite":1,"summary":{"schemaVersion":5,"remainingResources":{"seeds":33,"wood":1307,"stone":54},"mapId":"normal","gameMode":"standard","reachedLevel":10,"mapRows":5,"mapColumns":10,"runId":"DO-benchmark","rulesetId":"farmwars-1","finishedAt":"2026-11-30T13:28:57.900Z","totalScore":6534,"activeTimeSeconds":973.0999999999999,"simulationTimeSeconds":1070.41,"initialGameSpeed":1.1,"gameSpeed":1.1,"speedHistory":[{"atActiveSeconds":0,"atSimulationSeconds":0,"gameSpeed":1.1}],"itemsCrafted":20,"enemiesDefeated":213,"resourcesCollected":5,"itemsByType":{"seedling":5,"stoneWall":5,"cannon":10},"enemiesByType":{"normal":170,"boss":43},"resourcesByType":{"tree":5},"points":{"time":819,"items":200,"enemies":4905,"resources":60,"remaining":550},"status":"won"}}}
+{"scenario":"stress","roundtripWallMs":36.302799999999934,"result":{"sqlite":1,"buildings":50,"enemies":77,"projectiles":55,"checkpointBytes":27003,"equal":true}}
+{"scenario":"history","roundtripWallMs":153.22350000000006,"result":{"sqlite":1,"entries":20001,"checkpointBytes":1244165}}
+{"scenario":"quiet-1h","roundtripWallMs":86.24900000000025,"result":{"sqlite":1,"buildings":17,"enemies":0,"projectiles":0,"activeTimeMs":3600000}}
+{"scenario":"quiet-24h","roundtripWallMs":2053.0186999999996,"result":{"sqlite":1,"buildings":17,"enemies":0,"projectiles":0,"activeTimeMs":86400000}}
+✔ lokalny DO: pełna wygrana, 50 budynków/77 przeciwników, checkpointy i 24 h symulacji (5260.8508ms)
+✔ router przekazuje strumień bez parsowania, zachowuje origin/cookie i nadpisuje podszyte IP (57.1765ms)
+FarmWars API: błąd usługi UNKNOWN
+FarmWars API: błąd usługi UNKNOWN
+✔ Durable Object i Netlify: wspólne dane, restart, CSRF, oszustwa, retry, limity i awaria (5299.2664ms)
+✔ prototyp ma osobną nazwę, SQLite namespace, brak CPU Paid i brak automatycznej publikacji (18.8222ms)
+✔ konfiguracja Free nie wymaga podwyższonego CPU ani płatnych usług (3.4772ms)
+✔ Free prowadzi do gry lokalnej i zachowuje pozostałe parametry URL (45.9846ms)
+✔ Free nie akceptuje ani nie oznacza niezbadanych wyników jako zweryfikowane (3.2715ms)
+✔ szybsza walidacja zachowuje zamknięty schemat i odrzuca pola dziedziczone (1.2694ms)
+FarmWars API: błąd usługi UNKNOWN
+✔ oba adaptery współdzielą PostgreSQL, sesje, CSRF, reguły, wynik i idempotencję (4570.6642ms)
+✔ Workers kieruje API przed assets i bezpiecznie obsługuje awarię bazy (2.465ms)
+✔ Hyperdrive: transakcja, rollback i zamknięcie połączenia (1.3261ms)
+✔ lokalny emulator Workers serializuje transakcje i zwalnia blokadę po błędzie (129.6605ms)
+✔ audyt migracji zachowuje źródło i wykrywa zmianę dowolnego rekordu (4925.1633ms)
+✖ serwer używa aktualnej gospodarki, szybkości, budynków i Masterów (21.7553ms)
+✔ pełna legalna strategia wygrywa 10 fal i jest odtwarzana z identycznym wynikiem (1818.6821ms)
+✖ fałszywy wynik, nielegalne akcje i przyspieszenie czasu nie przechodzą weryfikacji (92.2296ms)
+✖ prawdziwy rejestr przeglądarki przechodzi replay po pauzie, zmianie szybkości i przeładowaniu (1005.5964ms)
+FarmWars API: błąd usługi UNKNOWN
+✔ PostgreSQL i HTTP: sesje, CSRF, replay, retry, historia, izolacja i awaria (4359.897ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 15
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18188.7646
+
+✖ failing tests:
+
+test at tests\balance.test.cjs:9:1
+✖ rozwinięta gospodarka umożliwia pełne ulepszenie przed ostatnią walką (11044.993ms)
+  AssertionError [ERR_ASSERTION]: Przemyślana strategia powinna zwykle umożliwiać pełny rozwój.
+      at TestContext.<anonymous> (C:\Users\zylko\Desktop\Gra w HTML\tests\balance.test.cjs:12:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\balance.test.cjs:28:1
+✖ odkładanie inwestycji w produkcję do 3. fali nadal opóźnia pełny rozwój (6989.0894ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(Number.isFinite(earlyTime))
+  
+      at TestContext.<anonymous> (C:\Users\zylko\Desktop\Gra w HTML\tests\balance.test.cjs:34:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\d1-http.test.mjs:14:1
+✖ D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 100 wariantów mapa/prędkość/tryb, wygrana, wyścigi i restart (6454.994ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  5 !== 4
+  
+      at TestContext.<anonymous> (file:///C:/Users/zylko/Desktop/Gra%20w%20HTML/tests/d1-http.test.mjs:65:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\durable-http.test.mjs:19:1
+✖ workerd: prawdziwy DO, Hyperdrive lokalnie, wygrana, oszustwa, współbieżność i restart (7979.7545ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  216 !== 155
+  
+      at TestContext.<anonymous> (file:///C:/Users/zylko/Desktop/Gra%20w%20HTML/tests/durable-http.test.mjs:130:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 216,
+    expected: 155,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\netlify.test.mjs:18:1
+✖ serwer używa aktualnej gospodarki, szybkości, budynków i Masterów (21.7553ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  44 !== 77
+  
+      at TestContext.<anonymous> (file:///C:/Users/zylko/Desktop/Gra%20w%20HTML/tests/netlify.test.mjs:29:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 44,
+    expected: 77,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\netlify.test.mjs:43:1
+✖ fałszywy wynik, nielegalne akcje i przyspieszenie czasu nie przechodzą weryfikacji (92.2296ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///C:/Users/zylko/Desktop/Gra%20w%20HTML/tests/netlify.test.mjs:45:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\netlify.test.mjs:54:1
+✖ prawdziwy rejestr przeglądarki przechodzi replay po pauzie, zmianie szybkości i przeładowaniu (1005.5964ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  216 !== 155
+  
+      at TestContext.<anonymous> (file:///C:/Users/zylko/Desktop/Gra%20w%20HTML/tests/netlify.test.mjs:73:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 216,
+    expected: 155,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

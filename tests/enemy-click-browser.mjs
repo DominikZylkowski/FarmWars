@@ -53,6 +53,21 @@ try {
         assert.equal(await page.locator('.game-tile--frozen').count(), 1);
         mkdirSync('reports/combat-balance', {recursive:true});
         await page.screenshot({path:`reports/combat-balance/${mobile?'mobile':'desktop'}.png`});
+        await page.evaluate(() => {
+            initializeGameModel(42,0);renderBoard();fitBoardToViewport();
+            gameState.gameStarted=true;gameState.gamePaused=false;gameState.level=4;gameState.isInvasionActive=true;startScore('overlap');
+            spawnEnemy(1,'normal');spawnEnemy(1,'normal');
+            window.frontEnemy=gameState.activeEnemies[0];window.backEnemy=gameState.activeEnemies[1];
+            frontEnemy.hp=backEnemy.hp=100;frontEnemy.offsetX=450;backEnemy.offsetX=430;renderGameState();
+        });
+        const frontId=await page.evaluate(()=>frontEnemy.id);
+        const front=page.locator(`[data-enemy-id="${frontId}"]`);
+        const frontBox=await front.boundingBox();
+        const frontPoint={x:frontBox.x+frontBox.width/2,y:frontBox.y+frontBox.height/2};
+        assert.equal(await page.evaluate(point=>document.elementFromPoint(point.x,point.y).closest('.enemy-worm').dataset.enemyId,frontPoint),String(frontId));
+        if(mobile)await page.touchscreen.tap(frontPoint.x,frontPoint.y);else await page.mouse.click(frontPoint.x,frontPoint.y);
+        assert.equal(await page.evaluate(()=>frontEnemy.hp),97);
+        assert.equal(await page.evaluate(()=>backEnemy.hp),100);
         for (const map of mobile ? ['normal'] : ['normal', 'gigantic']) for (const type of ['normal', 'boss', 'master']) {
             await page.evaluate(({ map, type }) => {
                 initializeGameModel(42, Date.now() - performance.now(), { mapId: map });
@@ -61,6 +76,7 @@ try {
                 document.getElementById('gameMenu').classList.add('is-hidden');
                 gameState.gameStarted = true;
                 gameState.gamePaused = false;
+                gameState.level = 4;
                 gameState.isInvasionActive = true;
                 startScore('click-test');
                 gameState.tiles.forEach(tile => { tile.object = null; });
@@ -76,19 +92,21 @@ try {
             const box = await enemy.boundingBox();
             let expectedHp = 1000;
             for (const x of [0.12, 0.5, 0.88]) for (const y of [0.12, 0.5, 0.88]) {
+                await page.evaluate(() => { gameElapsedMs += 210; });
                 const point = { x: box.x + box.width * x, y: box.y + box.height * y };
                 assert.equal(await page.evaluate(point => Boolean(document.elementFromPoint(point.x, point.y)?.closest('.enemy-worm')), point), true,
                     `${map} ${type}: pole nie może zasłaniać obszaru potwora`);
                 if (mobile) await page.touchscreen.tap(point.x, point.y);
                 else await page.mouse.click(point.x, point.y);
-                expectedHp -= 2;
-                assert.equal(await page.evaluate(() => clickEnemy.hp), expectedHp, `${map} ${type}: jedno trafienie = 2 HP`);
+                expectedHp -= 3;
+                assert.equal(await page.evaluate(() => clickEnemy.hp), expectedHp, `${map} ${type}: jedno trafienie = 3 HP`);
             }
             assert.equal(await page.evaluate(() => gameState.stoneCount), 10000, 'Trafienie nie kupuje wybranego budynku');
             if (!mobile) {
+                await page.evaluate(() => { gameElapsedMs += 210; });
                 await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
                 await page.mouse.down();
-                expectedHp -= 2;
+                expectedHp -= 3;
                 assert.equal(await page.evaluate(() => clickEnemy.hp), expectedHp, 'Obrażenia już przy wciśnięciu');
                 await page.evaluate(() => { clickEnemy.offsetX += 100; renderGameState(); });
                 await page.mouse.up();
@@ -97,6 +115,7 @@ try {
             await enemy.dispatchEvent('pointerdown', { button: 2, isPrimary: true });
             assert.equal(await page.evaluate(() => clickEnemy.hp), expectedHp);
             await page.evaluate(() => setGamePaused(true));
+            await page.evaluate(() => { gameElapsedMs += 210; });
             await enemy.dispatchEvent('pointerdown', { button: 0, isPrimary: true });
             assert.equal(await page.evaluate(() => clickEnemy.hp), expectedHp, 'Pauza nadal blokuje obrażenia');
             console.log(`OK ${mobile ? 'dotyk' : 'mysz'}: ${map}, ${type}, 9 punktów trafienia`);

@@ -3326,6 +3326,24 @@ tr[data-place="3"] .ranking__place {
   box-shadow: inset 0 0 18px 4px #b7eb34;
 }
 
+.farm-protection {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #d5c39d;
+}
+
+.wave-forecast {
+  margin: 6px 0;
+  padding: 8px 12px;
+  border: 2px solid #85613b;
+  color: #f6df9d;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
 .game-tile__enemy.mole-collection__resource {
   position: absolute;
   inset: 0;

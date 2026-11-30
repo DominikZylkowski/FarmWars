@@ -1,0 +1,573 @@
+{
+  "balanceVersion": 2,
+  "mapId": "large",
+  "gameSpeed": 1.25,
+  "profile": "experienced",
+  "seed": 1,
+  "status": "won",
+  "initialResources": {
+    "grass": 9,
+    "stone": 16,
+    "seedsAvailable": 16,
+    "stoneAvailable": 30
+  },
+  "preparations": [
+    {
+      "realSeconds": 0.25,
+      "wave": 1,
+      "preparation": true,
+      "maxed": false,
+      "stone": 0,
+      "seeds": 0,
+      "wood": 0,
+      "farmHealth": 1,
+      "breaches": 0,
+      "trees": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "quarries": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cannons": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "realSeconds": 99.5,
+      "wave": 2,
+      "preparation": true,
+      "maxed": false,
+      "stone": 15,
+      "seeds": 48,
+      "wood": 22,
+      "farmHealth": 1,
+      "breaches": 0,
+      "trees": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "quarries": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cannons": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "realSeconds": 209,
+      "wave": 3,
+      "preparation": true,
+      "maxed": false,
+      "stone": 117,
+      "seeds": 121,
+      "wood": 92,
+      "farmHealth": 1,
+      "breaches": 0,
+      "trees": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "quarries": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cannons": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "realSeconds": 330.25,
+      "wave": 4,
+      "preparation": true,
+      "maxed": false,
+      "stone": 54,
+      "seeds": 182,
+      "wood": 158,
+      "farmHealth": 1,
+      "breaches": 0,
+      "trees": [
+        2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "quarries": [
+        2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cannons": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "realSeconds": 462.75,
+      "wave": 5,
+      "preparation": true,
+      "maxed": false,
+      "stone": 58,
+      "seeds": 83,
+      "wood": 290,
+      "farmHealth": 1,
+      "breaches": 0,
+      "trees": [
+        2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "quarries": [
+        2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cannons": [
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "realSeconds": 603.25,
+      "wave": 6,
+      "preparation": true,
+      "maxed": false,
+      "stone": 45,
+      "seeds": 44,
+      "wood": 391,
+      "farmHealth": 1,
+      "breaches": 0,
+      "trees": [
+        2,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "quarries": [
+        2,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "cannons": [
+        3,
+        3,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "realSeconds": 753.5,
+      "wave": 7,
+      "preparation": true,
+      "maxed": false,
+      "stone": 48,
+      "seeds": 97,
+      "wood": 539,
+      "farmHealth": 1,
+      "breaches": 0,
+      "trees": [
+        3,
+        3,
+        3,
+        0,
+        0,
+        0
+      ],
+      "quarries": [
+        3,
+        3,
+        3,
+        0,
+        0,
+        0
+      ],
+      "cannons": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "realSeconds": 910,
+      "wave": 8,
+      "preparation": true,
+      "maxed": false,
+      "stone": 85,
+      "seeds": 171,
+      "wood": 839,
+      "farmHealth": 1,
+      "breaches": 0,
+      "trees": [
+        3,
+        3,
+        3,
+        0,
+        0,
+        0
+      ],
+      "quarries": [
+        3,
+        3,
+        3,
+        0,
+        0,
+        0
+      ],
+      "cannons": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "realSeconds": 1066,
+      "wave": 9,
+      "preparation": true,
+      "maxed": false,
+      "stone": 27,
+      "seeds": 212,
+      "wood": 1034,
+      "farmHealth": 1,
+      "breaches": 0,
+      "trees": [
+        3,
+        3,
+        3,
+        3,
+        0,
+        0
+      ],
+      "quarries": [
+        3,
+        3,
+        3,
+        3,
+        0,
+        0
+      ],
+      "cannons": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "realSeconds": 1225.5,
+      "wave": 10,
+      "preparation": true,
+      "maxed": false,
+      "stone": 15,
+      "seeds": 249,
+      "wood": 1426,
+      "farmHealth": 1,
+      "breaches": 0,
+      "trees": [
+        4,
+        4,
+        4,
+        4,
+        0,
+        0
+      ],
+      "quarries": [
+        4,
+        4,
+        4,
+        4,
+        0,
+        0
+      ],
+      "cannons": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  ],
+  "firstMax": null,
+  "finalPreparation": {
+    "realSeconds": 1225.5,
+    "wave": 10,
+    "preparation": true,
+    "maxed": false,
+    "stone": 15,
+    "seeds": 249,
+    "wood": 1426,
+    "farmHealth": 1,
+    "breaches": 0,
+    "trees": [
+      4,
+      4,
+      4,
+      4,
+      0,
+      0
+    ],
+    "quarries": [
+      4,
+      4,
+      4,
+      4,
+      0,
+      0
+    ],
+    "cannons": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "lastPreparation": {
+    "realSeconds": 1312.5,
+    "wave": 10,
+    "preparation": true,
+    "maxed": false,
+    "stone": 53,
+    "seeds": 319,
+    "wood": 1810,
+    "farmHealth": 1,
+    "breaches": 0,
+    "trees": [
+      4,
+      4,
+      4,
+      4,
+      0,
+      0
+    ],
+    "quarries": [
+      4,
+      4,
+      4,
+      4,
+      0,
+      0
+    ],
+    "cannons": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "hits": 1948,
+  "milestones": {
+    "seedling": {
+      "realSeconds": 8,
+      "simulationSeconds": 11,
+      "wave": 1
+    },
+    "tree": {
+      "realSeconds": 19,
+      "simulationSeconds": 26.125,
+      "wave": 1
+    },
+    "quarry": {
+      "realSeconds": 85,
+      "simulationSeconds": 116.875,
+      "wave": 1
+    },
+    "cannon": {
+      "realSeconds": 238,
+      "simulationSeconds": 327.25,
+      "wave": 3
+    }
+  },
+  "end": {
+    "realSeconds": 1384.4872727272727,
+    "wave": 10,
+    "preparation": true,
+    "maxed": false,
+    "stone": 27,
+    "seeds": 319,
+    "wood": 2146,
+    "farmHealth": 1,
+    "breaches": 0,
+    "trees": [
+      4,
+      4,
+      4,
+      4,
+      0,
+      0
+    ],
+    "quarries": [
+      4,
+      4,
+      4,
+      4,
+      0,
+      0
+    ],
+    "cannons": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  }
+}

@@ -1,0 +1,243 @@
+✔ v2: rozwinięta gospodarka zachowuje poprzednie tempo ulepszeń (10640.5252ms)
+ℹ Pełny układ przed 10. falą: 10/10; bez przetrzymywania przeciwników.
+✔ odkładanie inwestycji w produkcję do 3. fali nadal opóźnia pełny rozwój (11346.3321ms)
+ℹ Pełny układ przy opóźnionej gospodarce: 10/10.
+ℹ Mediana czasu pełnego rozwoju: 1179 s przy wczesnych inwestycjach, 1326 s przy opóźnionych.
+✔ v3: rozwój obrony pozostaje możliwy bez ogromnego nadmiaru kamienia (5896.4127ms)
+✔ D1 korzysta z ID utworzonej bazy i nie wymaga Hyperdrive (2.1814ms)
+✔ wdrożenie odrzuca szablon, brak ID i adres bazy bez ujawniania wartości (0.4565ms)
+✔ wdrożenie podmienia tylko ID bindingu HYPERDRIVE i zachowuje konfigurację (0.5566ms)
+✔ trawa daje średnio 12% więcej nasion, stary zapis zachowuje poprzedni plon (106.7811ms)
+✔ zakup kreta: blokada do rundy 4, pełna cena, jeden timer i zapis (25.3203ms)
+✔ efekty zgodne z grafiką: lód i prąd blokują strzelanie, ogień uszkadza drewno (80.3722ms)
+✔ kret losowo zabiera jednego wroga, ma cooldown, animację i odporność Mastera (22.287ms)
+✔ nowy kret nie zbiera trawy i kamienia; wszystkie ulepszenia kosztują nasiona (19.879ms)
+✔ D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 100 wariantów mapa/prędkość/tryb, wygrana, wyścigi i restart (26961.9265ms)
+FarmWars API: błąd usługi UNKNOWN
+✔ workerd: prawdziwy DO, Hyperdrive lokalnie, wygrana, oszustwa, współbieżność i restart (9823.18ms)
+{"scenario":"replay","roundtripWallMs":172.93309999999997,"result":{"sqlite":1,"summary":{"schemaVersion":5,"remainingResources":{"seeds":30,"wood":1263,"stone":48},"mapId":"normal","gameMode":"standard","reachedLevel":10,"mapRows":5,"mapColumns":10,"runId":"DO-benchmark","rulesetId":"farmwars-1","finishedAt":"2026-11-30T14:04:03.896Z","totalScore":6515,"activeTimeSeconds":963.7181818181817,"simulationTimeSeconds":1060.09,"initialGameSpeed":1.1,"gameSpeed":1.1,"speedHistory":[{"atActiveSeconds":0,"atSimulationSeconds":0,"gameSpeed":1.1}],"itemsCrafted":20,"enemiesDefeated":213,"resourcesCollected":5,"itemsByType":{"seedling":5,"stoneWall":5,"cannon":10},"enemiesByType":{"normal":170,"boss":43},"resourcesByType":{"tree":5},"points":{"time":819,"items":200,"enemies":4905,"resources":60,"remaining":531},"status":"won"}}}
+{"scenario":"stress","roundtripWallMs":17.388100000000122,"result":{"sqlite":1,"buildings":50,"enemies":77,"projectiles":55,"checkpointBytes":27003,"equal":true}}
+{"scenario":"history","roundtripWallMs":99.46260000000007,"result":{"sqlite":1,"entries":20001,"checkpointBytes":1244165}}
+{"scenario":"quiet-1h","roundtripWallMs":60.26890000000003,"result":{"sqlite":1,"buildings":17,"enemies":0,"projectiles":0,"activeTimeMs":3600000}}
+{"scenario":"quiet-24h","roundtripWallMs":1161.3749,"result":{"sqlite":1,"buildings":17,"enemies":0,"projectiles":0,"activeTimeMs":86400000}}
+✔ lokalny DO: pełna wygrana, 50 budynków/77 przeciwników, checkpointy i 24 h symulacji (2462.6571ms)
+✔ router przekazuje strumień bez parsowania, zachowuje origin/cookie i nadpisuje podszyte IP (33.832ms)
+FarmWars API: błąd usługi UNKNOWN
+FarmWars API: błąd usługi UNKNOWN
+✔ Durable Object i Netlify: wspólne dane, restart, CSRF, oszustwa, retry, limity i awaria (1874.9412ms)
+✔ prototyp ma osobną nazwę, SQLite namespace, brak CPU Paid i brak automatycznej publikacji (2.8298ms)
+✔ bez końca: wszystkie mapy, fale 10/11/20/100, coraz więcej HP i przeciwników oraz wznowienie (86.7734ms)
+✔ początkowy wybór zachowuje tryb przy zmianie mapy i blokuje go po starcie; telefon pozostaje 5×10 (110.3073ms)
+✔ PostgreSQL i wspólny backend: tryb przypięty do startu, idempotencja i legalny replay do fali 17 (6066.0867ms)
+✔ każda mapa i typ: rundy 1–5 bez zmian, potem +5% bazowej prędkości na rundę (56.4683ms)
+✔ przyspieszenie nie zależy od FPS; nowy zapis zachowuje regułę, stary zachowuje stare tempo (323.7573ms)
+✔ rozpoczęta wcześniej partia zachowuje zgodny replay po zmianie ruchu (1201.5812ms)
+✔ v3: od początku można zbudować drzewo, kamieniołom i armatę (64.783ms)
+✔ v3: trzy punkty ochrony; przebicie nie daje punktów za zabicie (40.498ms)
+✔ v3: próg ręcznych trafień rośnie stopniowo, bez osłabiania gracza w rundzie 3 (9.7165ms)
+✔ v3: autoclicker nie omija czasu odnowienia ataku (8.5325ms)
+✔ v3: cykl napięcia i odpoczynku, pierwszy Master w rundzie 6 (4.3536ms)
+✔ v3: produkcja, koszty ulepszeń i naprawy odpowiadają wspólnej konfiguracji (46.6012ms)
+✔ v3: lód nie może odnawiać zamrożenia bez końca (25.0616ms)
+✔ v3: bezczynność, zapasy i budowanie w kółko mają ograniczony bonus (25.6533ms)
+✔ v3: sekret jest małym jednorazowym bonusem, a nie głównym źródłem punktów (23.4086ms)
+✔ v3: nowy ranking oddziela stare premie, a archiwum zachowuje stare wyniki (21.8268ms)
+✔ v3: pięć map i dziesięć prędkości zachowują ten sam stan w czasie gry (742.4495ms)
+✔ v2: rozpoczęta partia jest weryfikowana przez zachowany silnik v2 (1261.2773ms)
+﹣ workerd Free: gra lokalna, assety, niedostępne API online i prywatność plików (1.2477ms) # SKIP
+✔ konfiguracja Free nie wymaga podwyższonego CPU ani płatnych usług (2.6662ms)
+✔ Free prowadzi do gry lokalnej i zachowuje pozostałe parametry URL (35.8447ms)
+✔ Free nie akceptuje ani nie oznacza niezbadanych wyników jako zweryfikowane (2.3268ms)
+✔ szybsza walidacja zachowuje zamknięty schemat i odrzuca pola dziedziczone (1.0336ms)
+✔ wersja Netlify nie rezerwuje pustego pasa na żadnym urządzeniu (230.633ms)
+✔ obrót do poziomu pokazuje ekran wejścia, pełny ekran uruchamia dopiero dotknięcie (32.4486ms)
+✔ pełny ekran obsługuje wejście, wyjście i odmowę bez zatrzymania gry (20.127ms)
+✔ starszy zapis z małego ekranu zachowuje pozycję i przywraca wspólną prędkość robaków (7.736ms)
+✔ pierwsze przygotowania pozwalają kupić i wyhodować sadzonkę nawet przy minimalnym plonie trawy (14.2485ms)
+✔ początkowe złoża, kolejne spawny i limit pierwszego kamienia są zgodne z konfiguracją (171.5313ms)
+✔ armata ulepsza się do poziomu 5, zapisuje poziom i przypisuje pociskowi obrażenia oraz wylot (57.0892ms)
+✔ trafienia armat wszystkich poziomów odbierają właściwe HP (17.8141ms)
+✔ silnik bez DOM zbiera zasoby, sprawdza ceny i nalicza drewno po wyrośnięciu sadzonki (13.5719ms)
+✔ ulepszanie producentów pobiera odpowiedni surowiec i zwiększa następną wypłatę (8.2085ms)
+✔ ulepszenie drzewa pobiera drewno i nasiona razem, a brak jednego zasobu blokuje całą operację (40.0939ms)
+✔ darmowy tryb nadal pomija oba koszty ulepszania drzew (3.5387ms)
+✔ naprawa kosztuje ćwierć ceny i przywraca połowę maksymalnego życia (3.0224ms)
+✔ geometria logiczna odpowiada dawnemu testowi prostokątów i progowi kontaktu (5.6899ms)
+✔ migawka odtwarza generator, wzrost, kolejkę fali, trwający atak, pocisk i punktację (67.4675ms)
+✔ wykrzyknik ulepszenia reaguje na wszystkie koszty, maksymalny poziom i usunięcie obiektu (56.3682ms)
+✔ projekcja DOM po przywróceniu pokazuje model, a dane wizualne nie sterują akcjami (31.5869ms)
+✔ formularz końcowy przekazuje rejestr akcji i identyfikator partii (138.3893ms)
+✔ zmiana szerokości okna skaluje rysowanie wroga bez zmiany geometrii partii (25.1014ms)
+✔ start na małym i dużym ekranie zachowuje tę samą geometrię oraz proporcje walki (318.0385ms)
+✔ menu po zakończeniu odblokowuje wybór mapy i rozpoczyna nową partię (70.2314ms)
+✔ naprawy maszyn: koszt według inwestycji, brak nadpłaty, zachowanie ulepszeń i zegarów (32.6787ms)
+✔ panel maszyn ma osobną naprawę również na poziomie 5 i odświeża cenę (22.5134ms)
+✔ jeż: pięć grafik i poziomów HP, koszty ulepszeń, naprawy oraz wznowienie (50.1149ms)
+✔ Escape i wyjście z pełnego ekranu pauzują raz niezależnie od kolejności zdarzeń (52.1971ms)
+✔ wejście w pełny ekran nie pauzuje gry ani nie wznawia istniejącej pauzy (23.6073ms)
+✔ przechwycony Escape otwiera menu w pełnym ekranie, wyjście następuje przyciskiem (27.1295ms)
+✔ odmowa przechwycenia Escape zachowuje bezpieczną pauzę po wyjściu (24.4941ms)
+✔ sklep i skróty wybierają tylko jedną sztukę, nieudane postawienie zachowuje wybór (258.0948ms)
+FarmWars API: błąd usługi UNKNOWN
+✔ oba adaptery współdzielą PostgreSQL, sesje, CSRF, reguły, wynik i idempotencję (1914.4479ms)
+✔ Workers kieruje API przed assets i bezpiecznie obsługuje awarię bazy (1.2874ms)
+✔ Hyperdrive: transakcja, rollback i zamknięcie połączenia (0.9073ms)
+✔ lokalny emulator Workers serializuje transakcje i zwalnia blokadę po błędzie (131.3254ms)
+✔ kosiarka odblokowuje się dopiero po rundzie 3, ma jeden timer i zbiera jedno istniejące złoże (507.3315ms)
+✔ kosiarka: koszty, 5 poziomów, pauza, wznowienie i maksymalny poziom (123.8606ms)
+✔ stary zapis nie dodaje automatycznego zbierania w rozpoczętej partii (46.8128ms)
+✔ ręczne zebranie nasion dodaje ten sam bufor powiadomień co kamień (30.5866ms)
+✔ serwer odtwarza pełną legalną partię z ulepszeniami kosiarki (838.9811ms)
+✔ animacja zbioru jest wyłącznie wizualna, pauzuje i znika po końcu oraz nowej grze (101.8113ms)
+✖ ponad 4 h / 43 tys. legalnych akcji: Netlify/PostgreSQL i workerd/D1/SQLite DO, restart i zapis (1970.9868ms)
+✔ format kompaktowy zachowuje dokładne czasy i argumenty 200 000 akcji; nieznane kody i nadmiarowe pola odpadają (482.7792ms)
+✔ weryfikacja etapowa po serializacji daje identyczny legalny wynik (4713.201ms)
+✔ PostgreSQL: serwerowy checkpoint, restart, izolacja, konflikt wejścia i finalna idempotencja (6686.8371ms)
+✔ migracja zachowuje stare partie; serwer ustala mapy i odrzuca zmianę parametrów (2223.5517ms)
+﹣ lokalne HTTP: pięć map, rzeczywisty upływ czasu, zapis i filtrowanie historii (1.2943ms) # SKIP
+✔ Normalna: identyczne surowce, RNG, wszystkie kolejki fal i pełna wygrana sprzed zmiany (1012.7848ms)
+✔ pięć map × dziesięć prędkości: surowce, granice, fale, replay i metadane wyniku (3464.3225ms)
+✔ pełna legalna wygrana na każdej mapie daje identyczne punkty w serwerowym replay (8395.7652ms)
+✔ skalowanie fal, wszystkie wiersze i ułamkowe spawny bez podwójnego mnożnika (268.5215ms)
+✔ mobile/tablet: oba obroty blokują duże mapy; komputer i aktywna mapa pozostają stabilne (441.6033ms)
+✔ stary zapis 5×10 bez metadanych nadal się odtwarza; rankingi są rozdzielone (25.8667ms)
+✔ checkpoint każdej mapy zachowuje falę, RNG, zasoby i punktację po wznowieniu (237.8322ms)
+✔ stara wersja reguł jest zgodna wyłącznie z Normalną; błędny snapshot nie zmienia mapy (105.1502ms)
+✔ zmiana mapy jest zablokowana także podczas oczekiwania na rejestrację online (35.0386ms)
+✔ audyt migracji zachowuje źródło i wykrywa zmianę dowolnego rekordu (2378.6221ms)
+﹣ HTTP i PostgreSQL: osobne sesje, legalny replay, wynik, historia i równoległy retry (0.8368ms) # SKIP
+✔ serwer używa aktualnej gospodarki, szybkości, budynków i Masterów (12.0281ms)
+✔ pełna legalna strategia wygrywa 10 fal i jest odtwarzana z identycznym wynikiem (659.5022ms)
+✔ fałszywy wynik, nielegalne akcje i przyspieszenie czasu nie przechodzą weryfikacji (63.7296ms)
+✔ prawdziwy rejestr przeglądarki przechodzi replay po pauzie, zmianie szybkości i przeładowaniu (388.5399ms)
+FarmWars API: błąd usługi UNKNOWN
+✔ PostgreSQL i HTTP: sesje, CSRF, replay, retry, historia, izolacja i awaria (2096.5779ms)
+✔ optymalizacja: identyczny pełny stan sprzed zmiany na 5 mapach × 10 prędkościach (7574.9137ms)
+✔ cache widoków: obrażenia, miganie, ulepszenie, zasoby i wymiana obiektu (85.7415ms)
+✔ pula DOM pocisków: ponowne użycie, brak starej średnicy i poprawna geometria po resize (32.176ms)
+✔ znany hash sprzed optymalizacji działa na wszystkich mapach; nieznany pozostaje odrzucony (415.8571ms)
+﹣ Cloudflare Free QA: rzeczywisty start, upływ czasu, legalny zapis i retry (1.0408ms) # SKIP
+✔ adapter HTTP rejestruje partię raz i odczytuje wszystkie strony prywatnej historii (6.1674ms)
+✔ adapter ponawia połączenie po awarii i pomija API w trybie lokalnym (4.5089ms)
+✖ ranking online pobiera wspólne wyniki i odświeża je przy ponownym otwarciu (1.1253ms)
+✔ stare linki mode=local przez HTTP nadal korzystają z serwera (1.8861ms)
+✔ nieaktualny token sesji jest odświeżany i zapis startu jest ponawiany raz (1.3833ms)
+✔ wynik odzyskuje partię po zmianie cookie również w trakcie etapowej weryfikacji (3.6312ms)
+✖ ranking odnawia wygasłą sesję również podczas odczytu (1.3153ms)
+OK: zapis, nazwy, profile, duplikaty, historia, ranking, przegrane, odczyt i błędy pamięci.
+✔ C:\Users\zylko\Desktop\Gra w HTML\tests\ranking.test.cjs (171.6735ms)
+✔ długi rejestr jest pakowany w przeglądarce, zachowuje wznowienie i wysyła małe kontynuacje zamiast całego replay (280.294ms)
+✔ start czeka na serwerowe ziarno, a akcje i pauza nie wysyłają zapytań (150.7615ms)
+✔ niezapisany wynik i replay przeżywają odświeżenie, udany zapis usuwa tylko zakończoną partię (137.5005ms)
+✔ zapasy: pełne piątki osobno, raz na koniec wygranej i porażki, na każdej mapie i w obu trybach (623.6555ms)
+✔ progi 0/4/5/9/10/14/15 i zachowanie ustawień punktacji w zapisie (22.0106ms)
+✔ rozpoczęte wcześniej partie klasyczne i bez końca zachowują starą punktację na serwerze (4382.1839ms)
+✔ partie sprzed napraw maszyn zachowują bonus zapasów i dają się zapisać (4020.7158ms)
+✔ sekret uruchamia siedem kliknięć domku, nie logo; przerwa resetuje serię (124.4016ms)
+✔ sekret dodaje 2500 punktów raz na grę, zachowuje bonus po wznowieniu i przechodzi walidację rankingu (73.5844ms)
+✔ dotknięcie każdego przedmiotu podświetla wolne pola i pozwala go postawić bez przeciągania (40.2508ms)
+✔ mobilny panel ulepszania pozostaje otwarty po zdarzeniach myszy i zamyka się przy wyborze budowy (23.9814ms)
+✔ telefon i tablet wymagają poziomu, obrót pauzuje grę i nie pozwala wznowić jej w pionie (109.304ms)
+✔ wąskie okno komputera z myszą nie jest blokowane jako telefon (17.8433ms)
+✔ dotknięcie budynku wybiera dolny panel, a ulepszenie i zamknięcie działają bez najeżdżania myszą (23.6646ms)
+✔ wejście do menu i samouczka nie uruchamia generowania zasobów (442.067ms)
+✔ pasek sadzonki ładuje się od zera, zatrzymuje się w pauzie i znika po wzroście (648.6738ms)
+✔ nowa gra pokazuje samouczek mimo wcześniejszego ukończenia, a Pomiń uruchamia jedną pętlę (17.4388ms)
+✔ samouczek nie nalicza czasu, startuje tylko jedna pętla (18.3835ms)
+✔ po przeładowaniu można kontynuować zapis albo zacząć nową grę (182.2865ms)
+✔ uszkodzony zapis wraca do wyboru ustawień zamiast automatycznie rozpoczynać partię (17.4342ms)
+✔ kontynuowanie zapisu zachowuje krok rozpoczętego samouczka (36.4054ms)
+✔ panel przy jeżu pozwala naprawić obiekt i zamyka się po zjechaniu kursorem (24.4376ms)
+✔ tryb usuwania zwraca ćwierć faktycznej ceny i nie zbiera złóż (22.7817ms)
+✔ pauza i ukrycie karty zatrzymują czas i fazę timerów (67.3023ms)
+✔ 100 cykli pauzy nie zmienia identyfikatora i nie tworzy kolejnych pętli (205.6469ms)
+✔ wzrost drzewa i cooldown armaty zachowują czas po pauzie (678.6286ms)
+✔ generowanie całej fali i przejście poziomu nie dodaje RAF ani timerów (653.2819ms)
+✔ zasoby i wzrost nie usuwają elementów przeciwników (28.4449ms)
+✔ zajętość pola śledzi przeciwnika, a nie jego pierwotnego rodzica DOM (21.1171ms)
+✔ atak traci timer po śmierci i zachowuje fazę po pauzie (86.1959ms)
+✔ pociski pokonują ten sam dystans przy 30, 60 i 144 FPS (61.2224ms)
+✔ ostatnie trafienie czyści wszystkie pociski bez błędu pętli (19.5966ms)
+✔ zakończenie usuwa timery, blokuje punkty i wznowienie; nowa instancja resetuje statystyki (205.3586ms)
+✔ godzina przygotowania utrzymuje stałą liczbę timerów i pętli (30526.0159ms)
+✔ 70 przeciwników, 50 armat i wiele pocisków: sprzątanie po końcu gry (764.9993ms)
+✔ dotarcie przeciwnika do domu kończy grę i pozwala zapisać porażkę (205.9811ms)
+✔ wszystkie 10 fal zachowuje zwykłych bossów i dodaje rosnącą liczbę Masterów (5156.7824ms)
+✔ geometria logiczna: kontakt zależy od szerokości pola, a strzał od rozmiaru celu (18.4916ms)
+✔ czysty schemat zawiera tylko sesje, partie z wynikami i limity (3.9031ms)
+✔ publiczny build nie zawiera backendu, migracji ani kopii (1.2878ms)
+OK: czas, pauza, kategorie, duplikaty, zakończenia, eksport, reset i integracja z grą.
+✔ C:\Users\zylko\Desktop\Gra w HTML\tests\score.test.cjs (88.8115ms)
+✔ nicki: typ, długość Unicode, znaki sterujące i tekst przypominający HTML (13.5808ms)
+✔ walidacja nowego wyniku odrzuca niespójne dane i klucze prototypu (8.9286ms)
+✔ historia sprzed wersjonowania reguł i nowych stawek pozostaje niezmieniona (6.0949ms)
+✔ uszkodzone dane nie są nadpisywane ani usuwane (22.8456ms)
+✔ równoległe zapisy i Web Locks: jedna partia zostaje zapisana raz (9.8607ms)
+✔ kopiowanie danych przed kolejką zapisu i reset identyfikatora partii (4.6568ms)
+✔ brak dostępu do Web Locks nie blokuje lokalnego zapisu (5.0213ms)
+✔ nieprawidłowe zdarzenia Score i status nie psują stanu (4.5291ms)
+✔ utrata cookie: prywatny identyfikator odzyskuje partię i umożliwia zapis wyniku (1439.3388ms)
+✔ bazowe tempo 11/10 przyspiesza całą symulację i zachowuje pauzę, zmianę szybkości oraz zapis (619.4149ms)
+✔ dokładnie 10 wartości, domyślne 1× i odczyt preferencji (340.3521ms)
+✔ wszystkie szybkości skalują ruch, zegar i punkty za czas (1973.7304ms)
+✔ 60 rzeczywistych sekund przy 3× daje 180 punktów i 180 sekund symulacji (1811.5621ms)
+✔ delta pocisków działa przy 0,75×, 2× i 3× również przy 10/30/60/144 FPS (960.0965ms)
+✔ zmiana szybkości między klatkami zachowuje poprzedni odcinek ruchu (22.1786ms)
+✔ zmiana w aktywnej grze jest ciągła, a zmiany w pauzie nie dodają czasu (381.1949ms)
+✔ 2× skaluje przygotowanie, wzrost, zasoby, spawn, ostrzał i pociski (1306.0912ms)
+✔ suwak aktualizuje opis, przedział, topbar, CSS i zapis preferencji (241.4943ms)
+✔ koniec gry zamraża oba czasy i historię, a zapis zachowuje pełne statystyki (401.2729ms)
+✔ walidacja odrzuca historię niezgodną z czasem i końcowym mnożnikiem (73.944ms)
+✔ natywny pojedynczy suwak ma skok 0,25 i responsywne style dotyku oraz klawiatury (2.1716ms)
+ℹ tests 176
+ℹ suites 0
+ℹ pass 169
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 112133.6636
+
+✖ failing tests:
+
+test at tests\long-game-http.test.mjs:69:1
+✖ ponad 4 h / 43 tys. legalnych akcji: Netlify/PostgreSQL i workerd/D1/SQLite DO, restart i zapis (1970.9868ms)
+  AssertionError [ERR_ASSERTION]: {"status":422,"body":{"error":"Nie udało się zweryfikować przebiegu partii.","code":"INVALID_REPLAY"}}
+  
+  422 !== 202
+  
+      at exercise (file:///C:/Users/zylko/Desktop/Gra%20w%20HTML/tests/long-game-http.test.mjs:35:12)
+      at async TestContext.<anonymous> (file:///C:/Users/zylko/Desktop/Gra%20w%20HTML/tests/long-game-http.test.mjs:78:23)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 422,
+    expected: 202,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\ranking-http.test.cjs:56:1
+✖ ranking online pobiera wspólne wyniki i odświeża je przy ponownym otwarciu (1.1253ms)
+  ReferenceError: gameState is not defined
+      at Object.getLeaderboard (evalmachine.<anonymous>:212:88)
+      at TestContext.<anonymous> (C:\Users\zylko\Desktop\Gra w HTML\tests\ranking-http.test.cjs:69:39)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\ranking-http.test.cjs:126:1
+✖ ranking odnawia wygasłą sesję również podczas odczytu (1.3153ms)
+  ReferenceError: gameState is not defined
+      at Object.getLeaderboard (evalmachine.<anonymous>:212:88)
+      at TestContext.<anonymous> (C:\Users\zylko\Desktop\Gra w HTML\tests\ranking-http.test.cjs:133:47)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)

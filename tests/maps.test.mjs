@@ -33,8 +33,8 @@ test('pięć map × dziesięć prędkości: surowce, granice, fale, replay i met
     for (const map of mapDefinitions) for (const speed of [0.75,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3]) {
         const engine = createEngine(42, speed, 'map-test', map.id);
         assert.equal(engine.run('gameState.tiles.length'), map.rows * map.columns);
-        assert.equal(engine.run("gameState.tiles.filter(t=>t.object?.type==='grass').length"), Math.round(6 * map.resourceMultiplier));
-        assert.equal(engine.run("gameState.tiles.filter(t=>t.object?.type==='stone').length"), Math.round(11 * map.resourceMultiplier));
+        assert.equal(engine.run("gameState.tiles.filter(t=>t.object?.type==='grass').length"), Math.round(6 * map.rows / 5));
+        assert.equal(engine.run("gameState.tiles.filter(t=>t.object?.type==='stone').length"), Math.round(11 * map.rows / 5));
         assert.equal(engine.run('gameState.tiles.at(-1).column'), map.columns - 1);
         assert.equal(engine.run('gameState.tiles.at(-1).row'), map.rows - 1);
         const summary = JSON.parse(engine.run('advanceGameTo(600000); JSON.stringify(getScoreSummary())'));
@@ -54,7 +54,7 @@ test('pięć map × dziesięć prędkości: surowce, granice, fale, replay i met
 test('pełna legalna wygrana na każdej mapie daje identyczne punkty w serwerowym replay', () => {
     const measurements = [];
     for (const map of mapDefinitions) {
-        const game = simulateBalance(1, { captureReplay:true, mapId:map.id });
+        const game = simulateBalance(1, { strategy:'swarm', cannonColumns:4, captureReplay:true, mapId:map.id });
         assert.equal(game.status,'won',map.id);
         const started = performance.now();
         const cpu = process.cpuUsage();
@@ -78,20 +78,20 @@ test('skalowanie fal, wszystkie wiersze i ułamkowe spawny bez podwójnego mnoż
         for (let level = 1; level <= 10; level++) {
             const counts = JSON.parse(e.run(`gameState.level=${level}; gameState.isInvasionActive=false; gameTimers.clear(); handleInvasionStart();
                 JSON.stringify([...gameTimers.values()].find(t=>t.type==='wave').data.queue.reduce((a,t)=>(a[t]=(a[t]||0)+1,a),{}))`));
-            const base = JSON.parse(e.run(`JSON.stringify(GAME_CONFIG.waves[${level}])`));
+            const base = JSON.parse(e.run('JSON.stringify(getWaveDefinition())'));
             const multiplier = e.run('getWaveEnemyMultiplier()');
             assert.equal(counts.normal, Math.round(base.normal * multiplier));
             assert.equal(counts.boss || 0, Math.round(base.boss * multiplier));
-            assert.equal(counts.master || 0, Math.round(Math.max(0, level - 3) * multiplier));
+            assert.equal(counts.master || 0, Math.round(base.master * multiplier));
         }
         if (map.id !== 'normal') {
             e.run('gameState.level=1; gameState.isInvasionActive=false;gameTimers.clear(); handleInvasionStart();');
-            e.run('advanceGameTo(30000)');
+            e.run('GAME_CONFIG.enemySpeed=0;GAME_CONFIG.bossSpeed=0;advanceGameTo(30000)');
             assert.equal(e.run('new Set(gameState.activeEnemies.map(e=>e.row)).size'), map.rows);
         }
         const count = e.run(`gameState.isInvasionActive=false;gameState.activeEnemies=[];gameState.tiles.forEach(t=>t.object=null);gameState.resourceSpawnRemainders={grass:0,stone:0};
             for(let i=0;i<25;i++) spawnResourceBatch('grass',2);gameState.tiles.filter(t=>t.object).length`);
-        assert.equal(count, map.rows * map.columns);
+        assert.equal(count, map.rows * 10);
         assert.equal(e.run('gameState.resourceSpawnRemainders.grass'), 0);
     }
 });
@@ -154,7 +154,7 @@ test('checkpoint każdej mapy zachowuje falę, RNG, zasoby i punktację po wznow
 });
 
 test('stara wersja reguł jest zgodna wyłącznie z Normalną; błędny snapshot nie zmienia mapy', () => {
-    const e = createEngine(42,3);
+    const e = createLegacyEngine(42,3);
     const summary = JSON.parse(e.run('advanceGameTo(600000);JSON.stringify(getScoreSummary())'));
     const run = { seed:42, initial_speed:3, client_run_id:'legacy',
         rules_version:'f0b6f7d7ddd242dba3afdc4b38bc19c3cada813e11df6055b5c7f75f2664c507', created_at:new Date(Date.now()-86400000) };

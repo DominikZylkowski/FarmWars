@@ -186,6 +186,11 @@ function createGame(storedValues = {}, browser = {}) {
     const run = code => vm.runInContext(code, context);
     for (const file of ['config.js', 'replay_codec.js', 'runtime.js', 'score.js', 'ranking.js', 'ranking_ui.js', 'game_model.js', 'war_logic.js', 'game_view.js', 'replay_client.js', 'main.js']) {
         run(fs.readFileSync(path.join(__dirname, '../js', file), 'utf8'));
+        // Stare regresje pozostają kontraktem zapisów v2. Testy przebudowy
+        // jawnie wybierają balanceVersion: 3, przeglądarka używa domyślnej v3.
+        if (file === 'game_model.js') run(`const initializeHarnessModel = initializeGameModel;
+            initializeGameModel = (seed, epoch, preferences = {}) => initializeHarnessModel(seed, epoch,
+                { balanceVersion: ${browser.balanceVersion ?? 2}, ...preferences });`);
         // Mechanics tests use a neutral clock; tempo tests opt into the production multiplier.
         if (file === 'config.js') run(`GAME_CONFIG.baseGameSpeed = ${browser.baseGameSpeed ?? 1}`);
     }

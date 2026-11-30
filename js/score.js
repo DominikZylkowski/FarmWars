@@ -33,7 +33,7 @@ function resetScore(runId = createLocalId('run')) {
 
 function awardFarmSecretBonus() {
     if (scoreState.status !== 'active' || gameState.gameEnded || scoreState.points.secret) return false;
-    scoreState.points.secret = 2500;
+    scoreState.points.secret = gameState.balanceVersion >= 3 ? GAME_CONFIG.flowBalance.secretBonus : 2500;
     updateScoreTotal();
     return true;
 }
@@ -42,9 +42,9 @@ function updateScoreTotal() {
     scoreState.totalScore = Object.values(scoreState.points).reduce((total, points) => total + points, 0);
 }
 
-function calculateRemainingResourceBonus(resources) {
+function calculateRemainingResourceBonus(resources, limit = Infinity) {
     return Object.entries(resources).reduce((total, [type, count]) =>
-        total + Math.floor(count / 5) * GAME_CONFIG.scoring.remaining[type], 0);
+        total + Math.floor(Math.min(count, limit) / 5) * GAME_CONFIG.scoring.remaining[type], 0);
 }
 
 function updateScoreTime(now = performance.now()) {
@@ -52,7 +52,8 @@ function updateScoreTime(now = performance.now()) {
     const elapsed = now - scoreClockStartedAt;
     scoreState.activeTimeMs = scoreActiveBaselineMs + elapsed;
     scoreState.simulationTimeMs = scoreSimulationBaselineMs + elapsed * getEffectiveGameSpeed();
-    scoreState.points.time = Math.floor(scoreState.simulationTimeMs / 1000) * GAME_CONFIG.scoring.pointsPerSecond;
+    const timeLimit = gameState.balanceVersion >= 3 ? GAME_CONFIG.flowBalance.idleScoreAllowance + scoreState.enemiesDefeated * GAME_CONFIG.flowBalance.timeCreditPerKill : Infinity;
+    scoreState.points.time = Math.floor(Math.min(scoreState.simulationTimeMs / 1000, timeLimit)) * GAME_CONFIG.scoring.pointsPerSecond;
     updateScoreTotal();
 }
 
@@ -85,6 +86,8 @@ function awardScoreForEvent(category, type, eventId) {
         !Object.hasOwn(GAME_CONFIG.scoring[category], type) ||
         !Number.isSafeInteger(eventId) || eventId <= 0) return;
     const events = scoredEvents[category];
+    if (gameState.balanceVersion >= 3 && category === 'items' &&
+        scoreState.itemsCrafted >= GAME_CONFIG.rows * GAME_CONFIG.columns * GAME_CONFIG.flowBalance.itemCreditPerTile + scoreState.enemiesDefeated) return;
     const points = GAME_CONFIG.scoring[category][type];
     if (!eventId || events.has(eventId) || points === undefined) return;
     events.add(eventId);
@@ -102,7 +105,8 @@ function finishScore(status, now = performance.now(), finishedAt = new Date().to
     setScoreClockRunning(false, now);
     if (gameState.resourceBonusEnabled) {
         scoreState.remainingResources = { seeds: gameState.seedCount, wood: gameState.woodCount, stone: gameState.stoneCount };
-        scoreState.points.remaining = calculateRemainingResourceBonus(scoreState.remainingResources);
+        const limit = gameState.balanceVersion >= 3 ? GAME_CONFIG.rows * GAME_CONFIG.columns * GAME_CONFIG.flowBalance.reserveCreditPerTile + scoreState.enemiesDefeated * GAME_CONFIG.flowBalance.reserveCreditPerKill : Infinity;
+        scoreState.points.remaining = calculateRemainingResourceBonus(scoreState.remainingResources, limit);
         updateScoreTotal();
     }
     scoreState.status = status;
@@ -113,7 +117,7 @@ function finishScore(status, now = performance.now(), finishedAt = new Date().to
 function getScoreSummary() {
     updateScoreTime(typeof currentRealTime === 'number' ? currentRealTime : performance.now());
     return {
-        schemaVersion: scoreState.remainingResources ? 4 : 3,
+        schemaVersion: gameState.balanceVersion >= 3 ? 5 : scoreState.remainingResources ? 4 : 3,
         ...(scoreState.remainingResources ? { remainingResources: { ...scoreState.remainingResources } } : {}),
         mapId: activeMapId,
         gameMode: gameState.gameMode,

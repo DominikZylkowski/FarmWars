@@ -14,7 +14,7 @@
   },
   "scripts": {
     "build": "npm run build:engine && node build-static.cjs && sass --no-source-map styles/scss/main.scss dist/styles/css/main.css",
-    "test": "node --test tests/score.test.cjs tests/ranking.test.cjs tests/runtime.test.cjs tests/security.test.cjs tests/schema.test.cjs tests/speed.test.cjs tests/ranking-http.test.cjs tests/game-engine.test.cjs tests/replay-client.test.cjs tests/maps.test.mjs tests/maps-api.test.mjs tests/optimization.test.mjs tests/cloudflare-config.test.mjs tests/enemy-speed.test.mjs tests/endless.test.mjs tests/resource-bonus.test.mjs tests/long-game.test.mjs tests/lawnmower.test.cjs tests/session-recovery.test.mjs tests/combat-effects.test.cjs",
+    "test": "node --test tests/score.test.cjs tests/ranking.test.cjs tests/runtime.test.cjs tests/security.test.cjs tests/schema.test.cjs tests/speed.test.cjs tests/ranking-http.test.cjs tests/game-engine.test.cjs tests/replay-client.test.cjs tests/maps.test.mjs tests/maps-api.test.mjs tests/optimization.test.mjs tests/cloudflare-config.test.mjs tests/enemy-speed.test.mjs tests/endless.test.mjs tests/resource-bonus.test.mjs tests/long-game.test.mjs tests/lawnmower.test.cjs tests/session-recovery.test.mjs tests/combat-effects.test.cjs tests/flow-balance.test.mjs",
     "test:session-browser": "npm run build:engine && node tests/session-recovery-browser.mjs",
     "test:ui": "npm run sass-compile && node tests/mobile-ui-browser.mjs",
     "test:balance": "node --test tests/balance.test.cjs",
@@ -52,7 +52,8 @@
     "test:performance:replays": "node scripts/build-engine.mjs && node tests/replay-performance-matrix.mjs",
     "test:d1": "node scripts/build-engine.mjs && node --test tests/d1-http.test.mjs",
     "test:long:http": "node scripts/build-engine.mjs && node --test tests/long-game-http.test.mjs",
-    "test:balance:combat": "node tests/combat-balance.cjs"
+    "test:balance:combat": "node tests/combat-balance.cjs",
+    "test:balance:flow": "node tests/flow-balance-matrix.cjs"
   },
   "dependencies": {
     "@netlify/database": "^2.0.4",

@@ -1,0 +1,7 @@
+OK 568x320: 4 zakończenia, ranking, brak błędów konsoli
+OK 640x360: 4 zakończenia, ranking, brak błędów konsoli
+OK 844x390: 4 zakończenia, ranking, brak błędów konsoli
+OK 1024x600: 4 zakończenia, ranking, brak błędów konsoli
+OK 768x1024: 4 zakończenia, ranking, brak błędów konsoli
+OK 1280x720: 4 zakończenia, ranking, brak błędów konsoli
+OK 1920x1080: 4 zakończenia, ranking, brak błędów konsoli

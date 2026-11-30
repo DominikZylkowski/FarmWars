@@ -13,6 +13,50 @@ function getMapDefinition(id = activeMapId) {
 }
 
 const GAME_CONFIG = {
+    flowBalance: {
+        preparationSeconds: 90,
+        preparationByWave: [90, 75, 70, 65, 90, 70, 65, 60, 85, 75],
+        startingResources: { seeds: 20, wood: 110, stone: 150 },
+        farmHealth: 3,
+        earlyEnemyHp: 6,
+        playerHitDamage: 3,
+        playerHitIntervalMs: 200,
+        learningEnemyHp: 8,
+        learningBossHp: 24,
+        combatProductionMultiplier: 0.75,
+        mapPressure: 0.15,
+        masterHpMultiplier: 2,
+        endlessHpPerRound: 0.025,
+        statusEffectRecoveryMs: 5000,
+        idleScoreAllowance: 180,
+        timeCreditPerKill: 3,
+        itemCreditPerTile: 2,
+        reserveCreditPerTile: 10,
+        reserveCreditPerKill: 5,
+        secretBonus: 250,
+        treeProductionInterval: 18000,
+        quarryProductionInterval: 18000,
+        treeWoodPerLevel: [6, 8, 11, 14, 18],
+        quarryStonePerLevel: [7, 10, 14, 19, 25],
+        producerUpgradeCosts: [25, 45, 75, 110],
+        cannonDamagePerLevel: [3, 5, 7, 10, 14],
+        cannonUpgradeCosts: [35, 60, 90, 130],
+        hpValues: { tree: 10, cannon: 18, woodFence: 24, stoneWall: 35, quarry: 35, worm: 10, worm_boss: 30 },
+        cannonHpPerLevel: [18, 22, 27, 33, 40],
+        hedgehogHpPerLevel: [35, 50, 70, 95, 125],
+        shop: { cannon: { wood: 40, stone: 80 }, woodFence: { wood: 50 }, stoneWall: { stone: 90 } },
+        waves: [
+            { normal: 5, boss: 0, master: 0 }, { normal: 8, boss: 0, master: 0 },
+            { normal: 11, boss: 1, master: 0 }, { normal: 12, boss: 2, master: 0 },
+            { normal: 12, boss: 2, master: 0 }, { normal: 18, boss: 3, master: 1 },
+            { normal: 22, boss: 4, master: 2 }, { normal: 28, boss: 6, master: 3 },
+            { normal: 22, boss: 5, master: 2 }, { normal: 28, boss: 12, master: 8 }
+        ],
+        waveIntervals: [2800, 2500, 2100, 1500, 2400, 1600, 1400, 1000, 1800, 450],
+        wavePacks: [1, 1, 2, 3, 2, 3, 3, 4, 3, 4],
+        waveNames: ['Pierwsze kroki', 'Rozbudowa', 'Pierwszy boss', 'Natarcie', 'Odbudowa',
+            'Przełamanie', 'Rosnąca presja', 'Oblężenie', 'Przegrupowanie', 'Finał']
+    },
     rulesetId: 'farmwars-1',
     freeLocalPurchases: false,
     baseGameSpeed: 1.1,
@@ -85,14 +129,18 @@ const GAME_CONFIG = {
     }
 };
 
-function createGameState() {
-    const prepTime = GAME_CONFIG.preparationSeconds;
+function createGameState(balanceVersion = 3) {
+    const prepTime = balanceVersion >= 3 ? GAME_CONFIG.flowBalance.preparationSeconds : GAME_CONFIG.preparationSeconds;
+    const resourceScale = balanceVersion >= 3 ? GAME_CONFIG.rows / 5 : getMapDefinition().resourceMultiplier;
     const timedStoneDeposits = Math.ceil(prepTime * 1000 / GAME_CONFIG.spawnIntervals.stone) - 1;
     return {
         mapId: activeMapId,
         gameMode: 'standard',
         resourceBonusEnabled: true,
-        balanceVersion: 2,
+        balanceVersion,
+        farmHealth: balanceVersion >= 3 ? GAME_CONFIG.flowBalance.farmHealth : 1,
+        breaches: 0,
+        nextPlayerHitAt: 0,
         moleAttackAt: 0,
         lawnmowerEnabled: true,
         lawnmowerLevel: 0,
@@ -103,13 +151,13 @@ function createGameState() {
         resourceSpawnRemainders: { grass: 0, stone: 0 },
         gameStarted: false,
         level: 1,
-        seedCount: 0,
-        stoneCount: 0,
-        woodCount: 0,
+        seedCount: balanceVersion >= 3 ? Math.round(GAME_CONFIG.flowBalance.startingResources.seeds * GAME_CONFIG.rows / 5) : 0,
+        stoneCount: balanceVersion >= 3 ? Math.round(GAME_CONFIG.flowBalance.startingResources.stone * GAME_CONFIG.rows / 5) : 0,
+        woodCount: balanceVersion >= 3 ? Math.round(GAME_CONFIG.flowBalance.startingResources.wood * GAME_CONFIG.rows / 5) : 0,
         prepTime,
-        firstWaveStoneBonus: Math.max(0, Math.round(GAME_CONFIG.firstWaveStoneLimit * getMapDefinition().resourceMultiplier) -
-            Math.round(GAME_CONFIG.baseStoneCount * getMapDefinition().resourceMultiplier) -
-            Math.floor(timedStoneDeposits * getMapDefinition().resourceMultiplier)),
+        firstWaveStoneBonus: Math.max(0, Math.round(GAME_CONFIG.firstWaveStoneLimit * resourceScale) -
+            Math.round(GAME_CONFIG.baseStoneCount * resourceScale) -
+            Math.floor(timedStoneDeposits * resourceScale)),
         gamePaused: true,
         gameEnded: false,
         isInvasionActive: false,
@@ -127,6 +175,20 @@ function createGameState() {
 }
 
 const gameState = createGameState();
+
+function balanceValue(key) {
+    return gameState.balanceVersion >= 3 && Object.hasOwn(GAME_CONFIG.flowBalance, key)
+        ? GAME_CONFIG.flowBalance[key] : GAME_CONFIG[key];
+}
+
+function getPreparationSeconds(level = gameState.level) {
+    if (gameState.balanceVersion < 3) return GAME_CONFIG.preparationSeconds;
+    return GAME_CONFIG.flowBalance.preparationByWave[Math.min(9, (level - 1) % 10)];
+}
+
+function getResourceMapMultiplier() {
+    return gameState.balanceVersion >= 3 ? GAME_CONFIG.rows / 5 : getMapDefinition().resourceMultiplier;
+}
 
 function getEffectiveGameSpeed(speed = gameState.gameSpeed) {
     return Number((speed * GAME_CONFIG.baseGameSpeed).toFixed(6));
@@ -222,6 +284,7 @@ function getEnemyImage(enemy) {
 }
 
 function getEnemySkinIndex(enemy) {
+    if (enemy.skinIndex !== undefined) return enemy.skinIndex;
     const count = enemy.type === 'boss' ? bossSkinImages.length : wormSkinImages.length;
     const mixedId = Math.imul(enemy.id, 0x9e3779b1);
     return ((mixedId ^ (mixedId >>> 16)) >>> 0) % count;

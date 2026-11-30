@@ -67,7 +67,9 @@ function runGameTimers(now) {
                 break;
             case 'wave': {
                 const { queue, spawned } = timer.data;
-                spawnEnemy(activeMapId === 'normal' ? Math.floor(gameRandom() * GAME_CONFIG.rows) :
+                const pack = gameState.balanceVersion >= 3 ? GAME_CONFIG.flowBalance.wavePacks[(gameState.level - 1) % 10] : 1;
+                spawnEnemy(gameState.balanceVersion >= 3 ? (Math.floor(spawned / pack) + timer.data.rowOffset) % GAME_CONFIG.rows
+                    : activeMapId === 'normal' ? Math.floor(gameRandom() * GAME_CONFIG.rows) :
                     (spawned + timer.data.rowOffset) % GAME_CONFIG.rows, queue[spawned]);
                 if (++timer.data.spawned >= queue.length) cancelGameTask(id);
                 break;
@@ -159,6 +161,7 @@ function isSnapshotBoardValid(state) {
         if (!hasUniqueId(object) || !Number.isFinite(object.hp)) return false;
         if (object.disabledUntil !== undefined && (!Number.isFinite(object.disabledUntil) || object.disabledUntil < 0 ||
             !['ice', 'electric'].includes(object.disabledEffect))) return false;
+        if (object.effectResistUntil !== undefined && (!Number.isFinite(object.effectResistUntil) || object.effectResistUntil < 0)) return false;
         if (object.type === 'grass' || object.type === 'stone') return [1, 2, 3].includes(object.size);
         if (object.type === 'seedling') return Number.isFinite(object.growthAt);
         if (object.type === 'cannon') return Number.isFinite(object.lastShot) &&
@@ -174,6 +177,7 @@ function isSnapshotBoardValid(state) {
             (Number.isInteger(object.level) && object.level >= 1 && object.level <= GAME_CONFIG.hedgehogHpPerLevel.length);
         return ['tree', 'woodFence'].includes(object.type);
     }) && state.activeEnemies.every(enemy => hasUniqueId(enemy) && inRow(enemy) &&
+        (enemy.skinIndex === undefined || (Number.isInteger(enemy.skinIndex) && enemy.skinIndex >= 0 && enemy.skinIndex < (enemy.type === 'boss' ? 5 : 6))) &&
         inColumn(enemy.currentCol) && ENEMY_TYPES.includes(enemy.type) &&
         [enemy.hp, enemy.maxHp, enemy.offsetX].every(Number.isFinite)) &&
         state.activeProjectiles.every(projectile => hasUniqueId(projectile) && inRow(projectile) &&
@@ -181,7 +185,7 @@ function isSnapshotBoardValid(state) {
             ['originX', 'originY', 'diameter'].every(key => projectile[key] === undefined ||
                 (Number.isFinite(projectile[key]) && projectile[key] > 0 && projectile[key] <= 1)) &&
             (projectile.damage === undefined || (Number.isFinite(projectile.damage) &&
-                GAME_CONFIG.cannonDamagePerLevel.includes(projectile.damage))));
+                (state.balanceVersion >= 3 ? GAME_CONFIG.flowBalance.cannonDamagePerLevel : GAME_CONFIG.cannonDamagePerLevel).includes(projectile.damage))));
 }
 
 function isSnapshotTaskValid(entry, map = getMapDefinition()) {
@@ -216,7 +220,13 @@ function restoreGameState(snapshot, now = 0) {
     if (state) {
         state.balanceVersion ??= 1;
         state.moleAttackAt ??= 0;
-        if (![1, 2].includes(state.balanceVersion) || !Number.isFinite(state.moleAttackAt) || state.moleAttackAt < 0) throw new TypeError('Nieprawidłowy zapis kreta.');
+        state.farmHealth ??= 1;
+        state.breaches ??= 0;
+        state.nextPlayerHitAt ??= 0;
+        if (![1, 2, 3].includes(state.balanceVersion) || !Number.isFinite(state.moleAttackAt) || state.moleAttackAt < 0 ||
+            !Number.isInteger(state.farmHealth) || state.farmHealth < 0 || state.farmHealth > 3 || !Number.isInteger(state.breaches) || state.breaches < 0 ||
+            !Number.isFinite(state.nextPlayerHitAt) || state.nextPlayerHitAt < 0 ||
+            (state.balanceVersion >= 3 && state.farmHealth + state.breaches !== GAME_CONFIG.flowBalance.farmHealth)) throw new TypeError('Nieprawidłowy zapis kreta lub farmy.');
         state.resourceBonusEnabled ??= false;
         state.lawnmowerEnabled ??= false;
         state.lawnmowerLevel ??= 0;

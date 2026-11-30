@@ -14,13 +14,14 @@ const server = createServer((request, response) => {
     if (!target.startsWith(root + sep)) { response.writeHead(404).end(); return; }
     try {
         response.setHeader('Content-Type', ({ '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' })[extname(target)] || 'application/octet-stream');
-        response.end(readFileSync(target));
+        const data=readFileSync(target);
+        response.end(extname(target)==='.html'?data.toString().replace('<head>','<head><meta name="farmwars-visual-test" content="true">'):data);
     } catch { response.writeHead(404).end(); }
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const executablePath = process.env.FARMWARS_BROWSER_PATH || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
 let browser;
-const report = { label, measuredAt: new Date().toISOString(), rulesVersion, rows: [], errors: [],
+const report = { label, scene:process.env.FARMWARS_PERF_SCENE||'stress',balanceVersion:Number(process.env.FARMWARS_PERF_BALANCE||3), measuredAt: new Date().toISOString(), rulesVersion, rows: [], errors: [],
     methodology: 'Headless Chrome 1920x1080; synthetic browser scene independent of RNG after replacing the board and clearing timers; server probe seed 42. All fields level-5 cannons, wave-10 maximum enemies, HP/maxHP 1000000; 2s warm-up, 5s RAF sample. 1% low = 1000 / mean slowest ceil(1% N) frame intervals. CPU sums Chrome processes; RAM is total working set, heap separate. No forced GC or FPS cap. Simulation fixed 10ms. Render/simulation instrumented separately. Node replay CPU excludes HTTP/DB.' };
 mkdirSync('reports/optimization', { recursive: true });
 try {
@@ -34,15 +35,18 @@ try {
     await cdp.send('Performance.enable');
     for (const map of mapDefinitions.filter(map => !process.env.FARMWARS_PERF_MAPS || process.env.FARMWARS_PERF_MAPS.split(',').includes(map.id))) for (const speed of (process.env.FARMWARS_PERF_SPEEDS || '0.75,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3').split(',').map(Number)) {
         await page.goto(`http://127.0.0.1:${server.address().port}/?mode=local`);
-        await page.evaluate(({ mapId, speed }) => {
+        await page.evaluate(({ mapId, speed, balanceVersion, scene }) => {
             selectMapSize(mapId); handleStartButton(); finishTutorial(); setGamePaused(true); gameTimers.clear();
+            gameState.balanceVersion=balanceVersion;
             gameState.level = 10; gameState.isInvasionActive = true;
-            gameState.tiles.forEach(tile => { tile.object = createBoardObject('cannon', { level: 5, hp: 1000000, lastShot: -1000 }); });
-            const m = getMapDefinition().enemyMultiplier;
-            const count = Math.round(50 * m) + Math.round(20 * m) + Math.round(7 * m);
+            gameState.tiles.forEach(tile => { tile.object = scene==='gameplay' && (tile.column<2||tile.column>5) ? null : createBoardObject('cannon', { level: 5, hp: 1000000, lastShot: -1000 }); });
+            const m = scene==='gameplay'?getWaveEnemyMultiplier():getMapDefinition().enemyMultiplier;
+            const definition=scene==='gameplay'?getWaveDefinition():{normal:50,boss:20,master:7};
+            const count = Math.round(definition.normal * m) + Math.round(definition.boss * m) + Math.round((definition.master??7) * m);
             gameState.totalEnemiesInWave = count; gameState.gamePaused = false;
             for (let i = 0; i < count; i++) {
-                spawnEnemy(i % GAME_CONFIG.rows, i < Math.round(7 * m) ? 'master' : 'boss');
+                spawnEnemy(i % GAME_CONFIG.rows, i < Math.round((definition.master??7) * m) ? 'master'
+                    : scene!=='gameplay'||i<Math.round(((definition.master??7)+definition.boss)*m)?'boss':'normal');
                 gameState.activeEnemies.at(-1).hp = gameState.activeEnemies.at(-1).maxHp = 1000000;
             }
             gameState.gamePaused = true; setGameSpeed(speed); renderGameState();
@@ -51,7 +55,7 @@ try {
             renderGameState = function (...args) { const start = performance.now(); const result = render(...args); window.perfSamples.render.push(performance.now() - start); return result; };
             advanceGameTo = function (...args) { const start = performance.now(); const result = advance(...args); window.perfSamples.simulation.push(performance.now() - start); return result; };
             setGamePaused(false);
-        }, { mapId: map.id, speed });
+        }, { mapId: map.id, speed, scene:process.env.FARMWARS_PERF_SCENE||'stress',balanceVersion:Number(process.env.FARMWARS_PERF_BALANCE||3) });
         if (process.env.FARMWARS_PERF_PROMOTE === '1') await page.addStyleTag({ content: '.cannonball, .enemy-worm { will-change: transform; }' });
         if (process.env.FARMWARS_PERF_CONTAIN === '1') await page.addStyleTag({ content: '.game-tile, .enemy-worm { contain: layout style; }' });
         if (process.env.FARMWARS_PERF_CANNON_LAYERS === '1') await page.addStyleTag({ content: '.game-tile__item--cannon { will-change: transform; }' });

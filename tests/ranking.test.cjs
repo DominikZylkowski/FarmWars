@@ -17,6 +17,7 @@ for (const file of ['config.js', 'ranking.js']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', file), 'utf8'), context);
 }
 const run = code => vm.runInContext(code, context);
+run('Object.assign(gameState,createGameState(2));');
 
 (async () => {
     assert.equal(await run('rankingRepository.getLastNickname()'), '');
@@ -132,7 +133,7 @@ const run = code => vm.runInContext(code, context);
         run(fs.readFileSync(path.join(__dirname, '../js', file), 'utf8'));
     }
     for (const endGame of ['gameOver', 'gameWin']) {
-        run(`gameState.gameEnded = false; gameState.gameStarted = true; startScore(); setGamePaused(false); ${endGame}(); renderEndScreenIfNeeded();`);
+        run(`Object.assign(gameState,createGameState(2));gameState.gameEnded = false; gameState.gameStarted = true; startScore(); setGamePaused(false); ${endGame}(); renderEndScreenIfNeeded();`);
         const endScreen = find(body, 'endScreen');
         assert.ok(endScreen, 'Ekran końcowy został wyrenderowany');
         const endForm = endScreen.children.find(child => child.tagName === 'form');

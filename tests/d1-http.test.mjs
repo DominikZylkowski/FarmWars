@@ -62,7 +62,7 @@ test('D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 100 wariantów mapa/pręd
         assert.deepEqual(saved.map(x => x.status), [200, 200], JSON.stringify(saved));
         const history = await call('history', undefined, a);
         assert.equal(history.body.results[0].totalScore, win.summary.totalScore);
-        assert.equal(history.body.results[0].schemaVersion, 4);
+        assert.equal(history.body.results[0].schemaVersion, 5);
         assert.equal(history.body.results[0].points.remaining, win.summary.points.remaining);
         assert.deepEqual(history.body.results[0].remainingResources, win.summary.remainingResources);
         assert.equal(history.body.results[0].validationLevel, 'replay_verified');
@@ -100,7 +100,7 @@ test('D1 + prawdziwy SQLite DO: sesje, zabezpieczenia, 100 wariantów mapa/pręd
         const endlessRun = await call('start', { clientRunId: 'endless-long', gameMode: 'endless' }, b);
         assert.equal(endlessRun.status, 200);
         assert.equal((await call('start', { clientRunId: 'endless-long', gameMode: 'standard' }, b)).status, 409);
-        const longGame = simulateBalance(1, { gameMode: 'endless', captureReplay: true });
+        const longGame = simulateBalance(1, { strategy:'swarm',cannonColumns:4,playUntilMs:1200000,gameMode: 'endless', captureReplay: true });
         assert.ok(longGame.end.wave > 10);
         await db.prepare('UPDATE game_runs SET seed=1,created_at=?1 WHERE id=?2').bind(new Date(Date.now() - 86400000).toISOString(), endlessRun.body.runId).run();
         const longSaved = await call('result', { runId: endlessRun.body.runId, nickname: 'Endless D1', gameMode: 'standard', replay: longGame.replay }, b);

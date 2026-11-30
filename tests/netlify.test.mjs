@@ -19,14 +19,14 @@ test('serwer używa aktualnej gospodarki, szybkości, budynków i Masterów', ()
     const engine = createEngine(42);
     assert.equal(engine.run('GAME_CONFIG.baseGameSpeed'), 1.1);
     assert.equal(engine.run('GAME_CONFIG.baseStoneCount'), 11);
-    assert.equal(engine.run('shopItems.cannon.wood'), 60);
-    assert.equal(engine.run('shopItems.cannon.stone'), 120);
+    assert.equal(engine.run("getShopCost('cannon').wood"), 40);
+    assert.equal(engine.run("getShopCost('cannon').stone"), 80);
     assert.equal(engine.run('shopItems.seedling.seeds'), 20);
     assert.equal(engine.run('GAME_CONFIG.grassPerSpawn'), 2);
     assert.equal(engine.run('GAME_CONFIG.cannonDamagePerLevel[4]'), 8);
     assert.equal(engine.run('GAME_CONFIG.quarryStonePerLevel[4]'), 28);
     engine.run('gameState.level = 10; handleInvasionStart();');
-    assert.equal(engine.run('gameState.totalEnemiesInWave'), 77);
+    assert.equal(engine.run('gameState.totalEnemiesInWave'), 48);
 });
 
 test('pełna legalna strategia wygrywa 10 fal i jest odtwarzana z identycznym wynikiem', () => {
@@ -42,7 +42,7 @@ test('pełna legalna strategia wygrywa 10 fal i jest odtwarzana z identycznym wy
 
 test('fałszywy wynik, nielegalne akcje i przyspieszenie czasu nie przechodzą weryfikacji', () => {
     assert.throws(() => replayResult(runData(), { events: [], endMs: 0 }), error => error.code === 'INVALID_REPLAY');
-    assert.throws(() => replayResult(runData(), { events: [{ at: 0, type: 'place', tileId: 49, item: 'cannon' }], endMs: 200000 }), error => error.code === 'INVALID_REPLAY');
+    assert.throws(() => replayResult(runData(), { events: [{ at: 0, type: 'hit', enemyId: 999999 }], endMs: 200000 }), error => error.code === 'INVALID_REPLAY');
     assert.throws(() => replayResult({ ...runData(), created_at: new Date() }, { events: [], endMs: 200000 }), /Czas gry/);
     assert.throws(() => validateReplay({ events: [{ at: 0, type: '__proto__' }], endMs: 0 }));
     assert.throws(() => validateReplay({ events: [{ at: 1, type: 'hit', enemyId: 1, damage: 999 }], endMs: 1 }));
@@ -52,7 +52,7 @@ test('fałszywy wynik, nielegalne akcje i przyspieszenie czasu nie przechodzą w
 });
 
 test('prawdziwy rejestr przeglądarki przechodzi replay po pauzie, zmianie szybkości i przeładowaniu', async () => {
-    const browser = { baseGameSpeed: 1.1, location: new URL('http://localhost/'), fetch: async url => ({ ok: true,
+    const browser = { balanceVersion:3, baseGameSpeed: 1.1, location: new URL('http://localhost/'), fetch: async url => ({ ok: true,
         json: async () => url.searchParams.get('action') === 'session' ? { csrf: 'token' }
             : { runId: 'a'.repeat(32), seed: 42, gameSpeed: 3, rulesVersion } }) };
     const game = createGame({ gameSpeed: '3' }, browser);

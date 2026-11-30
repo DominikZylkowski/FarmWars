@@ -1,0 +1,282 @@
+{
+  "label": "flow-v3-stress-final",
+  "scene": "stress",
+  "balanceVersion": 3,
+  "measuredAt": "2026-11-30T13:59:50.873Z",
+  "rulesVersion": "2f7a24cc3cd5371ce2885af1ba8bb298c7da269331ef19f5eb30c0a9070daf22",
+  "rows": [
+    {
+      "mapId": "normal",
+      "speed": 1,
+      "fps": 102.96705054382596,
+      "low1": 20.100502512562905,
+      "frameMs": {
+        "mean": 9.711844660194176,
+        "p99": 27.699999999999818
+      },
+      "maxFrameMs": 76.40000000000009,
+      "renderMs": {
+        "mean": 1.5914728681975614,
+        "p99": 2.800000000745058
+      },
+      "simulationMs": {
+        "mean": 0.05755813952261048,
+        "p99": 0.2000000011175871
+      },
+      "heapPeak": 3606113,
+      "projectilesPeak": 95,
+      "enemies": 77,
+      "buildings": 50,
+      "browserCpuMs": 8226.376999999999,
+      "workingSetBytes": 720461824,
+      "replayWallMs": 23.513699999999517,
+      "replayCpuMs": 63
+    },
+    {
+      "mapId": "normal",
+      "speed": 3,
+      "fps": 90.12069378946528,
+      "low1": 28.801843317972516,
+      "frameMs": {
+        "mean": 11.096230598669623,
+        "p99": 34.69999999999982
+      },
+      "maxFrameMs": 34.79999999999973,
+      "renderMs": {
+        "mean": 1.7309734513158952,
+        "p99": 3.400000000372529
+      },
+      "simulationMs": {
+        "mean": 0.09955752216098188,
+        "p99": 0.30000000074505806
+      },
+      "heapPeak": 4060845,
+      "projectilesPeak": 95,
+      "enemies": 77,
+      "buildings": 50,
+      "browserCpuMs": 9583.32,
+      "workingSetBytes": 726282240,
+      "replayWallMs": 21.535299999999552,
+      "replayCpuMs": 63
+    },
+    {
+      "mapId": "large",
+      "speed": 1,
+      "fps": 80.34857691079506,
+      "low1": 21.177467174925848,
+      "frameMs": {
+        "mean": 12.445771144275826,
+        "p99": 41.600000000000364
+      },
+      "maxFrameMs": 48.69999999999982,
+      "renderMs": {
+        "mean": 2.9794044665225017,
+        "p99": 5
+      },
+      "simulationMs": {
+        "mean": 0.0935483871134132,
+        "p99": 0.40000000037252903
+      },
+      "heapPeak": 5125959,
+      "projectilesPeak": 168,
+      "enemies": 111,
+      "buildings": 72,
+      "browserCpuMs": 9731.187999999996,
+      "workingSetBytes": 803479552,
+      "replayWallMs": 22.439699999998993,
+      "replayCpuMs": 31
+    },
+    {
+      "mapId": "large",
+      "speed": 3,
+      "fps": 57.873835039617944,
+      "low1": 22.744503411675574,
+      "frameMs": {
+        "mean": 17.278965517240096,
+        "p99": 41.69999999999982
+      },
+      "maxFrameMs": 48.5,
+      "renderMs": {
+        "mean": 2.9694158075588573,
+        "p99": 6.099999999627471
+      },
+      "simulationMs": {
+        "mean": 0.21271477667198763,
+        "p99": 0.599999999627471
+      },
+      "heapPeak": 5870250,
+      "projectilesPeak": 168,
+      "enemies": 111,
+      "buildings": 72,
+      "browserCpuMs": 10743.493999999999,
+      "workingSetBytes": 813449216,
+      "replayWallMs": 26.597600000000966,
+      "replayCpuMs": 47
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 1,
+      "fps": 59.091272059406286,
+      "low1": 13.48314606741573,
+      "frameMs": {
+        "mean": 16.922972972974232,
+        "p99": 69.5
+      },
+      "maxFrameMs": 76.69999999999982,
+      "renderMs": {
+        "mean": 3.826262626257609,
+        "p99": 7.899999998509884
+      },
+      "simulationMs": {
+        "mean": 0.1545454545906096,
+        "p99": 0.7000000011175871
+      },
+      "heapPeak": 6890819,
+      "projectilesPeak": 266,
+      "enemies": 151,
+      "buildings": 98,
+      "browserCpuMs": 9774.466999999988,
+      "workingSetBytes": 820310016,
+      "replayWallMs": 26.638099999996484,
+      "replayCpuMs": 31
+    },
+    {
+      "mapId": "veryLarge",
+      "speed": 3,
+      "fps": 35.32376813318794,
+      "low1": 17.985611510791248,
+      "frameMs": {
+        "mean": 28.309550561806123,
+        "p99": 55.600000000000364
+      },
+      "maxFrameMs": 55.600000000000364,
+      "renderMs": {
+        "mean": 4.18268156421043,
+        "p99": 7.699999999254942
+      },
+      "simulationMs": {
+        "mean": 0.4184357542024311,
+        "p99": 1.099999999627471
+      },
+      "heapPeak": 6154298,
+      "projectilesPeak": 266,
+      "enemies": 151,
+      "buildings": 98,
+      "browserCpuMs": 10937.32199999998,
+      "workingSetBytes": 853860352,
+      "replayWallMs": 24.56380000000354,
+      "replayCpuMs": 61
+    },
+    {
+      "mapId": "huge",
+      "speed": 1,
+      "fps": 42.93988416217296,
+      "low1": 12.330456226880385,
+      "frameMs": {
+        "mean": 23.288372093023256,
+        "p99": 69.69999999999982
+      },
+      "maxFrameMs": 90.30000000000018,
+      "renderMs": {
+        "mean": 5.369907407409132,
+        "p99": 10.599999999627471
+      },
+      "simulationMs": {
+        "mean": 0.22268518514034372,
+        "p99": 0.6999999992549419
+      },
+      "heapPeak": 7775674,
+      "projectilesPeak": 400,
+      "enemies": 197,
+      "buildings": 128,
+      "browserCpuMs": 10294.806999999992,
+      "workingSetBytes": 899444736,
+      "replayWallMs": 28.345000000001164,
+      "replayCpuMs": 47
+    },
+    {
+      "mapId": "huge",
+      "speed": 3,
+      "fps": 27.45121441785319,
+      "low1": 14.388489208633093,
+      "frameMs": {
+        "mean": 36.428260869567914,
+        "p99": 69.5
+      },
+      "maxFrameMs": 69.5,
+      "renderMs": {
+        "mean": 6.029496402888418,
+        "p99": 10.799999998882413
+      },
+      "simulationMs": {
+        "mean": 0.7251798561740693,
+        "p99": 1.5
+      },
+      "heapPeak": 9355562,
+      "projectilesPeak": 400,
+      "enemies": 197,
+      "buildings": 128,
+      "browserCpuMs": 11484.241999999995,
+      "workingSetBytes": 866160640,
+      "replayWallMs": 24.93340000000171,
+      "replayCpuMs": 31
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 1,
+      "fps": 22.392200380467592,
+      "low1": 8.003201280512217,
+      "frameMs": {
+        "mean": 44.658407079649315,
+        "p99": 111.09999999999945
+      },
+      "maxFrameMs": 138.80000000000018,
+      "renderMs": {
+        "mean": 9.369298245610768,
+        "p99": 16.09999999962747
+      },
+      "simulationMs": {
+        "mean": 0.5894736842039907,
+        "p99": 1.5
+      },
+      "heapPeak": 11273849,
+      "projectilesPeak": 780,
+      "enemies": 308,
+      "buildings": 200,
+      "browserCpuMs": 10745.693000000017,
+      "workingSetBytes": 922718208,
+      "replayWallMs": 35.67250000000058,
+      "replayCpuMs": 31
+    },
+    {
+      "mapId": "gigantic",
+      "speed": 3,
+      "fps": 14.198296204454408,
+      "low1": 9.000900090009045,
+      "frameMs": {
+        "mean": 70.4309859154982,
+        "p99": 111.09999999999945
+      },
+      "maxFrameMs": 111.09999999999945,
+      "renderMs": {
+        "mean": 12.574999999927563,
+        "p99": 28.40000000037253
+      },
+      "simulationMs": {
+        "mean": 2.473611111105937,
+        "p99": 4.299999998882413
+      },
+      "heapPeak": 10585871,
+      "projectilesPeak": 800,
+      "enemies": 308,
+      "buildings": 200,
+      "browserCpuMs": 12381.441999999992,
+      "workingSetBytes": 895356928,
+      "replayWallMs": 31.806299999996554,
+      "replayCpuMs": 62
+    }
+  ],
+  "errors": [],
+  "methodology": "Headless Chrome 1920x1080; synthetic browser scene independent of RNG after replacing the board and clearing timers; server probe seed 42. All fields level-5 cannons, wave-10 maximum enemies, HP/maxHP 1000000; 2s warm-up, 5s RAF sample. 1% low = 1000 / mean slowest ceil(1% N) frame intervals. CPU sums Chrome processes; RAM is total working set, heap separate. No forced GC or FPS cap. Simulation fixed 10ms. Render/simulation instrumented separately. Node replay CPU excludes HTTP/DB.",
+  "browser": "158.0.8127.37"
+}

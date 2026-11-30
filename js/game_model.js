@@ -37,6 +37,7 @@ function isTileOccupied(tile, includeEnemies = true) {
 function getShopCost(item) {
     if (!Object.hasOwn(shopItems, item)) return null;
     if (GAME_CONFIG.freeLocalPurchases) return {};
+    if (gameState.balanceVersion >= 3 && GAME_CONFIG.flowBalance.shop[item]) return GAME_CONFIG.flowBalance.shop[item];
     if (item === 'cannon' && gameState.balanceVersion < 2) return { wood: 100, stone: 200 };
     return shopItems[item];
 }
@@ -58,7 +59,7 @@ function placeItem(tileId, item) {
     }
     const now = getGameTime();
     tile.object = createBoardObject(item, {
-        hp: item === 'seedling' ? 2 : GAME_CONFIG.hpValues[item],
+        hp: item === 'seedling' ? 2 : balanceValue('hpValues')[item],
         placementCost: { ...placementCost }
     });
     if (item === 'stoneWall') tile.object.level = 1;
@@ -69,7 +70,7 @@ function placeItem(tileId, item) {
     }
     if (item === 'quarry') {
         tile.object.level = 1;
-        tile.object.nextStoneAt = now + GAME_CONFIG.quarryProductionInterval;
+        tile.object.nextStoneAt = now + balanceValue('quarryProductionInterval');
     }
     awardScoreForEvent('items', item, tile.object.id);
     return true;
@@ -91,8 +92,8 @@ function collectResource(tileId) {
 function growToTree(tile, now = getGameTime()) {
     if (tile.object?.type !== 'seedling') return;
     tile.object = {
-        id: tile.object.id, type: 'tree', hp: GAME_CONFIG.hpValues.tree,
-        level: 1, nextWoodAt: now + GAME_CONFIG.treeProductionInterval,
+        id: tile.object.id, type: 'tree', hp: balanceValue('hpValues').tree,
+        level: 1, nextWoodAt: now + balanceValue('treeProductionInterval'),
         placementCost: tile.object.placementCost
     };
 }
@@ -101,21 +102,25 @@ function updateTreeGrowth(now) {
     for (const tile of gameState.tiles) {
         const object = tile.object;
         if (object?.type === 'quarry' && now >= object.nextStoneAt) {
-            object.nextStoneAt += GAME_CONFIG.quarryProductionInterval;
-            const stone = GAME_CONFIG.quarryStonePerLevel[(object.level ?? 1) - 1];
+            object.nextStoneAt += balanceValue('quarryProductionInterval');
+            const stone = getProductionYield(balanceValue('quarryStonePerLevel')[(object.level ?? 1) - 1]);
             gameState.stoneCount += stone;
             pendingProduction.stone += stone;
         }
         if (object?.type === 'seedling' && now >= object.growthAt) growToTree(tile, now);
         if (object?.type !== 'tree') continue;
-        object.nextWoodAt ??= now + GAME_CONFIG.treeProductionInterval;
+        object.nextWoodAt ??= now + balanceValue('treeProductionInterval');
         if (now < object.nextWoodAt) continue;
-        object.nextWoodAt += GAME_CONFIG.treeProductionInterval;
-        const wood = GAME_CONFIG.treeWoodPerLevel[(object.level ?? 1) - 1];
+        object.nextWoodAt += balanceValue('treeProductionInterval');
+        const wood = getProductionYield(balanceValue('treeWoodPerLevel')[(object.level ?? 1) - 1]);
         gameState.woodCount += wood;
         pendingProduction.wood += wood;
         awardScoreForEvent('resources', 'tree', object.id);
     }
+}
+
+function getProductionYield(value) {
+    return gameState.balanceVersion >= 3 && gameState.isInvasionActive ? Math.max(1, Math.floor(value * GAME_CONFIG.flowBalance.combatProductionMultiplier)) : value;
 }
 
 function spawnRandomResource(type) {
@@ -134,13 +139,13 @@ function spawnRandomResource(type) {
 }
 
 function spawnInitialResources() {
-    for (let i = 0; i < Math.round(GAME_CONFIG.baseGrassCount * getMapDefinition().resourceMultiplier); i++) spawnRandomResource('grass');
-    for (let i = 0; i < Math.round(GAME_CONFIG.baseStoneCount * getMapDefinition().resourceMultiplier); i++) spawnRandomResource('stone');
+    for (let i = 0; i < Math.round(GAME_CONFIG.baseGrassCount * getResourceMapMultiplier()); i++) spawnRandomResource('grass');
+    for (let i = 0; i < Math.round(GAME_CONFIG.baseStoneCount * getResourceMapMultiplier()); i++) spawnRandomResource('stone');
 }
 
 function spawnResourceBatch(type, baseCount) {
     const remainders = gameState.resourceSpawnRemainders;
-    const credits = (remainders[type] || 0) + baseCount * GAME_CONFIG.rows * GAME_CONFIG.columns;
+    const credits = (remainders[type] || 0) + baseCount * (gameState.balanceVersion >= 3 ? GAME_CONFIG.rows * 10 : GAME_CONFIG.rows * GAME_CONFIG.columns);
     remainders[type] = credits % 50;
     for (let i = 0; i < Math.floor(credits / 50); i++) spawnRandomResource(type);
 }
@@ -150,7 +155,7 @@ function initializeGameModel(seed, epochMs, preferences = {}) {
     pendingProduction.seeds = 0;
     pendingProduction.wood = 0;
     pendingProduction.stone = 0;
-    Object.assign(gameState, createGameState(), {
+    Object.assign(gameState, createGameState(preferences.balanceVersion ?? 3), {
         gameMode: preferences.gameMode === 'endless' ? 'endless' : 'standard',
         gameSpeed: GAME_CONFIG.gameSpeeds.includes(preferences.gameSpeed) ? preferences.gameSpeed : 1,
         tutorialCompleted: preferences.tutorialCompleted === true
@@ -245,7 +250,8 @@ function upgradeLawnmower() {
 }
 
 function getBuildingMaxHp(object) {
-    return object?.type === 'stoneWall' ? GAME_CONFIG.hedgehogHpPerLevel[(object.level ?? 1) - 1] : GAME_CONFIG.hpValues[object?.type];
+    if (gameState.balanceVersion >= 3 && object?.type === 'cannon') return GAME_CONFIG.flowBalance.cannonHpPerLevel[(object.level ?? 1) - 1];
+    return object?.type === 'stoneWall' ? balanceValue('hedgehogHpPerLevel')[(object.level ?? 1) - 1] : balanceValue('hpValues')[object?.type];
 }
 
 function getProducerUpgrade(object) {
@@ -253,30 +259,30 @@ function getProducerUpgrade(object) {
         const level = object.level ?? 1;
         const cost = GAME_CONFIG.hedgehogUpgradeCosts[level - 1];
         return { level, resource: 'stone', maxHp: getBuildingMaxHp(object),
-            nextMaxHp: GAME_CONFIG.hedgehogHpPerLevel[level],
+            nextMaxHp: balanceValue('hedgehogHpPerLevel')[level],
             cost: cost !== undefined && GAME_CONFIG.freeLocalPurchases ? 0 : cost };
     }
     if (object?.type === 'cannon') {
         const level = object.level ?? 1;
-        const cost = GAME_CONFIG.cannonUpgradeCosts[level - 1];
+        const cost = balanceValue('cannonUpgradeCosts')[level - 1];
         return {
             level, resource: 'stone',
-            damage: GAME_CONFIG.cannonDamagePerLevel[level - 1],
-            nextDamage: GAME_CONFIG.cannonDamagePerLevel[level],
+            damage: balanceValue('cannonDamagePerLevel')[level - 1],
+            nextDamage: balanceValue('cannonDamagePerLevel')[level],
             cost: cost !== undefined && GAME_CONFIG.freeLocalPurchases ? 0 : cost
         };
     }
     if (!object || (object.type !== 'tree' && object.type !== 'quarry')) return null;
     const tree = object.type === 'tree';
     const level = object.level ?? 1;
-    const cost = GAME_CONFIG.producerUpgradeCosts[level - 1];
-    const production = tree ? GAME_CONFIG.treeWoodPerLevel : GAME_CONFIG.quarryStonePerLevel;
+    const cost = balanceValue('producerUpgradeCosts')[level - 1];
+    const production = tree ? balanceValue('treeWoodPerLevel') : balanceValue('quarryStonePerLevel');
     return {
         level,
         resource: tree ? 'wood' : 'stone',
         production: production[level - 1],
         nextProduction: production[level],
-        interval: tree ? GAME_CONFIG.treeProductionInterval : GAME_CONFIG.quarryProductionInterval,
+        interval: tree ? balanceValue('treeProductionInterval') : balanceValue('quarryProductionInterval'),
         seedCost: tree && !GAME_CONFIG.freeLocalPurchases ? GAME_CONFIG.treeUpgradeSeedCosts[level - 1] ?? 0 : 0,
         cost: cost !== undefined && GAME_CONFIG.freeLocalPurchases ? 0 : cost
     };
@@ -293,6 +299,7 @@ function upgradeBuilding(tileId, objectId) {
     gameState[balance] -= upgrade.cost;
     gameState.seedCount -= seedCost;
     if (object.type === 'stoneWall') object.hp += upgrade.nextMaxHp - upgrade.maxHp;
+    if (object.type === 'cannon' && gameState.balanceVersion >= 3) object.hp += GAME_CONFIG.flowBalance.cannonHpPerLevel[upgrade.level] - getBuildingMaxHp(object);
     object.level = upgrade.level + 1;
     return true;
 }
@@ -303,9 +310,11 @@ function getFenceRepair(object) {
     const maxHp = getBuildingMaxHp(object);
     const upgradeCost = object.type === 'stoneWall' && !GAME_CONFIG.freeLocalPurchases
         ? GAME_CONFIG.hedgehogUpgradeCosts.slice(0, (object.level ?? 1) - 1).reduce((sum, cost) => sum + cost, 0) : 0;
+    const restoredHp = Math.max(0, Math.min(maxHp / 2, maxHp - object.hp));
     return {
         resource,
-        cost: Math.ceil(((getShopCost(object.type)[resource] ?? 0) + upgradeCost) / 4),
+        cost: Math.ceil(((getShopCost(object.type)[resource] ?? 0) + upgradeCost) *
+            (gameState.balanceVersion >= 3 ? restoredHp / maxHp / 2 : 1 / 4)),
         maxHp,
         repairedHp: Math.min(maxHp, object.hp + maxHp / 2)
     };
@@ -315,9 +324,9 @@ function getBuildingRepair(object) {
     const fence = getFenceRepair(object);
     if (fence) return fence;
     if (!object || !['cannon', 'quarry'].includes(object.type)) return null;
-    const maxHp = GAME_CONFIG.hpValues[object.type];
+    const maxHp = getBuildingMaxHp(object);
     const restoredHp = Math.max(0, Math.min(maxHp / 2, maxHp - object.hp));
-    const upgrades = object.type === 'cannon' ? GAME_CONFIG.cannonUpgradeCosts : GAME_CONFIG.producerUpgradeCosts;
+    const upgrades = object.type === 'cannon' ? balanceValue('cannonUpgradeCosts') : balanceValue('producerUpgradeCosts');
     const baseStone = object.placementCost?.stone ?? (object.type === 'cannon' && gameState.balanceVersion < 2 ? 200 : shopItems[object.type].stone);
     const investment = baseStone + upgrades.slice(0, (object.level ?? 1) - 1).reduce((sum, cost) => sum + cost, 0);
     return {
@@ -365,9 +374,16 @@ function applyGameAction(action) {
         case 'upgrade': return upgradeBuilding(action.tileId, action.objectId);
         case 'repair': return repairBuilding(action.tileId, action.objectId);
         case 'remove': return removeBuilding(action.tileId);
-        case 'hit': return damageEnemy(findEnemyById(action.enemyId), 2);
+        case 'hit': return hitEnemy(action.enemyId);
         default: return false;
     }
+}
+
+function hitEnemy(enemyId) {
+    if (gameState.balanceVersion >= 3 && getGameTime() + 0.000001 < gameState.nextPlayerHitAt) return false;
+    const applied = damageEnemy(findEnemyById(enemyId), gameState.balanceVersion >= 3 ? GAME_CONFIG.flowBalance.playerHitDamage : 2);
+    if (applied && gameState.balanceVersion >= 3) gameState.nextPlayerHitAt = getGameTime() + GAME_CONFIG.flowBalance.playerHitIntervalMs;
+    return applied;
 }
 
 function endGame(status) {

@@ -1,0 +1,119 @@
+{
+  "balanceVersion": 2,
+  "mapId": "large",
+  "gameSpeed": 1.75,
+  "profile": "novice",
+  "seed": 1,
+  "status": "lost",
+  "initialResources": {
+    "grass": 9,
+    "stone": 16,
+    "seedsAvailable": 16,
+    "stoneAvailable": 30
+  },
+  "preparations": [
+    {
+      "realSeconds": 0.25,
+      "wave": 1,
+      "preparation": true,
+      "maxed": false,
+      "stone": 0,
+      "seeds": 0,
+      "wood": 0,
+      "farmHealth": 1,
+      "breaches": 0,
+      "trees": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "quarries": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cannons": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "firstMax": null,
+  "finalPreparation": null,
+  "lastPreparation": null,
+  "hits": 12,
+  "milestones": {
+    "seedling": {
+      "realSeconds": 17,
+      "simulationSeconds": 32.725,
+      "wave": 1
+    },
+    "tree": {
+      "realSeconds": 25,
+      "simulationSeconds": 48.125,
+      "wave": 1
+    },
+    "quarry": {
+      "realSeconds": 72,
+      "simulationSeconds": 138.6,
+      "wave": 1
+    }
+  },
+  "end": {
+    "realSeconds": 79.53766233766233,
+    "wave": 1,
+    "preparation": true,
+    "maxed": false,
+    "stone": 8,
+    "seeds": 48,
+    "wood": 16,
+    "farmHealth": 1,
+    "breaches": 0,
+    "trees": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "quarries": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cannons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

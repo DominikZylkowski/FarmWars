@@ -217,7 +217,7 @@ test('samouczek nie nalicza czasu, startuje tylko jedna pętla', () => {
     const game = createGame({ farmwarsTutorialCompleted: '1' });
     game.run('handleStartButton(); togglePause();');
     assert.equal(game.run('gameState.tutorialVisible'), true);
-    assert.equal(game.document.getElementById('tutorialStepProgress').textContent, '1/6');
+    assert.equal(game.document.getElementById('tutorialStepProgress').textContent, '1/7');
     game.run('advanceTutorial(); advanceTutorial(); advanceTutorial();');
     assert.match(game.document.getElementById('tutorialStepText').textContent, /30 kamienia i 50 drewna/);
     game.advance(20000);
@@ -287,7 +287,7 @@ test('kontynuowanie zapisu zachowuje krok rozpoczętego samouczka', () => {
     resumed.document.getElementById('continueSavedGameButton').onclick();
     assert.equal(resumed.run('gameState.tutorialVisible'), true);
     assert.equal(resumed.run('gameState.tutorialStep'), 2);
-    assert.equal(resumed.document.getElementById('tutorialStepProgress').textContent, '3/6');
+    assert.equal(resumed.document.getElementById('tutorialStepProgress').textContent, '3/7');
     assert.equal(resumed.run('gameState.gamePaused'), true);
     assert.equal(resumed.frames.size, 0);
 });

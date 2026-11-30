@@ -1,0 +1,783 @@
+{
+  "balanceVersion": 3,
+  "gameMode": "standard",
+  "mapId": "large",
+  "seed": 1,
+  "profile": "economy",
+  "status": "won",
+  "initialResources": {
+    "grass": 7,
+    "stone": 13,
+    "seedsAvailable": 10,
+    "stoneAvailable": 24
+  },
+  "preparations": [
+    {
+      "realSeconds": 0.25,
+      "wave": 1,
+      "preparation": true,
+      "maxed": false,
+      "stone": 180,
+      "seeds": 24,
+      "wood": 132,
+      "farmHealth": 3,
+      "breaches": 0,
+      "trees": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "quarries": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cannons": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "realSeconds": 95,
+      "wave": 2,
+      "preparation": true,
+      "maxed": false,
+      "stone": 2,
+      "seeds": 5,
+      "wood": 17,
+      "farmHealth": 3,
+      "breaches": 0,
+      "trees": [
+        2,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "quarries": [
+        4,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cannons": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "realSeconds": 181.75,
+      "wave": 3,
+      "preparation": true,
+      "maxed": false,
+      "stone": 19,
+      "seeds": 11,
+      "wood": 42,
+      "farmHealth": 3,
+      "breaches": 0,
+      "trees": [
+        3,
+        2,
+        2,
+        2,
+        0,
+        0
+      ],
+      "quarries": [
+        4,
+        4,
+        3,
+        0,
+        0,
+        0
+      ],
+      "cannons": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "realSeconds": 267,
+      "wave": 4,
+      "preparation": true,
+      "maxed": false,
+      "stone": 37,
+      "seeds": 0,
+      "wood": 39,
+      "farmHealth": 3,
+      "breaches": 0,
+      "trees": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        0
+      ],
+      "quarries": [
+        4,
+        4,
+        4,
+        4,
+        0,
+        0
+      ],
+      "cannons": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "realSeconds": 345.25,
+      "wave": 5,
+      "preparation": true,
+      "maxed": false,
+      "stone": 78,
+      "seeds": 0,
+      "wood": 131,
+      "farmHealth": 3,
+      "breaches": 0,
+      "trees": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        1
+      ],
+      "quarries": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "cannons": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "realSeconds": 457.25,
+      "wave": 6,
+      "preparation": true,
+      "maxed": false,
+      "stone": 45,
+      "seeds": 8,
+      "wood": 179,
+      "farmHealth": 3,
+      "breaches": 0,
+      "trees": [
+        4,
+        4,
+        3,
+        3,
+        3,
+        3
+      ],
+      "quarries": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "cannons": [
+        3,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "realSeconds": 555,
+      "wave": 7,
+      "preparation": true,
+      "maxed": false,
+      "stone": 46,
+      "seeds": 10,
+      "wood": 215,
+      "farmHealth": 3,
+      "breaches": 0,
+      "trees": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "quarries": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "cannons": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "realSeconds": 652.5,
+      "wave": 8,
+      "preparation": true,
+      "maxed": false,
+      "stone": 1,
+      "seeds": 14,
+      "wood": 315,
+      "farmHealth": 3,
+      "breaches": 0,
+      "trees": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "quarries": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "cannons": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "realSeconds": 746.5,
+      "wave": 9,
+      "preparation": true,
+      "maxed": false,
+      "stone": 29,
+      "seeds": 9,
+      "wood": 583,
+      "farmHealth": 3,
+      "breaches": 0,
+      "trees": [
+        5,
+        5,
+        5,
+        4,
+        4,
+        4
+      ],
+      "quarries": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "cannons": [
+        4,
+        4,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "realSeconds": 873.5,
+      "wave": 10,
+      "preparation": true,
+      "maxed": false,
+      "stone": 3,
+      "seeds": 2,
+      "wood": 999,
+      "farmHealth": 3,
+      "breaches": 0,
+      "trees": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "quarries": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "cannons": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  ],
+  "firstMax": null,
+  "finalPreparation": {
+    "realSeconds": 873.5,
+    "wave": 10,
+    "preparation": true,
+    "maxed": false,
+    "stone": 3,
+    "seeds": 2,
+    "wood": 999,
+    "farmHealth": 3,
+    "breaches": 0,
+    "trees": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "quarries": [
+      5,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "cannons": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "lastPreparation": {
+    "realSeconds": 940.75,
+    "wave": 10,
+    "preparation": true,
+    "maxed": false,
+    "stone": 90,
+    "seeds": 36,
+    "wood": 1431,
+    "farmHealth": 3,
+    "breaches": 0,
+    "trees": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "quarries": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      4
+    ],
+    "cannons": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "hits": 888,
+  "milestones": {
+    "seedling": {
+      "realSeconds": 1,
+      "simulationSeconds": 1.1,
+      "wave": 1
+    },
+    "quarry": {
+      "realSeconds": 2,
+      "simulationSeconds": 2.2,
+      "wave": 1
+    },
+    "tree": {
+      "realSeconds": 15,
+      "simulationSeconds": 16.5,
+      "wave": 1
+    },
+    "cannon": {
+      "realSeconds": 359,
+      "simulationSeconds": 394.90000000000003,
+      "wave": 5
+    }
+  },
+  "end": {
+    "realSeconds": 970,
+    "wave": 10,
+    "preparation": true,
+    "maxed": false,
+    "stone": 66,
+    "seeds": 36,
+    "wood": 1574,
+    "farmHealth": 3,
+    "breaches": 0,
+    "trees": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "quarries": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "cannons": [
+      5,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "waveStats": [
+    {
+      "wave": 1,
+      "startedAt": 0.25,
+      "combatStartedAt": 82,
+      "hits": 12,
+      "peakEnemies": 1,
+      "stone": 2,
+      "wood": 17,
+      "cannons": 0,
+      "upgrades": 9,
+      "lostTotal": 0,
+      "idleSeconds": 65.75,
+      "farmHealth": 3,
+      "breaches": 0,
+      "defenseValue": {
+        "wood": 0,
+        "stone": 0
+      },
+      "finishedAt": 95
+    },
+    {
+      "wave": 2,
+      "startedAt": 95,
+      "combatStartedAt": 162.75,
+      "hits": 20,
+      "peakEnemies": 1,
+      "stone": 19,
+      "wood": 42,
+      "cannons": 0,
+      "upgrades": 13,
+      "lostTotal": 0,
+      "idleSeconds": 125.75,
+      "farmHealth": 3,
+      "breaches": 0,
+      "defenseValue": {
+        "wood": 0,
+        "stone": 90
+      },
+      "finishedAt": 181.75
+    },
+    {
+      "wave": 3,
+      "startedAt": 181.75,
+      "combatStartedAt": 244.75,
+      "hits": 47,
+      "peakEnemies": 2,
+      "stone": 37,
+      "wood": 39,
+      "cannons": 0,
+      "upgrades": 21,
+      "lostTotal": 0,
+      "idleSeconds": 175.5,
+      "farmHealth": 3,
+      "breaches": 0,
+      "defenseValue": {
+        "wood": 0,
+        "stone": 180
+      },
+      "finishedAt": 267
+    },
+    {
+      "wave": 4,
+      "startedAt": 267,
+      "combatStartedAt": 325.5,
+      "hits": 61,
+      "peakEnemies": 2,
+      "stone": 78,
+      "wood": 131,
+      "cannons": 0,
+      "upgrades": 28,
+      "lostTotal": 0,
+      "idleSeconds": 221.25,
+      "farmHealth": 3,
+      "breaches": 0,
+      "defenseValue": {
+        "wood": 0,
+        "stone": 180
+      },
+      "finishedAt": 345.25
+    },
+    {
+      "wave": 5,
+      "startedAt": 345.25,
+      "combatStartedAt": 426.5,
+      "hits": 77,
+      "peakEnemies": 2,
+      "stone": 45,
+      "wood": 179,
+      "cannons": 4,
+      "upgrades": 41,
+      "lostTotal": 0,
+      "idleSeconds": 284.75,
+      "farmHealth": 3,
+      "breaches": 0,
+      "defenseValue": {
+        "wood": 160,
+        "stone": 880
+      },
+      "finishedAt": 457.25
+    },
+    {
+      "wave": 6,
+      "startedAt": 457.25,
+      "combatStartedAt": 520,
+      "hits": 117,
+      "peakEnemies": 3,
+      "stone": 46,
+      "wood": 215,
+      "cannons": 8,
+      "upgrades": 51,
+      "lostTotal": 0,
+      "idleSeconds": 332.75,
+      "farmHealth": 3,
+      "breaches": 0,
+      "defenseValue": {
+        "wood": 320,
+        "stone": 1520
+      },
+      "finishedAt": 555
+    },
+    {
+      "wave": 7,
+      "startedAt": 555,
+      "combatStartedAt": 613.75,
+      "hits": 143,
+      "peakEnemies": 2,
+      "stone": 1,
+      "wood": 315,
+      "cannons": 12,
+      "upgrades": 61,
+      "lostTotal": 0,
+      "idleSeconds": 376.5,
+      "farmHealth": 3,
+      "breaches": 0,
+      "defenseValue": {
+        "wood": 480,
+        "stone": 2220
+      },
+      "finishedAt": 652.5
+    },
+    {
+      "wave": 8,
+      "startedAt": 652.5,
+      "combatStartedAt": 706.5,
+      "hits": 158,
+      "peakEnemies": 4,
+      "stone": 29,
+      "wood": 583,
+      "cannons": 12,
+      "upgrades": 66,
+      "lostTotal": 0,
+      "idleSeconds": 419.25,
+      "farmHealth": 3,
+      "breaches": 0,
+      "defenseValue": {
+        "wood": 480,
+        "stone": 2820
+      },
+      "finishedAt": 746.5
+    },
+    {
+      "wave": 9,
+      "startedAt": 746.5,
+      "combatStartedAt": 823.75,
+      "hits": 137,
+      "peakEnemies": 2,
+      "stone": 3,
+      "wood": 999,
+      "cannons": 12,
+      "upgrades": 79,
+      "lostTotal": 0,
+      "idleSeconds": 485,
+      "farmHealth": 3,
+      "breaches": 0,
+      "defenseValue": {
+        "wood": 480,
+        "stone": 3720
+      },
+      "finishedAt": 873.5
+    },
+    {
+      "wave": 10,
+      "startedAt": 873.5,
+      "combatStartedAt": 941,
+      "hits": 116,
+      "peakEnemies": 10,
+      "stone": 66,
+      "wood": 1574,
+      "cannons": 12,
+      "upgrades": 85,
+      "lostTotal": 0,
+      "idleSeconds": 539,
+      "farmHealth": 3,
+      "breaches": 0,
+      "defenseValue": {
+        "wood": 480,
+        "stone": 3850
+      },
+      "finishedAt": 970
+    }
+  ],
+  "activity": {
+    "built": 30,
+    "upgraded": 85,
+    "removed": 0,
+    "lost": 0,
+    "idleMs": 539000
+  },
+  "failureReason": null
+}

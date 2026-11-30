@@ -1,0 +1,19 @@
+✔ v3: od początku można zbudować drzewo, kamieniołom i armatę (69.2718ms)
+✔ v3: trzy punkty ochrony; przebicie nie daje punktów za zabicie (39.121ms)
+✔ v3: próg ręcznych trafień rośnie stopniowo, bez osłabiania gracza w rundzie 3 (9.2151ms)
+✔ v3: autoclicker nie omija czasu odnowienia ataku (7.1304ms)
+✔ v3: cykl napięcia i odpoczynku, pierwszy Master w rundzie 6 (3.8333ms)
+✔ v3: produkcja, koszty ulepszeń i naprawy odpowiadają wspólnej konfiguracji (43.0574ms)
+✔ v3: lód nie może odnawiać zamrożenia bez końca (24.6826ms)
+✔ v3: bezczynność, zapasy i budowanie w kółko mają ograniczony bonus (24.1247ms)
+✔ v3: sekret jest małym jednorazowym bonusem, a nie głównym źródłem punktów (22.5523ms)
+✔ v3: pięć map i dziesięć prędkości zachowują ten sam stan w czasie gry (575.3978ms)
+✔ v2: rozpoczęta partia jest weryfikowana przez zachowany silnik v2 (1052.92ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2053.7067

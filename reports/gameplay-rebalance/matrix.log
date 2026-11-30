@@ -1,0 +1,158 @@
+2 standard normal 1 novice lost 2
+2 standard normal 1 regular lost 4
+2 standard normal 1 experienced won 10
+2 standard normal 1 economy won 10
+2 standard normal 1 defense won 10
+2 standard normal 1 upgrade won 10
+2 standard normal 1 swarm won 10
+2 standard normal 1 turtle lost 9
+2 standard normal 1 exploit lost 6
+2 standard normal 42 novice lost 2
+2 standard normal 42 regular lost 4
+2 standard normal 42 experienced won 10
+2 standard normal 42 economy won 10
+2 standard normal 42 defense won 10
+2 standard normal 42 upgrade won 10
+2 standard normal 42 swarm won 10
+2 standard normal 42 turtle lost 8
+2 standard normal 42 exploit lost 6
+2 standard normal 99 novice lost 2
+2 standard normal 99 regular lost 5
+2 standard normal 99 experienced won 10
+2 standard normal 99 economy won 10
+2 standard normal 99 defense won 10
+2 standard normal 99 upgrade won 10
+2 standard normal 99 swarm won 10
+2 standard normal 99 turtle lost 8
+2 standard normal 99 exploit lost 6
+2 standard large 1 novice lost 2
+2 standard large 1 regular lost 4
+2 standard large 1 experienced won 10
+2 standard large 1 economy won 10
+2 standard large 1 defense won 10
+2 standard large 1 upgrade won 10
+2 standard large 1 swarm won 10
+2 standard large 1 turtle lost 7
+2 standard large 1 exploit lost 5
+2 standard large 42 novice lost 2
+2 standard large 42 regular lost 4
+2 standard large 42 experienced won 10
+2 standard large 42 economy won 10
+2 standard large 42 defense won 10
+2 standard large 42 upgrade won 10
+2 standard large 42 swarm won 10
+2 standard large 42 turtle lost 7
+2 standard large 42 exploit lost 5
+2 standard large 99 novice lost 1
+2 standard large 99 regular lost 4
+2 standard large 99 experienced won 10
+2 standard large 99 economy won 10
+2 standard large 99 defense won 10
+2 standard large 99 upgrade won 10
+2 standard large 99 swarm won 10
+2 standard large 99 turtle lost 7
+2 standard large 99 exploit lost 5
+2 standard veryLarge 1 novice lost 1
+2 standard veryLarge 1 regular lost 4
+2 standard veryLarge 1 experienced won 10
+2 standard veryLarge 1 economy won 10
+2 standard veryLarge 1 defense won 10
+2 standard veryLarge 1 upgrade won 10
+2 standard veryLarge 1 swarm won 10
+2 standard veryLarge 1 turtle lost 6
+2 standard veryLarge 1 exploit lost 5
+2 standard veryLarge 42 novice lost 1
+2 standard veryLarge 42 regular lost 3
+2 standard veryLarge 42 experienced won 10
+2 standard veryLarge 42 economy won 10
+2 standard veryLarge 42 defense won 10
+2 standard veryLarge 42 upgrade won 10
+2 standard veryLarge 42 swarm won 10
+2 standard veryLarge 42 turtle lost 5
+2 standard veryLarge 42 exploit lost 5
+2 standard veryLarge 99 novice lost 1
+2 standard veryLarge 99 regular lost 3
+2 standard veryLarge 99 experienced won 10
+2 standard veryLarge 99 economy won 10
+2 standard veryLarge 99 defense won 10
+2 standard veryLarge 99 upgrade won 10
+2 standard veryLarge 99 swarm won 10
+2 standard veryLarge 99 turtle lost 6
+2 standard veryLarge 99 exploit lost 5
+2 standard huge 1 novice lost 1
+2 standard huge 1 regular lost 3
+2 standard huge 1 experienced won 10
+2 standard huge 1 economy won 10
+2 standard huge 1 defense won 10
+2 standard huge 1 upgrade won 10
+2 standard huge 1 swarm won 10
+2 standard huge 1 turtle lost 5
+2 standard huge 1 exploit lost 4
+2 standard huge 42 novice lost 1
+2 standard huge 42 regular lost 3
+2 standard huge 42 experienced won 10
+2 standard huge 42 economy won 10
+2 standard huge 42 defense won 10
+2 standard huge 42 upgrade won 10
+2 standard huge 42 swarm won 10
+2 standard huge 42 turtle lost 5
+2 standard huge 42 exploit lost 4
+2 standard huge 99 novice lost 1
+2 standard huge 99 regular lost 3
+2 standard huge 99 experienced won 10
+2 standard huge 99 economy won 10
+2 standard huge 99 defense won 10
+2 standard huge 99 upgrade won 10
+2 standard huge 99 swarm won 10
+2 standard huge 99 turtle lost 5
+2 standard huge 99 exploit lost 4
+2 standard gigantic 1 novice lost 1
+2 standard gigantic 1 regular lost 3
+2 standard gigantic 1 experienced lost 4
+2 standard gigantic 1 economy won 10
+2 standard gigantic 1 defense lost 4
+2 standard gigantic 1 upgrade lost 4
+2 standard gigantic 1 swarm won 10
+2 standard gigantic 1 turtle lost 4
+2 standard gigantic 1 exploit lost 4
+2 standard gigantic 42 novice lost 1
+2 standard gigantic 42 regular lost 3
+2 standard gigantic 42 experienced lost 5
+2 standard gigantic 42 economy won 10
+2 standard gigantic 42 defense lost 5
+2 standard gigantic 42 upgrade lost 5
+2 standard gigantic 42 swarm won 10
+2 standard gigantic 42 turtle lost 4
+2 standard gigantic 42 exploit lost 4
+2 standard gigantic 99 novice lost 1
+2 standard gigantic 99 regular lost 3
+2 standard gigantic 99 experienced lost 4
+2 standard gigantic 99 economy won 10
+2 standard gigantic 99 defense lost 4
+2 standard gigantic 99 upgrade lost 4
+2 standard gigantic 99 swarm won 10
+2 standard gigantic 99 turtle lost 4
+2 standard gigantic 99 exploit lost 4
+2 endless normal 1 novice lost 2
+2 endless normal 1 regular lost 4
+node:fs:2413
+    return binding.writeFileUtf8(
+                   ^
+
+Error: UNKNOWN: unknown error, open 'C:\Users\zylko\Desktop\Gra w HTML\reports\gameplay-rebalance\matrix.json'
+    at Object.writeFileSync (node:fs:2413:20)
+    at Object.<anonymous> (C:\Users\zylko\Desktop\Gra w HTML\tests\flow-balance-matrix.cjs:23:16)
+    at Module._compile (node:internal/modules/cjs/loader:1812:14)
+    at Object..js (node:internal/modules/cjs/loader:1943:10)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  errno: -4094,
+  code: 'UNKNOWN',
+  syscall: 'open',
+  path: 'C:\\Users\\zylko\\Desktop\\Gra w HTML\\reports\\gameplay-rebalance\\matrix.json'
+}
+
+Node.js v24.14.0
