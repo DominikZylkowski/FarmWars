@@ -10,7 +10,7 @@ const server=createServer((request,response)=>{
     if(!file.startsWith(root+sep))return response.writeHead(404).end();
     try{let data=readFileSync(file);const ext=extname(file);
         if(ext==='.html')data=data.toString().replace('<head>','<head><meta name="farmwars-visual-test" content="true">');
-        response.setHeader('Content-Type',{'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml'}[ext]??'application/octet-stream');response.end(data);
+        response.setHeader('Content-Type',{'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'}[ext]??'application/octet-stream');response.end(data);
     }catch{response.writeHead(404).end();}
 });
 await new Promise(done=>server.listen(0,'127.0.0.1',done));
@@ -58,7 +58,7 @@ try{
         assert.equal(await page.evaluate(()=>gameState.gameEnded),false);
         await page.keyboard.press('Escape');
         assert.equal(await page.evaluate(()=>gameState.gamePaused),true);
-        assert.match(await page.locator('#waveForecast').textContent(),/Pierwszy boss/);
+        assert.equal(await page.locator('#waveForecast').count(), 0);
         const before=await page.evaluate(()=>getGameTime());
         await page.evaluate(()=>{window.testNow+=5000;advanceGameTo(window.testNow);});
         assert.equal(await page.evaluate(()=>getGameTime()),before);

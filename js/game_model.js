@@ -140,7 +140,7 @@ function spawnRandomResource(type) {
 
 function spawnInitialResources() {
     for (let i = 0; i < Math.round(GAME_CONFIG.baseGrassCount * getResourceMapMultiplier()); i++) spawnRandomResource('grass');
-    for (let i = 0; i < Math.round(GAME_CONFIG.baseStoneCount * getResourceMapMultiplier()); i++) spawnRandomResource('stone');
+    for (let i = 0; i < Math.round(balanceValue('baseStoneCount') * getResourceMapMultiplier()); i++) spawnRandomResource('stone');
 }
 
 function spawnResourceBatch(type, baseCount) {
@@ -195,12 +195,16 @@ function getMoleInterval(level = gameState.lawnmowerLevel) {
     return (gameState.balanceVersion >= 2 ? GAME_CONFIG.moleAttackIntervals : GAME_CONFIG.lawnmowerIntervals)[level - 1];
 }
 
+function getMoleAttackChance(level = gameState.lawnmowerLevel) {
+    return (Math.round((gameState.moleBaseAttackChance ?? 0.35) * 100) + (level - 1) * 5) / 100;
+}
+
 function collectWithLawnmower() {
     if (!gameState.lawnmowerEnabled || !gameState.lawnmowerLevel || gameState.gamePaused || gameState.gameEnded) return;
     if (gameState.balanceVersion >= 2 && gameState.isInvasionActive && getGameTime() >= gameState.moleAttackAt) {
         gameState.moleAttackAt = getGameTime() + GAME_CONFIG.moleAttackIntervals[gameState.lawnmowerLevel - 1];
         const targets = gameState.activeEnemies.filter(enemy => enemy.type === 'normal');
-        if (targets.length && moleRandom() < GAME_CONFIG.moleAttackChance + (gameState.lawnmowerLevel - 1) * 0.05) {
+        if (targets.length && moleRandom() < getMoleAttackChance()) {
             const target = targets[Math.floor(moleRandom() * targets.length)];
             damageEnemy(target, target.hp);
             return;

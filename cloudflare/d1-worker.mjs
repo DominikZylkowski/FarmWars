@@ -6,7 +6,7 @@ import { createDurableRouter, CLIENT_IP_HEADER } from './durable-router.mjs';
 export class D1ReplayVerifier extends DurableObject {
     constructor(ctx, env) {
         super(ctx, env);
-        this.handler = createHandler({ transact: createD1Access(env) });
+        this.handler = createHandler({ transact: createD1Access(env), env });
     }
 
     fetch(request) {

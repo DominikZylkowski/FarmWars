@@ -13,7 +13,7 @@ const server = createServer((request, response) => {
     const target = resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname.replace(/^\/$/, '/index.html')));
     if (!target.startsWith(root + sep)) { response.writeHead(404).end(); return; }
     try {
-        response.setHeader('Content-Type', ({ '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' })[extname(target)] || 'application/octet-stream');
+        response.setHeader('Content-Type', ({ '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' })[extname(target)] || 'application/octet-stream');
         const data=readFileSync(target);
         response.end(extname(target)==='.html'?data.toString().replace('<head>','<head><meta name="farmwars-visual-test" content="true">'):data);
     } catch { response.writeHead(404).end(); }

@@ -138,7 +138,7 @@ function isSnapshotBoardValid(state) {
     if (!Array.isArray(state?.tiles) || state.tiles.length !== map.rows * map.columns ||
         !Array.isArray(state.activeEnemies) || !Array.isArray(state.activeProjectiles) ||
         !Number.isSafeInteger(state.level) || state.level < 1 ||
-        (state.gameMode !== 'endless' && !Object.hasOwn(GAME_CONFIG.waves, state.level))) return false;
+        (state.gameMode !== 'endless' && state.level > (state.standardRounds ?? 10))) return false;
 
     const ids = new Set();
     function hasUniqueId(entity) {
@@ -220,6 +220,11 @@ function restoreGameState(snapshot, now = 0) {
     if (state) {
         state.balanceVersion ??= 1;
         state.moleAttackAt ??= 0;
+        state.standardRounds ??= 10;
+        state.waveEnemyCountMultiplier ??= 1;
+        if (![10, 15].includes(state.standardRounds) || ![1, 1.15].includes(state.waveEnemyCountMultiplier)) throw new TypeError('Nieprawidłowe zasady fal.');
+        state.moleBaseAttackChance ??= 0.35;
+        if (![0.35, 0.5].includes(state.moleBaseAttackChance)) throw new TypeError('Nieprawidłowa skuteczność kreta.');
         state.farmHealth ??= 1;
         state.breaches ??= 0;
         state.nextPlayerHitAt ??= 0;

@@ -14,7 +14,7 @@ const server = createServer((request, response) => {
     const target = resolve(root, '.' + decodeURIComponent(pathname === '/' ? '/index.html' : pathname));
     if (!target.startsWith(root + sep)) { response.writeHead(404).end(); return; }
     try {
-        response.setHeader('Content-Type', ({'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.png':'image/png', '.svg':'image/svg+xml', '.ico':'image/x-icon'})[extname(target)] || 'application/octet-stream');
+        response.setHeader('Content-Type', ({'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.png':'image/png','.webp':'image/webp', '.svg':'image/svg+xml', '.ico':'image/x-icon'})[extname(target)] || 'application/octet-stream');
         response.end(readFileSync(target));
     } catch { response.writeHead(404).end(); }
 });

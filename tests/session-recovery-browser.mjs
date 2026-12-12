@@ -30,7 +30,7 @@ const server = createServer(async (request, response) => {
         const pathname = new URL(request.url, 'http://localhost').pathname;
         const target = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
         if (!target.startsWith(root + sep)) return response.writeHead(404).end();
-        response.setHeader('Content-Type', { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png' }[extname(target)] || 'application/octet-stream');
+        response.setHeader('Content-Type', { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp' }[extname(target)] || 'application/octet-stream');
         response.end(readFileSync(target));
     } catch { response.writeHead(500).end(); }
 });

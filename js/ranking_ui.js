@@ -80,25 +80,29 @@ async function showRanking() {
     const mapFilter = document.createElement('select');
     mapFilter.id = 'rankingMapFilter';
     mapFilter.setAttribute('aria-label', 'Wielkość mapy w rankingu');
+    const allMaps = document.createElement('option');
+    allMaps.value = 'all';
+    allMaps.textContent = 'Wszystkie mapy';
+    mapFilter.appendChild(allMaps);
     for (const map of Object.values(MAP_SIZES)) {
         const option = document.createElement('option');
         option.value = map.id;
         option.textContent = map.name + ' · ' + map.rows + ' × ' + map.columns;
         mapFilter.appendChild(option);
     }
-    mapFilter.value = activeMapId;
+    mapFilter.value = 'all';
     const mapLabel = document.createElement('label');
     mapLabel.htmlFor = mapFilter.id;
     mapLabel.textContent = 'Wielkość mapy';
     const modeFilter = document.createElement('select');
     modeFilter.id = 'rankingModeFilter';
-    for (const [value, text] of [['standard', 'Klasyczny · 10 rund'], ['endless', 'Bez końca']]) {
+    for (const [value, text] of [['all', 'Wszystkie tryby'], ['standard', 'Klasyczny'], ['endless', 'Bez końca']]) {
         const option = document.createElement('option');
         option.value = value;
         option.textContent = text;
         modeFilter.appendChild(option);
     }
-    modeFilter.value = gameState.gameMode;
+    modeFilter.value = 'all';
     const modeLabel = document.createElement('label');
     modeLabel.htmlFor = modeFilter.id;
     modeLabel.textContent = 'Tryb gry';
@@ -118,18 +122,19 @@ async function showRanking() {
     let requestVersion = 0;
     async function refreshRanking() {
         const version = ++requestVersion;
-        description.textContent = 'Najlepsze wyniki graczy dla wybranego trybu i mapy.';
+        description.textContent = 'Najlepszy wynik każdego gracza osobno dla każdej mapy i trybu. Filtry zawężają listę.';
         try {
             const results = await rankingRepository.getLeaderboard(mapFilter.value, modeFilter.value);
             if (version !== requestVersion) return;
             content.replaceChildren();
             if (!results.length) {
-                content.textContent = 'Brak zapisanych wyników. Zapisz wynik po zakończeniu gry.';
+                content.textContent = 'Brak wyników dla wybranych filtrów. Wybierz wszystkie mapy i tryby lub zapisz wynik po zakończeniu gry.';
                 return;
             }
             const table = document.createElement('table');
             const header = document.createElement('tr');
-            for (const text of ['Miejsce', 'Gracz', 'Punkty', 'Wynik gry', 'Data']) {
+            const columns = ['Miejsce', 'Gracz', 'Punkty', 'Wynik gry', 'Data', 'Mapa', 'Tryb gry'];
+            for (const text of columns) {
                 const cell = document.createElement('th');
                 cell.scope = 'col';
                 cell.textContent = text;
@@ -146,9 +151,10 @@ async function showRanking() {
                 const row = document.createElement('tr');
                 row.dataset.place = String(place);
                 for (const value of [place, result.nickname, `${formatScore(result.totalScore)} pkt`,
-                    result.gameMode === 'endless' ? `Przetrwane rundy: ${Math.max(0, (result.reachedLevel ?? 1) - 1)}` : result.status === 'won' ? 'Wygrana' : 'Przegrana', new Date(result.finishedAt).toLocaleString('pl-PL')]) {
+                    result.gameMode === 'endless' ? `Przetrwane rundy: ${Math.max(0, (result.reachedLevel ?? 1) - 1)}` : result.status === 'won' ? 'Wygrana' : 'Przegrana', new Date(result.finishedAt).toLocaleString('pl-PL'),
+                    getMapDefinition(result.mapId ?? 'normal').name, result.gameMode === 'endless' ? 'Bez końca' : 'Klasyczny']) {
                     const cell = document.createElement('td');
-                    cell.dataset.label = ['Miejsce', 'Gracz', 'Punkty', 'Wynik gry', 'Data'][row.children.length];
+                    cell.dataset.label = columns[row.children.length];
                     cell.textContent = value;
                     if (row.children.length === 0) {
                         const badge = document.createElement('span');

@@ -5,6 +5,10 @@
     "compatibility_date": "2026-11-27",
     "compatibility_flags": ["nodejs_compat"],
     "workers_dev": true,
+    "vars": {
+        "CONTACT_FROM": "FarmWars <onboarding@resend.dev>",
+        "TURNSTILE_SITE_KEY": "0x4AAAAAAGeVay_ldrISo7Eq"
+    },
     "assets": {
         "directory": "./dist",
         "binding": "ASSETS",

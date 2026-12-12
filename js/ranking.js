@@ -210,12 +210,13 @@ const rankingRepository = {
     },
 
     async getLeaderboard(mapId = activeMapId, gameMode = gameState.gameMode) {
-        getMapDefinition(mapId);
+        if (mapId !== 'all') getMapDefinition(mapId);
         const best = new Map();
-        for (const result of await (onlineRanking ? onlineRanking.getLeaderboard(mapId) : this.getHistory())) {
-            if ((result.mapId ?? 'normal') !== mapId) continue;
-            if ((result.gameMode ?? 'standard') !== gameMode) continue;
-            const key = result.playerId;
+        for (const result of await (onlineRanking ? onlineRanking.getLeaderboard(mapId === 'all' ? undefined : mapId) : this.getHistory())) {
+            if (mapId !== 'all' && (result.mapId ?? 'normal') !== mapId) continue;
+            if (gameMode !== 'all' && (result.gameMode ?? 'standard') !== gameMode) continue;
+            // W widoku zbiorczym zachowujemy najlepszy wynik każdej kategorii.
+            const key = JSON.stringify([result.playerId, result.mapId ?? 'normal', result.gameMode ?? 'standard']);
             const previous = best.get(key);
             if (!previous || result.totalScore > previous.totalScore) best.set(key, result);
         }
@@ -254,7 +255,7 @@ const onlineRanking = (() => {
     const historyCache = new Map();
     const runs = new Map();
 
-    async function request(action, { body, csrf, offset, mapId } = {}) {
+    async function requestOnce(action, { body, csrf, offset, mapId } = {}) {
         const url = new URL('./api/ranking', location.href);
         url.searchParams.set('action', action);
         if (offset !== undefined) url.searchParams.set('offset', offset);
@@ -272,12 +273,35 @@ const onlineRanking = (() => {
                 body: body === undefined ? undefined : JSON.stringify(body),
                 signal: AbortSignal.timeout(10000)
             });
-            data = await response.json();
+            try { data = await response.json(); }
+            catch (error) { if (response.ok) throw error; data = {}; }
         } catch {
-            throw new Error('Zapis online jest niedostępny. Sprawdź połączenie z internetem i spróbuj ponownie');
+            throw Object.assign(new Error('Zapis online jest niedostępny. Sprawdź połączenie z internetem i spróbuj ponownie'),
+                { code: 'NETWORK_UNAVAILABLE', status: 0 });
         }
-        if (!response.ok) throw Object.assign(new Error(data.error || 'Nie udało się wykonać operacji online.'), { code: data.code, status: response.status });
+        if (!response.ok) {
+            const retryAfter = response.headers?.get('Retry-After');
+            const retryAfterMs = retryAfter === null || retryAfter === undefined ? 0
+                : /^\d+$/.test(retryAfter) ? Number(retryAfter) * 1000 : Math.max(0, Date.parse(retryAfter) - Date.now());
+            const requestId = typeof data.requestId === 'string' && /^[a-f0-9]{32}$/.test(data.requestId) ? data.requestId : undefined;
+            const message = (data.error || 'Nie udało się wykonać operacji online.') + (requestId ? ` Kod zgłoszenia: ${requestId}.` : '');
+            throw Object.assign(new Error(message), { code: data.code, status: response.status, requestId, retryAfterMs });
+        }
         return data;
+    }
+
+    async function request(action, options) {
+        // Każda próba przesyła te same identyfikatory i dane. Serwer zatwierdza wynik
+        // atomowo, więc utrata odpowiedzi po zapisie nie tworzy duplikatu.
+        for (let attempt = 0; ; attempt++) {
+            try { return await requestOnce(action, options); }
+            catch (error) {
+                const temporary = error.status === 0 || [408, 429, 500, 502, 503, 504].includes(error.status);
+                if (!temporary || attempt >= 3 || error.retryAfterMs > 60000) throw error;
+                const delay = Math.max(error.retryAfterMs || 0, 500 * 2 ** attempt + Math.floor(Math.random() * 250));
+                await new Promise(resolve => setTimeout(resolve, delay));
+            }
+        }
     }
 
     function getSession() {
@@ -355,9 +379,15 @@ const onlineRanking = (() => {
                 }
             }
             let saved = await submit({ ...payload, nickname });
+            let restarted = false;
             while (saved.pending) {
                 onProgress(Math.min(99, Math.floor(saved.verifiedMs / saved.endMs * 100)));
-                saved = await submit({ runId: saved.runId, verificationId: saved.verificationId });
+                try { saved = await submit({ runId: saved.runId, verificationId: saved.verificationId }); }
+                catch (error) {
+                    if (error.code !== 'VERIFICATION_NOT_FOUND' || restarted) throw error;
+                    restarted = true;
+                    saved = await submit({ ...payload, nickname });
+                }
             }
             historyCache.clear();
             return saved;

@@ -52,7 +52,7 @@ function getWaveDefinition() {
         const cycle = Math.floor((gameState.level - 1) / 10);
         const base = GAME_CONFIG.flowBalance.waves[index];
         const growth = 1 + cycle * 0.45;
-        return { normal: Math.round(base.normal * growth), boss: Math.round(base.boss * growth + cycle * 2),
+        return { normal: Math.ceil(Math.round(base.normal * growth) * (gameState.waveEnemyCountMultiplier ?? 1)), boss: Math.round(base.boss * growth + cycle * 2),
             master: base.master + cycle, name: GAME_CONFIG.flowBalance.waveNames[index] };
     }
     return GAME_CONFIG.waves[gameState.level] ?? (gameState.gameMode === 'endless'
@@ -289,7 +289,7 @@ function handleLevelComplete() {
     if (!gameState.isInvasionActive || gameState.gameEnded) return;
     gameState.isInvasionActive = false;
     clearProjectiles();
-    if (gameState.level >= 10 && gameState.gameMode !== 'endless') gameWin();
+    if (gameState.level >= (gameState.standardRounds ?? 10) && gameState.gameMode !== 'endless') gameWin();
     else {
         gameState.level++;
         unlockLawnmower();

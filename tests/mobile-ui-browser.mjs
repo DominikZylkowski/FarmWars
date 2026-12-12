@@ -13,7 +13,7 @@ const server = createServer((request, response) => {
         let data = readFileSync(target);
         const extension = extname(target);
         if (extension === '.html') data = data.toString().replace('<head>', '<head><meta name="farmwars-visual-test" content="true">');
-        response.setHeader('Content-Type', { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png' }[extension] || 'application/octet-stream');
+        response.setHeader('Content-Type', { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp' }[extension] || 'application/octet-stream');
         response.end(data);
     } catch { response.writeHead(404).end(); }
 });
@@ -56,7 +56,7 @@ try {
                 await page.evaluate(level => { gameState.lawnmowerLevel = level; renderGameState(); }, level);
                 await page.waitForFunction(level => {
                     const image = document.getElementById('lawnmowerImage');
-                    return image.complete && image.naturalWidth > 0 && image.getAttribute('src') === 'assets/images/mole_lvl' + level + '.png';
+                    return image.complete && image.naturalWidth > 0 && image.getAttribute('src') === 'assets/images/mole_lvl' + level + '.webp';
                 }, level);
             }
             await page.locator('#closeLawnmowerButton').click();

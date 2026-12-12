@@ -91,15 +91,15 @@
     <div class="topBar__right-side">
         <div class="topBar__resources">
             <span class="topBar__resource topBar__resource--seeds">
-                <img class="topBar__resource-icon" src="./assets/images/seeds.png" alt="Nasiona">
+                <img class="topBar__resource-icon" src="./assets/images/seeds.webp" alt="Nasiona">
                 <span class="topBar__resource-value topBar__resource-seeds-count">0</span>
             </span>
             <span class="topBar__resource topBar__resource--wood">
-                <img class="topBar__resource-icon" src="./assets/images/log.png" alt="Drewno">
+                <img class="topBar__resource-icon" src="./assets/images/log.webp" alt="Drewno">
                 <span class="topBar__resource-value topBar__resource-wood-count">0</span>
             </span>
             <span class="topBar__resource topBar__resource--stone">
-                <img class="topBar__resource-icon" src="./assets/images/stone.png" alt="Kamień">
+                <img class="topBar__resource-icon" src="./assets/images/stone.webp" alt="Kamień">
                 <span class="topBar__resource-value topBar__resource-stone-count">0</span>
             </span>
         </div>
@@ -126,10 +126,10 @@
             <!-- Slot na dom gracza (Lewa strona) -->
             <div class="game-board__home">
             <button class="game-board__house-slot" id="playerHouseButton" type="button" aria-label="Domek">
-                <img src="./assets/images/house.png" alt="" id="playerHouse" draggable="false" />
+                <img src="./assets/images/house.webp" alt="" id="playerHouse" draggable="false" />
             </button>
             <button class="lawnmower" id="lawnmowerButton" type="button" disabled aria-label="Kret dostępny po 3. rundzie">
-                <img id="lawnmowerImage" src="./assets/images/mole_lvl1.png" alt="" draggable="false">
+                <img id="lawnmowerImage" src="./assets/images/mole_lvl1.webp" alt="" draggable="false">
                 <span id="lawnmowerLabel">Po 3. rundzie</span>
             </button>
             </div>
@@ -154,10 +154,16 @@
 </section>
 
 <section class="lawnmower-panel" id="lawnmowerPanel" aria-labelledby="lawnmowerTitle" hidden>
-    <h2 id="lawnmowerTitle">Kret</h2>
+    <div class="lawnmower-panel__header">
+        <img id="lawnmowerPanelImage" src="./assets/images/mole_lvl1.webp" alt="">
+        <h2 id="lawnmowerTitle">Kret</h2>
+        <span class="lawnmower-panel__level" id="lawnmowerPanelLevel"></span>
+    </div>
     <p id="lawnmowerDescription"></p>
-    <button id="upgradeLawnmowerButton" type="button"></button>
-    <button id="closeLawnmowerButton" type="button">Zamknij</button>
+    <div class="lawnmower-panel__actions">
+        <button id="upgradeLawnmowerButton" type="button"></button>
+        <button id="closeLawnmowerButton" type="button">Zamknij</button>
+    </div>
 </section>
 
 <!-- Samouczek -->
@@ -187,36 +193,33 @@
     <div class="menu__button-group">
         <!-- Ten przycisk służy zarówno do startu, jak i do wznowienia (Resume) -->
         <button class="menu__button" id="startGameButton" type="button">ZAGRAJ</button>
+        <div class="menu__secondary-actions">
+        <button class="menu__button" id="contactButton" type="button">NAPISZ DO NAS</button>
         <button class="ranking__button" id="rankingButton" type="button">RANKING</button>
         <button class="menu__button menu__fullscreen" id="fullscreenButton" type="button" aria-pressed="false" hidden>PEŁNY EKRAN</button>
+        </div>
         <small class="menu__fullscreen-status" id="fullscreenStatus" role="status"></small>
-        <section class="map-settings" aria-labelledby="mapSizeQuestion">
+        <section class="mode-settings" aria-label="Tryb gry">
             <label for="gameModeChoice">Tryb gry</label>
             <select id="gameModeChoice" class="game-mode-choice">
-                <option value="standard">Klasyczny · 10 rund</option>
+                <option value="standard">Klasyczny · 15 rund</option>
                 <option value="endless">Bez końca · coraz trudniejsze fale</option>
             </select>
-            <h2 id="mapSizeQuestion">Jaką wielkość mapy chcesz wybrać?</h2>
+        </section>
+        <section class="map-settings" aria-labelledby="mapSizeQuestion">
+            <h2 id="mapSizeQuestion">Wielkość mapy</h2>
             <div id="mapChoices" class="map-choices" role="group" aria-labelledby="mapSizeQuestion"></div>
             <p id="mapMobileNotice" hidden>Większe mapy są dostępne wyłącznie na komputerach</p>
         </section>
         
         <section class="speed-settings" aria-labelledby="gameSpeedLabel">
             <div class="speed-control">
-                <label id="gameSpeedLabel" for="volumeRange">Szybkość rozgrywki</label>
-                <output id="gameSpeedValue" for="volumeRange">1,00×</output>
+                <label id="gameSpeedLabel" for="volumeRange">Trudność gry</label>
                 <input type="range" id="volumeRange" min="0.75" max="3" step="0.25" value="1" aria-describedby="gameDifficultyValue">
-                <p class="speed-control__current">Poziom: <strong id="gameDifficultyValue">Normal</strong></p>
-            </div>
-            <div class="speed-bands" aria-label="Przedziały poziomów trudności">
-                <div class="speed-bands__band" data-speed-level="Easy"><strong>Easy</strong><span>0,75×</span></div>
-                <div class="speed-bands__band" data-speed-level="Normal"><strong>Normal</strong><span>1,00× – 1,50×</span></div>
-                <div class="speed-bands__band" data-speed-level="Hard"><strong>Hard</strong><span>1,75× – 2,25×</span></div>
-                <div class="speed-bands__band" data-speed-level="Very Hard"><strong>Very Hard</strong><span>2,50× – 3,00×</span></div>
+                <p class="speed-control__current" aria-live="polite"><strong id="gameDifficultyValue">Normalny</strong><span aria-hidden="true"> · </span><output id="gameSpeedValue" for="volumeRange">1,00×</output></p>
             </div>
         </section>
     </div>
-    <p class="wave-forecast" id="waveForecast" aria-live="polite"></p>
 </div>
 
 </div>
@@ -232,6 +235,7 @@
  <script src="./js/war_logic.js"></script>
  <script src="./js/game_view.js"></script>
  <script src="./js/replay_client.js"></script>
+<script src="./js/contact.js"></script>
 <script src="./js/main.js"></script>
 
 </body>

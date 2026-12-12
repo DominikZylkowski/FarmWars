@@ -175,6 +175,8 @@ function createGame(storedValues = {}, browser = {}) {
         URLSearchParams,
         AbortSignal,
         setInterval: browser.setInterval || (() => 1),
+        setTimeout: browser.setTimeout || setTimeout,
+        clearTimeout,
         performance: { now: () => now },
         crypto: { randomUUID: () => `test-${++id}` },
         requestAnimationFrame: callback => { const frameId = ++id; frames.set(frameId, callback); return frameId; },
@@ -184,7 +186,7 @@ function createGame(storedValues = {}, browser = {}) {
         console
     });
     const run = code => vm.runInContext(code, context);
-    for (const file of ['config.js', 'replay_codec.js', 'runtime.js', 'score.js', 'ranking.js', 'ranking_ui.js', 'game_model.js', 'war_logic.js', 'game_view.js', 'replay_client.js', 'main.js']) {
+    for (const file of ['config.js', 'replay_codec.js', 'runtime.js', 'score.js', 'ranking.js', 'ranking_ui.js', 'game_model.js', 'war_logic.js', 'game_view.js', 'replay_client.js', 'contact.js', 'main.js']) {
         run(fs.readFileSync(path.join(__dirname, '../js', file), 'utf8'));
         // Stare regresje pozostają kontraktem zapisów v2. Testy przebudowy
         // jawnie wybierają balanceVersion: 3, przeglądarka używa domyślnej v3.

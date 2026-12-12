@@ -165,7 +165,7 @@ test('armata ulepsza się do poziomu 5, zapisuje poziom i przypisuje pociskowi o
         game.run('renderGameState(); fireCannon(cannonTile); renderGameState();');
         assert.equal(game.run('cannonTile.object.level'), level);
         assert.equal(game.run('tileViews[cannonTile.id].object.style.backgroundImage'),
-            `url('assets/images/cannon_lvl_${level}.png')`);
+            `url('assets/images/cannon_lvl_${level}.webp')`);
         assert.equal(game.run('inspectBuilding(cannonTile.id)'), true);
         assert.match(game.document.getElementById('buildingUpgradeProduction').textContent, /Obrażenia:/);
         assert.equal(game.run('gameState.activeProjectiles.at(-1).damage'), [3, 4, 5, 6, 8][level - 1]);
@@ -286,7 +286,7 @@ test('ulepszenie drzewa pobiera drewno i nasiona razem, a brak jednego zasobu bl
         game.run('renderGameState();');
         assert.equal(game.run('upgradedTree.object.level'), level);
         assert.equal(game.run('tileViews[upgradedTree.id].object.style.backgroundImage'),
-            `url('assets/images/tree_lvl_${level}.png')`);
+            `url('assets/images/tree_lvl_${level}.webp')`);
     }
     assert.equal(game.run('gameState.woodCount + gameState.seedCount'), 0);
     assert.equal(button.disabled, true);
@@ -576,7 +576,7 @@ test('jeż: pięć grafik i poziomów HP, koszty ulepszeń, naprawy oraz wznowie
     for (let level = 1; level <= 5; level++) {
         assert.equal(game.run('hedgehog.object.level'), level);
         assert.equal(game.run('getBuildingMaxHp(hedgehog.object)'), expectedHp[level - 1]);
-        assert.match(game.run('tileViews[hedgehog.id].object.style.backgroundImage'), new RegExp('hedgehog_lvl_' + level + '.png'));
+        assert.match(game.run('tileViews[hedgehog.id].object.style.backgroundImage'), new RegExp('hedgehog_lvl_' + level + '.webp'));
         assert.equal(game.run('tileViews[hedgehog.id].levelBadge.textContent'), 'Poz. ' + level);
         assert.equal(game.document.getElementById('repairBuildingButton').hidden, false);
         if (level < 5) {

@@ -4,7 +4,9 @@ import vm from 'node:vm';
 
 const files = ['config.js', 'runtime.js', 'score.js', 'game_model.js', 'war_logic.js'];
 const source = files.map(file => readFileSync(new URL(`../js/${file}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n')).join('\n');
-const version = createHash('sha256').update(source).digest('hex');
+// Zmiana formatu grafik nie zmienia reguł ani ważności rozpoczętych partii.
+const versionSource = source.replace(/\.webp(?=['"`])/g, '.png');
+const version = createHash('sha256').update(versionSource).digest('hex');
 // Odczyt centralnej konfiguracji tylko podczas builda, bez VM w Workers.
 const maps = JSON.parse(vm.runInNewContext(readFileSync(new URL('../js/config.js', import.meta.url), 'utf8') +
     '\nJSON.stringify(Object.values(MAP_SIZES))', { window: {} }));
@@ -32,8 +34,16 @@ ${guardedSource}
     startScore(runId);
     setSimulationPaused(false, 0);
     if (checkpoint) restoreGameState(checkpoint.snapshot, checkpoint.snapshot.score.activeTimeMs);
+    // Rebase zapisu przeglądarki jest potrzebny po przeładowaniu, ale w replay
+    // zmieniał arytmetykę zegara między etapami (np. floor czasu wzrostu).
+    // Checkpoint pochodzi wyłącznie z serwera: zachowujemy dokładne początki zegarów.
+    if (checkpoint?.runtimeClock) {
+        ({ gameElapsedMs, gameResumedAt, currentRealTime, gameEpochMs,
+            scoreClockStartedAt, scoreActiveBaselineMs, scoreSimulationBaselineMs } = checkpoint.runtimeClock);
+    }
     let eventIndex = checkpoint?.eventIndex ?? 0;
     return { process(replay, staged = false) {
+        try {
         // Także przy zmianach szybkości w obrębie etapu: najwyżej 90 000 kroków.
         const until = staged ? Math.min(replay.endMs, currentRealTime + 900000 / getEffectiveGameSpeed(3)) : replay.endMs;
         let appliedCount = 0;
@@ -53,7 +63,19 @@ ${guardedSource}
             return { done: true, summary: { ...getScoreSummary(), reachedLevel: gameState.level } };
         }
         if (currentRealTime >= replay.endMs) throw new Error('Unfinished game');
-        return { done: false, checkpoint: { eventIndex, snapshot: exportGameState() }, verifiedMs: currentRealTime };
+        return { done: false, checkpoint: { eventIndex, snapshot: exportGameState(),
+            runtimeClock: { gameElapsedMs, gameResumedAt, currentRealTime, gameEpochMs,
+                scoreClockStartedAt, scoreActiveBaselineMs, scoreSimulationBaselineMs } }, verifiedMs: currentRealTime };
+        } catch (error) {
+            const reasons = { 'Illegal action': 'ILLEGAL_ACTION', 'Actions after game end': 'ACTION_AFTER_END',
+                'Unfinished game': 'UNFINISHED_GAME', 'Replay verification timeout': 'CPU_BUDGET',
+                'Nieprawidłowy czas gry.': 'NON_MONOTONIC_TIME' };
+            error.replayDiagnostics = { reason: reasons[error.message] || 'ENGINE_EXCEPTION', eventIndex,
+                eventType: replay.events[eventIndex]?.type ?? null, eventAt: replay.events[eventIndex]?.at ?? null,
+                realTime: currentRealTime, simulationTime: simulatedUntil, level: gameState.level,
+                status: scoreState.status, enemies: gameState.activeEnemies.length };
+            throw error;
+        }
     } };
 }
 export function executeReplay(seed, gameSpeed, runId, replay, mapId = 'normal', enemySpeedIncreasePerRound, gameMode = 'standard', resourceBonusEnabled = true) {

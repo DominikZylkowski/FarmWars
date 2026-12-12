@@ -9,7 +9,7 @@ const server = createServer((request, response) => {
     const path = resolve(root, '.' + new URL(request.url, 'http://localhost').pathname.replace(/\/$/, '/index.html'));
     if (!path.startsWith(root + sep)) return response.writeHead(404).end();
     try {
-        response.setHeader('Content-Type', ({ '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png' })[extname(path)] || 'application/octet-stream');
+        response.setHeader('Content-Type', ({ '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp' })[extname(path)] || 'application/octet-stream');
         response.end(readFileSync(path));
     } catch { response.writeHead(404).end(); }
 });
@@ -65,7 +65,7 @@ try {
         assert.equal(await page.evaluate(() => gameState.gameEnded), false);
         await page.evaluate(() => { gameState.seedCount = 9; gameState.woodCount = 14; gameState.stoneCount = 4; gameOver(); renderGameState(); });
         assert.equal(await page.evaluate(() => scoreState.points.remaining), 5);
-        assert.ok((await page.locator('.end-screen__resource-bonus').textContent()).includes('+5 pkt'));
+        assert.equal(await page.locator('.end-screen__resource-bonus').count(), 0);
         assert.deepEqual(errors, []);
         await context.close();
     }

@@ -45,7 +45,9 @@ function renderMoleCollections() {
     if (gameState.gameEnded || !gameState.gameStarted) return clearMoleCollections();
     const now = getGameTime();
     for (const event of pendingMoleCollections.splice(0)) {
-        const duration = Math.min(1100, getMoleInterval(event.level) * 0.9);
+        // Wciąganie pozostaje czytelne także przy 3×, ale nadal pauzuje z grą.
+        const duration = event.type === 'enemy' ? 1500 * getEffectiveGameSpeed()
+            : Math.min(1100, getMoleInterval(event.level) * 0.9);
         if (now - event.at >= duration || (event.type !== 'enemy' && gameState.tiles[event.tileId].object)) continue;
         const element = document.createElement('div');
         element.className = 'mole-collection';
@@ -58,13 +60,16 @@ function renderMoleCollections() {
         burrow.className = 'mole-collection__burrow';
         const mole = document.createElement('img');
         mole.className = 'mole-collection__mole';
-        mole.src = `assets/images/mole_lvl${event.level}.png`;
+        mole.src = `assets/images/mole_lvl${event.level}.webp`;
         mole.alt = '';
         burrow.appendChild(mole);
         const resource = document.createElement('div');
         resource.className = `game-tile__${event.type} game-tile__${event.type}--size-${event.size} mole-collection__resource`;
         if (event.type === 'enemy') resource.style.backgroundImage = `url('${event.image}')`;
-        element.append(hole, dirt, burrow, resource);
+        const prey = document.createElement('div');
+        prey.className = 'mole-collection__prey';
+        if (event.type === 'enemy') prey.appendChild(resource);
+        element.append(hole, dirt, burrow, event.type === 'enemy' ? prey : resource);
         tileViews[event.tileId].element.appendChild(element);
         moleCollectionViews.push({ ...event, duration, element, hole, dirt, mole, resource });
     }
@@ -86,8 +91,14 @@ function renderMoleCollections() {
         view.hole.style.transform = `scale(${Math.min(1, t * 7) * (1 - Math.max(0, (t - 0.85) / 0.15))})`;
         view.dirt.style.opacity = String(Math.max(0, 1 - t / 0.45));
         view.dirt.style.transform = reduced ? 'none' : `translateY(${-Math.sin(t * Math.PI * 3) * 12}%) scale(${0.7 + t * 1.5})`;
-        view.resource.style.transform = reduced ? 'none' : `translate(${pickup * 14}%, ${pickup * 30}%) scale(${1 - pickup * 0.75}) rotate(${-pickup * 18}deg)`;
-        view.resource.style.opacity = String(1 - pickup);
+        if (view.type === 'enemy') {
+            const pull = Math.min(1, Math.max(0, (t - 0.4) / 0.5));
+            view.resource.style.transform = reduced ? 'none' : `translateY(${pull * 115}%) scale(${1 - pull * 0.25}) rotate(${-pull * 12}deg)`;
+            view.resource.style.opacity = reduced ? String(1 - pull) : String(1 - Math.max(0, (pull - 0.85) / 0.15));
+        } else {
+            view.resource.style.transform = reduced ? 'none' : `translate(${pickup * 14}%, ${pickup * 30}%) scale(${1 - pickup * 0.75}) rotate(${-pickup * 18}deg)`;
+            view.resource.style.opacity = String(1 - pickup);
+        }
     }
 }
 
@@ -115,22 +126,20 @@ function stopGameFrame() {
 }
 
 function captureBoardGeometry() {
-    const entry = tileViews[0]?.element;
-    if (!entry?.offsetWidth) return;
-    const root = document.getElementById('appScale') || document.body;
-    const rect = entry.getBoundingClientRect();
-    const left = rect.left - root.getBoundingClientRect().left;
-    // One field is always 100 logical pixels, regardless of the starting viewport.
+    // Kolizje i usuwanie pocisków muszą używać tej samej planszy co replay.
+    // Piksele okna służą wyłącznie do rysowania; nie przedłużają życia pocisku.
     const tileWidth = 100;
     gameState.geometry = {
         tileWidth, columnPitch: tileWidth,
-        projectileLimit: activeMapId === 'normal' ? Math.max(0, window.innerWidth - left) * tileWidth / (rect.width || entry.offsetWidth) : GAME_CONFIG.columns * 100
+        projectileLimit: GAME_CONFIG.columns * tileWidth
     };
 }
 
 function renderBoard() {
     heldEnemyId = null;
     clearMoleCollections();
+    // Wznowiona partia może używać starszego cennika niż nowa gra.
+    renderShopCosts();
     const grid = document.getElementById('gameGrid');
     if (!grid) return;
     grid.replaceChildren();
@@ -428,7 +437,7 @@ function renderGameState() {
             if (element.style.left !== left) element.style.left = left;
             if (element.style.top !== top) element.style.top = top;
             if (projectile.diameter !== undefined) {
-                // The solid ball occupies about 34% of cannonball.png's canvas.
+                // The solid ball occupies about 34% of cannonball.webp's canvas.
                 const size = `${rect.width * projectile.diameter * visualScale / 0.34}px`;
                 if (element.style.width !== size) element.style.width = size;
                 if (element.style.height !== size) element.style.height = size;
@@ -484,6 +493,7 @@ function handlePlayerAction(action) {
 function restoreGameView(snapshot) {
     const now = performance.now();
     restoreGameState(snapshot, now);
+    if (!gameState.gameEnded) captureBoardGeometry();
     if (document.hidden) setSimulationPaused(true, now);
     stopGameFrame();
     selectedItemToPlace = null;

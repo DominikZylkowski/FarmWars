@@ -7,7 +7,8 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../js/ranking.js'), 'utf8');
 
 function createAdapter(href, fetch) {
-    const context = vm.createContext({ window: { location: new URL(href) }, URL, URLSearchParams, AbortSignal, fetch, getMapDefinition: id => ({ id }) });
+    const context = vm.createContext({ window: { location: new URL(href) }, URL, URLSearchParams, AbortSignal, fetch,
+        setTimeout: callback => callback(), getMapDefinition: id => ({ id }) });
     vm.runInContext(source, context);
     return vm.runInContext('rankingRepository', context);
 }
@@ -42,8 +43,17 @@ test('adapter ponawia połączenie po awarii i pomija API w trybie lokalnym', as
         return { ok: true, json: async () => url.searchParams.get('action') === 'session'
             ? { csrf: 'token' } : { runId: 'server' } };
     });
-    await assert.rejects(ranking.startRun('client'), /Zapis online jest niedostępny/);
     assert.equal((await ranking.startRun('client')).runId, 'server');
+    assert.equal(attempts, 3, 'Awaria sesji jest ponawiana automatycznie przed startem');
+    let offline = true;
+    const unavailable = createAdapter('https://game.test/', async url => {
+        if (offline) throw new Error('offline');
+        return { ok: true, json: async () => url.searchParams.get('action') === 'session'
+            ? { csrf: 'token' } : { runId: 'recovered' } };
+    });
+    await assert.rejects(unavailable.startRun('client'), /Zapis online jest niedostępny/);
+    offline = false;
+    assert.equal((await unavailable.startRun('client')).runId, 'recovered');
     for (const url of [
         'file:///farmwars/index.html'
     ]) {
@@ -133,4 +143,23 @@ test('ranking odnawia wygasłą sesję również podczas odczytu', async () => {
     assert.deepEqual(Array.from(await ranking.getLeaderboard('normal', 'standard')), []);
     assert.equal(sessions, 2);
     assert.equal(reads, 2);
+});
+
+test('zbiorczy ranking pobiera wszystkie mapy i zachowuje osobne najlepsze wyniki map oraz trybów', async () => {
+    const calls = [];
+    const results = [
+        { playerId: 'player', nickname: 'Gracz', totalScore: 100, mapId: 'normal', gameMode: 'standard' },
+        { playerId: 'player', nickname: 'Gracz', totalScore: 50, mapId: 'normal', gameMode: 'standard' },
+        { playerId: 'player', nickname: 'Gracz', totalScore: 22763, mapId: 'gigantic' },
+        { playerId: 'player', nickname: 'Gracz', totalScore: 1000, mapId: 'normal', gameMode: 'endless' }
+    ];
+    const ranking = createAdapter('https://game.test/', async url => {
+        if (url.searchParams.get('action') === 'session') return { ok: true, json: async () => ({ csrf: 'token' }) };
+        calls.push(url.searchParams.get('mapId'));
+        return { ok: true, json: async () => ({ results, nextOffset: null }) };
+    });
+    assert.deepEqual(Array.from(await ranking.getLeaderboard('all', 'all'), row => row.totalScore), [22763, 1000, 100]);
+    assert.deepEqual(calls, [null], 'Brak filtra mapId w API dla zbiorczego widoku');
+    assert.deepEqual(Array.from(await ranking.getLeaderboard('gigantic', 'standard'), row => row.totalScore), [22763]);
+    assert.deepEqual(Array.from(await ranking.getLeaderboard('all', 'endless'), row => row.totalScore), [1000]);
 });

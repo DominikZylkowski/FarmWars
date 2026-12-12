@@ -12,7 +12,7 @@ const server = createServer((request, response) => {
         const extension = extname(target);
         let data = readFileSync(target);
         if (extension === '.html') data = data.toString().replace('<head>', '<head><meta name="farmwars-visual-test" content="true">');
-        response.setHeader('Content-Type', { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png' }[extension] || 'application/octet-stream');
+        response.setHeader('Content-Type', { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp' }[extension] || 'application/octet-stream');
         response.end(data);
     } catch { response.writeHead(404).end(); }
 });
@@ -26,11 +26,9 @@ try {
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         await page.goto(`http://127.0.0.1:${server.address().port}/`);
-        await page.locator('#waveForecast').waitFor({ state: 'visible' });
+        assert.equal(await page.locator('#waveForecast').count(), 0);
         const menu = await page.locator('#gameMenu').boundingBox();
         const play = await page.locator('#startGameButton').boundingBox();
-        const forecast = await page.locator('#waveForecast').boundingBox();
-        assert.ok(forecast.y >= play.y + play.height, 'Zapowiedź musi znajdować się pod przyciskami');
         assert.ok(play.height < 80, 'Zapowiedź nie może rozciągać przycisku');
         assert.ok(menu.y >= -1 && menu.y + menu.height <= height + 1, `Menu poza ekranem ${width}x${height}: ${JSON.stringify(menu)}`);
         await page.screenshot({ path: `reports/menu-ranking/menu-${width}x${height}.png` });

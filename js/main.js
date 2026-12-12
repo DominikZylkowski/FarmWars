@@ -45,6 +45,8 @@ function syncMapChoiceUI() {
     const mode = document.getElementById('gameModeChoice');
     if (mode) {
         mode.value = gameState.gameMode;
+        const standard = mode.querySelector('option[value="standard"]');
+        if (standard) standard.textContent = `Klasyczny · ${gameState.standardRounds ?? 10} rund`;
         mode.disabled = gameState.gameStarted || mapPreparationPending;
     }
     const choices = document.getElementById('mapChoices');
@@ -427,9 +429,9 @@ const RESOURCE_LABELS = {
 };
 
 const RESOURCE_ICONS = {
-    wood: 'assets/images/log.png',
-    stone: 'assets/images/stone.png',
-    seeds: 'assets/images/seeds.png'
+    wood: 'assets/images/log.webp',
+    stone: 'assets/images/stone.webp',
+    seeds: 'assets/images/seeds.webp'
 };
 
 function renderShopCosts() {
@@ -602,11 +604,6 @@ function updateTimerUI() {
     const wave = `<span class="topBar__level">Fala <strong id="levelDisplay">${gameState.level}</strong>${gameState.balanceVersion >= 3 ? `<small class="farm-protection">Ochrona ${gameState.farmHealth}/3</small>` : ''}</span>`;
     const forecast = gameState.balanceVersion >= 3 ? getWaveDefinition() : null;
     statusBox.title = forecast ? `${forecast.name}. Małe: ${Math.round(forecast.normal * getWaveEnemyMultiplier())}, bossowie: ${Math.round(forecast.boss * getWaveEnemyMultiplier())}, Master: ${Math.round(forecast.master * getWaveEnemyMultiplier())}. Produkcja podczas walki: 75%.` : '';
-    const preview = document.getElementById('waveForecast');
-    if (preview) {
-        preview.hidden = !forecast;
-        preview.textContent = forecast ? `Fala ${gameState.level} · ${statusBox.title} Ochrona farmy: ${gameState.farmHealth}/3.` : '';
-    }
 
     if (gameState.isInvasionActive) {
         statusBox.innerHTML = `${wave}
@@ -635,18 +632,19 @@ function formatGameSpeed(speed) {
 function updateGameSpeedUI() {
     const value = formatGameSpeed(gameState.gameSpeed);
     const difficulty = getGameDifficulty();
+    const difficultyLabel = { Easy: 'Łatwy', Normal: 'Normalny', Hard: 'Trudny', 'Very Hard': 'Bardzo trudny' }[difficulty];
     const slider = document.getElementById('volumeRange');
     if (slider) {
         slider.value = String(gameState.gameSpeed);
-        slider.setAttribute('aria-valuetext', `${value} — ${difficulty}`);
+        slider.setAttribute('aria-valuetext', `${value} — ${difficultyLabel}`);
+        const progress = (gameState.gameSpeed - 0.75) / (3 - 0.75) * 100;
+        slider.style.setProperty('--speed-progress', `${progress}%`);
+        slider.style.setProperty('--speed-color', { Easy: '#63853c', Normal: '#b78430', Hard: '#bd622d', 'Very Hard': '#a34232' }[difficulty]);
     }
     const output = document.getElementById('gameSpeedValue');
     if (output) output.textContent = value;
     const level = document.getElementById('gameDifficultyValue');
-    if (level) level.textContent = difficulty;
-    document.querySelectorAll('[data-speed-level]').forEach(band => {
-        band.classList[band.dataset.speedLevel === difficulty ? 'add' : 'remove']('is-active');
-    });
+    if (level) level.textContent = difficultyLabel;
     const app = document.getElementById('appScale');
     app?.style.setProperty('--game-speed', String(getEffectiveGameSpeed()));
     updateTimerUI();
@@ -768,6 +766,8 @@ function inspectBuilding(tileId) {
     if (!getProducerUpgrade(object) && !getFenceRepair(object)) return false;
     if (selectedBuilding?.tileId === tileId && selectedBuilding.objectId === object.id) return true;
     closeBuildingUpgrade();
+    const molePanel = document.getElementById('lawnmowerPanel');
+    if (molePanel) molePanel.hidden = true;
     selectedBuilding = { tileId, objectId: object.id };
     tileViews[tileId].element.classList.add('game-tile--inspected');
     updateBuildingUpgrade();
@@ -856,21 +856,25 @@ function updateLawnmowerUI() {
     if (text.textContent !== label) text.textContent = label;
     button.setAttribute('aria-label', active ? 'Kret, poziom ' + level + '. Kliknij, aby ulepszyć.' : label);
     const image = document.getElementById('lawnmowerImage');
-    const src = 'assets/images/mole_lvl' + Math.max(1, level) + '.png';
+    const src = 'assets/images/mole_lvl' + Math.max(1, level) + '.webp';
     if (image.dataset.level !== String(Math.max(1, level))) {
         image.dataset.level = String(Math.max(1, level));
-        image.onerror = () => { image.onerror = null; image.setAttribute('src', 'assets/images/mole_lvl1.png'); };
+        image.onerror = () => { image.onerror = null; image.setAttribute('src', 'assets/images/mole_lvl1.webp'); };
         image.setAttribute('src', src);
     }
     const panel = document.getElementById('lawnmowerPanel');
     if (disabled) panel.hidden = true;
     if (panel.hidden) return;
+    const panelImage = document.getElementById('lawnmowerPanelImage');
+    if (panelImage && panelImage.getAttribute('src') !== src) panelImage.setAttribute('src', src);
+    const panelLevel = document.getElementById('lawnmowerPanelLevel');
+    if (panelLevel) panelLevel.textContent = level ? `Poziom ${level}/5` : 'Do kupienia';
     const description = document.getElementById('lawnmowerDescription');
     const detail = level === 0 ? 'Kup kreta za ' + GAME_CONFIG.molePurchaseCost + ' nasion. W walce zabiera małe potwory pod ziemię. Dostępny po ukończeniu 3. rundy.'
-        : newRules ? 'Poziom ' + level + '/5 · Co ' + getMoleInterval(level) / 1000 + ' s walki ma '
-        + Math.round((GAME_CONFIG.moleAttackChance + (level - 1) * 0.05) * 100)
+        : newRules ? 'Co ' + getMoleInterval(level) / 1000 + ' s walki ma '
+        + Math.round(getMoleAttackChance(level) * 100)
         + '% szans na zabranie jednego małego potwora pod ziemię. Bossowie i Master są odporni. Nie zbiera surowców.'
-        : 'Poziom ' + level + '/5 · Zbiera losową trawę albo kamień co ' + getMoleInterval(level) / 1000 + ' s (poprzednie zasady partii).';
+        : 'Zbiera losową trawę albo kamień co ' + getMoleInterval(level) / 1000 + ' s (poprzednie zasady partii).';
     if (description.textContent !== detail) description.textContent = detail;
     const upgrade = document.getElementById('upgradeLawnmowerButton');
     const cost = GAME_CONFIG.freeLocalPurchases ? 0 : level === 0 ? GAME_CONFIG.molePurchaseCost
@@ -879,6 +883,33 @@ function updateLawnmowerUI() {
     const title = level === 0 ? 'Kup · ' + cost + unit : level >= 5 ? 'Maksymalny poziom' : 'Ulepsz · ' + cost + unit + ' → ' + getMoleInterval(level + 1) / 1000 + ' s';
     if (upgrade.textContent !== title) upgrade.textContent = title;
     upgrade.disabled = level >= 5 || gameState[newRules ? 'seedCount' : 'stoneCount'] < cost;
+    positionLawnmowerPanel();
+}
+
+function positionLawnmowerPanel() {
+    const panel = document.getElementById('lawnmowerPanel');
+    const button = document.getElementById('lawnmowerButton');
+    if (!panel || panel.hidden || !button) return;
+    const anchor = button.getBoundingClientRect();
+    const { width, height } = panel.getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const gap = 10;
+    const leftEdge = (viewport?.offsetLeft ?? 0) + gap;
+    const topEdge = (viewport?.offsetTop ?? 0) + gap;
+    const rightEdge = (viewport?.offsetLeft ?? 0) + (viewport?.width ?? window.innerWidth) - gap;
+    const bottomEdge = (viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight) - gap;
+    let left = anchor.right + gap;
+    let top = anchor.top + (anchor.height - height) / 2;
+    if (left + width > rightEdge) {
+        left = anchor.left - width - gap;
+        if (left < leftEdge) {
+            left = anchor.left;
+            top = anchor.bottom + gap;
+            if (top + height > bottomEdge) top = anchor.top - height - gap;
+        }
+    }
+    panel.style.left = `${Math.max(leftEdge, Math.min(left, rightEdge - width))}px`;
+    panel.style.top = `${Math.max(topEdge, Math.min(top, bottomEdge - height))}px`;
 }
 
 function updateResourcesUI() {
@@ -932,6 +963,8 @@ function showEndScreen(title, text, color, btnText) {
     overlay.id = 'endScreen';
     overlay.className = 'end-screen';
     overlay.style.setProperty('--end-color', color);
+    const panel = document.createElement('section');
+    panel.className = 'end-screen__panel';
     const heading = document.createElement('h1');
     heading.textContent = title;
     heading.className = 'end-screen__title';
@@ -948,17 +981,18 @@ function showEndScreen(title, text, color, btnText) {
     const score = document.createElement('p');
     score.className = 'end-screen__score';
     score.textContent = `Score: ${formatScore(scoreState.totalScore)} pkt`;
-    overlay.append(heading, message, score);
-    if (scoreState.remainingResources) {
-        const resources = scoreState.remainingResources;
-        const bonus = document.createElement('p');
-        bonus.className = 'end-screen__resource-bonus';
-        bonus.textContent = `Bonus za zapasy: +${formatScore(scoreState.points.remaining)} pkt · ` +
-            `Nasiona: ${Math.floor(resources.seeds / 5)} × 3 · Drewno: ${Math.floor(resources.wood / 5)} × 2 · Kamień: ${Math.floor(resources.stone / 5)} × 1 (pełne paczki po 5 szt.)`;
-        overlay.appendChild(bonus);
-    }
-    mountScoreSaveForm(overlay);
-    overlay.append(creator, restartBtn);
+    panel.append(heading, message, score);
+    mountScoreSaveForm(panel);
+    const contactButton = document.createElement('button');
+    contactButton.type = 'button';
+    contactButton.className = 'end-screen__menu end-screen__contact';
+    contactButton.textContent = 'NAPISZ DO NAS';
+    contactButton.onclick = openContactForm;
+    const actions = document.createElement('div');
+    actions.className = 'end-screen__actions';
+    actions.append(contactButton, restartBtn);
+    panel.append(creator, actions);
+    overlay.appendChild(panel);
     document.body.appendChild(overlay);
     restartBtn.onclick = returnToMainMenu;
 }
@@ -1069,12 +1103,33 @@ function setupInteraction() {
         if (event.relatedTarget?.closest?.('.game-tile') !== tile) closeBuildingUpgrade();
     });
     const lawnmower = document.getElementById('lawnmowerButton');
-    if (lawnmower) lawnmower.onclick = () => {
+    const molePanel = document.getElementById('lawnmowerPanel');
+    const openMolePanel = () => {
         if (lawnmower.disabled) return;
         closeBuildingUpgrade();
-        document.getElementById('lawnmowerPanel').hidden = false;
+        molePanel.hidden = false;
         updateLawnmowerUI();
     };
+    if (lawnmower) {
+        lawnmower.onclick = openMolePanel;
+        lawnmower.addEventListener('pointerenter', event => {
+            if (!isMobileInterface() && event.pointerType === 'mouse' && !draggedItem && !selectedItemToPlace && !removingBuilding) openMolePanel();
+        });
+        // Mały margines pozycjonowania jest przejściem kursora do panelu.
+        let closeTimer;
+        const cancelClose = () => { if (closeTimer) clearTimeout(closeTimer); };
+        const leaveMole = event => {
+            if (isMobileInterface() || event.pointerType !== 'mouse') return;
+            const target = event.relatedTarget;
+            if (target?.closest?.('#lawnmowerPanel') === molePanel || target?.closest?.('#lawnmowerButton') === lawnmower) return;
+            cancelClose();
+            closeTimer = setTimeout(() => { molePanel.hidden = true; }, 120);
+        };
+        lawnmower.addEventListener('pointerenter', cancelClose);
+        lawnmower.addEventListener('pointerleave', leaveMole);
+        molePanel?.addEventListener('pointerenter', cancelClose);
+        molePanel?.addEventListener('pointerleave', leaveMole);
+    }
     const lawnmowerUpgrade = document.getElementById('upgradeLawnmowerButton');
     if (lawnmowerUpgrade) lawnmowerUpgrade.onclick = () => {
         if (handlePlayerAction({ type: 'upgradeLawnmower' })) saveLocalGame();

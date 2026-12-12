@@ -14,12 +14,20 @@ function simulateBalance(seed, options = {}) {
     vm.runInContext(options.legacy ? require('./legacy-combat-source.cjs').legacySource : scripts, context);
     return JSON.parse(vm.runInContext(`
         if (options.grassPerSpawn) GAME_CONFIG.grassPerSpawn = options.grassPerSpawn;
+        if (options.previousRules) {
+            GAME_CONFIG.flowBalance.baseStoneCount = 11;
+            GAME_CONFIG.flowBalance.standardRounds = 10;
+            GAME_CONFIG.flowBalance.enemyCountMultiplier = 1;
+            GAME_CONFIG.moleAttackChance = 0.35;
+        }
         if (options.enemySpeedIncreasePerRound !== undefined) GAME_CONFIG.enemySpeedIncreasePerRound = options.enemySpeedIncreasePerRound;
         if (options.quarryYield) GAME_CONFIG.quarryStonePerLevel = options.quarryYield;
         if (options.treeSeedCosts) {
             GAME_CONFIG.treeUpgradeSeedCosts = options.treeSeedCosts;
         }
         initializeGameModel(seed, 1700000000000, { mapId: options.mapId ?? 'normal', gameSpeed: options.gameSpeed ?? 1, gameMode: options.gameMode, balanceVersion: options.balanceVersion ?? 3 });
+        // Tylko regresja dawnej geometrii widoku; produkcyjny silnik tego nie przyjmuje.
+        if (options.projectileLimit !== undefined) gameState.geometry.projectileLimit = options.projectileLimit;
         if (options.balanceVersion !== undefined) gameState.balanceVersion = options.balanceVersion;
         if (options.lawnmowerEnabled !== undefined) gameState.lawnmowerEnabled = options.lawnmowerEnabled;
         else if (options.resourceBonusEnabled === false || options.enemySpeedIncreasePerRound === 0) gameState.lawnmowerEnabled = false;

@@ -14,6 +14,9 @@ function getMapDefinition(id = activeMapId) {
 
 const GAME_CONFIG = {
     flowBalance: {
+        standardRounds: 15,
+        baseStoneCount: 13,
+        enemyCountMultiplier: 1.15,
         preparationSeconds: 90,
         preparationByWave: [90, 75, 70, 65, 90, 70, 65, 60, 85, 75],
         startingResources: { seeds: 20, wood: 110, stone: 150 },
@@ -119,7 +122,7 @@ const GAME_CONFIG = {
     molePurchaseCost: 50,
     moleUpgradeSeedCosts: [25, 40, 60, 90],
     moleAttackIntervals: [18000, 16000, 14000, 12000, 10000],
-    moleAttackChance: 0.35,
+    moleAttackChance: 0.5,
     scoring: {
         remaining: { seeds: 3, wood: 2, stone: 1 },
         pointsPerSecond: 1,
@@ -136,12 +139,15 @@ function createGameState(balanceVersion = 3) {
     return {
         mapId: activeMapId,
         gameMode: 'standard',
+        standardRounds: balanceVersion >= 3 ? GAME_CONFIG.flowBalance.standardRounds : 10,
+        waveEnemyCountMultiplier: balanceVersion >= 3 ? GAME_CONFIG.flowBalance.enemyCountMultiplier : 1,
         resourceBonusEnabled: true,
         balanceVersion,
         farmHealth: balanceVersion >= 3 ? GAME_CONFIG.flowBalance.farmHealth : 1,
         breaches: 0,
         nextPlayerHitAt: 0,
         moleAttackAt: 0,
+        moleBaseAttackChance: balanceVersion >= 3 ? GAME_CONFIG.moleAttackChance : 0.35,
         lawnmowerEnabled: true,
         lawnmowerLevel: 0,
         lawnmowerRandomState: 1,
@@ -156,7 +162,7 @@ function createGameState(balanceVersion = 3) {
         woodCount: balanceVersion >= 3 ? Math.round(GAME_CONFIG.flowBalance.startingResources.wood * GAME_CONFIG.rows / 5) : 0,
         prepTime,
         firstWaveStoneBonus: Math.max(0, Math.round(GAME_CONFIG.firstWaveStoneLimit * resourceScale) -
-            Math.round(GAME_CONFIG.baseStoneCount * resourceScale) -
+            Math.round((balanceVersion >= 3 ? GAME_CONFIG.flowBalance.baseStoneCount : GAME_CONFIG.baseStoneCount) * resourceScale) -
             Math.floor(timedStoneDeposits * resourceScale)),
         gamePaused: true,
         gameEnded: false,
@@ -251,20 +257,20 @@ GAME_CONFIG.hpColors = {
 };
 
 const itemImages = {
-    cannon: 'assets/images/cannon_lvl_1.png',
-    seedling: 'assets/images/seedling.png',
-    tree: 'assets/images/tree_lvl_1.png',
-    woodFence: 'assets/images/woodFence.png',
-    stoneWall: 'assets/images/hedgehog_lvl_1.png',
-    quarry: 'assets/images/quarry_lvl_1.png',
-    cannonball: 'assets/images/cannonball.png' 
+    cannon: 'assets/images/cannon_lvl_1.webp',
+    seedling: 'assets/images/seedling.webp',
+    tree: 'assets/images/tree_lvl_1.webp',
+    woodFence: 'assets/images/woodFence.webp',
+    stoneWall: 'assets/images/hedgehog_lvl_1.webp',
+    quarry: 'assets/images/quarry_lvl_1.webp',
+    cannonball: 'assets/images/cannonball.webp' 
 };
 
-const bossMasterImage = 'assets/images/worm_boss_master.png';
-const quarryLevelImages = [1, 2, 3, 4, 5].map(level => `assets/images/quarry_lvl_${level}.png`);
-const treeLevelImages = [1, 2, 3, 4, 5].map(level => `assets/images/tree_lvl_${level}.png`);
-const hedgehogLevelImages = [1, 2, 3, 4, 5].map(level => `assets/images/hedgehog_lvl_${level}.png`);
-const cannonLevelImages = [1, 2, 3, 4, 5].map(level => `assets/images/cannon_lvl_${level}.png`);
+const bossMasterImage = 'assets/images/worm_boss_master.webp';
+const quarryLevelImages = [1, 2, 3, 4, 5].map(level => `assets/images/quarry_lvl_${level}.webp`);
+const treeLevelImages = [1, 2, 3, 4, 5].map(level => `assets/images/tree_lvl_${level}.webp`);
+const hedgehogLevelImages = [1, 2, 3, 4, 5].map(level => `assets/images/hedgehog_lvl_${level}.webp`);
+const cannonLevelImages = [1, 2, 3, 4, 5].map(level => `assets/images/cannon_lvl_${level}.webp`);
 // Coordinates within the square tile, including each image's transparent margins.
 const cannonMuzzles = [
     { x: 0.71, y: 0.407, diameter: 0.10 },
@@ -273,8 +279,8 @@ const cannonMuzzles = [
     { x: 0.811, y: 0.369, diameter: 0.14 },
     { x: 0.895, y: 0.337, diameter: 0.16 }
 ];
-const wormSkinImages = [1, 2, 3, 4, 5, 6].map(version => `assets/images/worm_ver_${version}.png`);
-const bossSkinImages = [1, 2, 3, 4, 5].map(version => `assets/images/worm_boss_ver_${version}.png`);
+const wormSkinImages = [1, 2, 3, 4, 5, 6].map(version => `assets/images/worm_ver_${version}.webp`);
+const bossSkinImages = [1, 2, 3, 4, 5].map(version => `assets/images/worm_boss_ver_${version}.webp`);
 
 function getEnemyImage(enemy) {
     if (enemy.type === 'master') return bossMasterImage;

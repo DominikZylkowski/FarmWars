@@ -13,7 +13,7 @@ const server = createServer((request, response) => {
     try {
         let data = readFileSync(target);
         if (extname(target) === '.html') data = data.toString().replace('<head>', '<head><meta name="farmwars-visual-test" content="true">');
-        response.setHeader('Content-Type', { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png' }[extname(target)] || 'application/octet-stream');
+        response.setHeader('Content-Type', { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp' }[extname(target)] || 'application/octet-stream');
         response.end(data);
     } catch { response.writeHead(404).end(); }
 });

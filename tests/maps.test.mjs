@@ -34,7 +34,7 @@ test('pięć map × dziesięć prędkości: surowce, granice, fale, replay i met
         const engine = createEngine(42, speed, 'map-test', map.id);
         assert.equal(engine.run('gameState.tiles.length'), map.rows * map.columns);
         assert.equal(engine.run("gameState.tiles.filter(t=>t.object?.type==='grass').length"), Math.round(6 * map.rows / 5));
-        assert.equal(engine.run("gameState.tiles.filter(t=>t.object?.type==='stone').length"), Math.round(11 * map.rows / 5));
+        assert.equal(engine.run("gameState.tiles.filter(t=>t.object?.type==='stone').length"), Math.round(13 * map.rows / 5));
         assert.equal(engine.run('gameState.tiles.at(-1).column'), map.columns - 1);
         assert.equal(engine.run('gameState.tiles.at(-1).row'), map.rows - 1);
         const summary = JSON.parse(engine.run('advanceGameTo(600000); JSON.stringify(getScoreSummary())'));

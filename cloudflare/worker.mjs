@@ -6,7 +6,7 @@ export function createWorker(transactionFactory = createTransaction, clock = Dat
         async fetch(request, env) {
             const path = new URL(request.url).pathname;
             if (path === '/api/ranking') {
-                const handler = createHandler({ transact: transactionFactory(env), clock });
+                const handler = createHandler({ transact: transactionFactory(env), clock, env });
                 return handler(request, { ip: request.headers.get('cf-connecting-ip') || 'unknown' });
             }
             if (path === '/api' || path.startsWith('/api/')) return new Response('Not found', { status: 404 });

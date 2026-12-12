@@ -5,7 +5,9 @@ const output = join(__dirname, 'dist');
 // Lista dozwolonych plików; stare artefakty nie mogą ujawnić backendu lub kopii SQL.
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
-cpSync(join(__dirname, '_headers'), join(output, '_headers'));
+for (const file of ['_headers', '_redirects']) {
+    cpSync(join(__dirname, file), join(output, file));
+}
 
 for (const path of ['assets', 'js']) {
     cpSync(join(__dirname, path), join(output, path), { recursive: true });

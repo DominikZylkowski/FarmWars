@@ -2,6 +2,72 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createGame } = require('./game-harness.cjs');
 
+function retryGame(resultHandler, delays = []) {
+    const calls = [];
+    const game = createGame({}, { balanceVersion: 3, location: new URL('https://game.test/'),
+        setTimeout: (callback, delay) => { delays.push(delay); callback(); },
+        fetch: async (url, options) => {
+            const action = url.searchParams.get('action');
+            const body = JSON.parse(options.body || '{}');
+            if (action === 'result') { calls.push(body); return resultHandler(body, calls.length); }
+            return { ok: true, json: async () => action === 'session' ? { csrf: 'token' }
+                : { runId: 'a'.repeat(32), seed: 1, gameSpeed: 1 } };
+        } });
+    return { game, calls };
+}
+
+test('retry: utrata odpowiedzi po zapisie, HTML 503 i kontynuacja zachowują identyczny payload', async () => {
+    const delays = [];
+    const { game, calls } = retryGame((body, attempt) => {
+        if (attempt === 1) throw new TypeError('network disconnected after commit');
+        if (attempt === 2) return { ok: false, status: 503, json: async () => { throw new SyntaxError('HTML'); } };
+        if (attempt === 3) return { ok: true, json: async () => ({ pending: true, runId: body.runId,
+            verificationId: 'c'.repeat(64), verifiedMs: 1, endMs: 2 }) };
+        if (attempt === 4) return { ok: true, status: 200, json: async () => { throw new TypeError('truncated response'); } };
+        return { ok: true, json: async () => ({ saved: true }) };
+    }, delays);
+    await game.run('handleStartButton()');
+    assert.equal((await game.run('onlineRanking.saveResult("Retry QA",getScoreSummary())')).saved, true);
+    assert.deepEqual(calls[0], calls[1]);
+    assert.deepEqual(calls[1], calls[2]);
+    assert.deepEqual(calls[3], calls[4]);
+    assert.equal(delays.length, 3);
+});
+
+test('retry: Retry-After, limit prób i zachowanie lokalnego replay po awarii', async () => {
+    const delays = [];
+    const { game, calls } = retryGame(() => ({ ok: false, status: 429,
+        headers: { get: () => '60' }, json: async () => ({ code: 'RATE_LIMITED', error: 'Limit' }) }), delays);
+    await game.run('handleStartButton()');
+    const before = JSON.stringify(game.run('replaySession.export()'));
+    await assert.rejects(game.run('onlineRanking.saveResult("Retry QA",getScoreSummary())'), error => error.status === 429);
+    assert.equal(calls.length, 4);
+    assert.deepEqual(delays, [60000, 60000, 60000]);
+    assert.equal(JSON.stringify(game.run('replaySession.export()')), before);
+});
+
+test('retry: odrzucenie antycheat i konflikt nie są ponawiane; kod zgłoszenia pozostaje widoczny', async () => {
+    for (const [status, code] of [[422, 'INVALID_REPLAY'], [409, 'IDEMPOTENCY_CONFLICT']]) {
+        const { game, calls } = retryGame(() => ({ ok: false, status,
+            json: async () => ({ code, error: 'Odrzucono', requestId: 'f'.repeat(32) }) }));
+        await game.run('handleStartButton()');
+        await assert.rejects(game.run('onlineRanking.saveResult("Retry QA",getScoreSummary())'), error =>
+            error.code === code && error.message.includes('f'.repeat(32)));
+        assert.equal(calls.length, 1);
+    }
+});
+
+test('wygasły checkpoint: ponowne wysłanie oryginału rozpoczyna weryfikację, bez danych stanu od klienta', async () => {
+    const { game, calls } = retryGame((body, attempt) => attempt === 2
+        ? { ok: false, status: 404, json: async () => ({ code: 'VERIFICATION_NOT_FOUND' }) }
+        : { ok: true, json: async () => attempt === 1 ? { pending: true, runId: body.runId,
+            verificationId: 'c'.repeat(64), verifiedMs: 1, endMs: 2 } : { saved: true } });
+    await game.run('handleStartButton()');
+    assert.equal((await game.run('onlineRanking.saveResult("Retry QA",getScoreSummary())')).saved, true);
+    assert.deepEqual(calls[0], calls[2]);
+    assert.deepEqual(Object.keys(calls[1]).sort(), ['runId', 'verificationId']);
+});
+
 test('długi rejestr jest pakowany w przeglądarce, zachowuje wznowienie i wysyła małe kontynuacje zamiast całego replay', async () => {
     const calls = [];
     const game = createGame({}, { location: new URL('http://localhost/'), fetch: async (url, options) => {

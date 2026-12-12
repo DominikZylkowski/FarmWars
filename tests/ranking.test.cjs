@@ -129,14 +129,15 @@ run('Object.assign(gameState,createGameState(2));');
     context.performance = { now: () => 0 };
     context.requestAnimationFrame = () => 1;
     context.cancelAnimationFrame = () => {};
-    for (const file of ['runtime.js', 'score.js', 'game_model.js', 'war_logic.js', 'game_view.js', 'replay_client.js', 'main.js']) {
+    for (const file of ['runtime.js', 'score.js', 'game_model.js', 'war_logic.js', 'game_view.js', 'replay_client.js', 'contact.js', 'main.js']) {
         run(fs.readFileSync(path.join(__dirname, '../js', file), 'utf8'));
     }
     for (const endGame of ['gameOver', 'gameWin']) {
         run(`Object.assign(gameState,createGameState(2));gameState.gameEnded = false; gameState.gameStarted = true; startScore(); setGamePaused(false); ${endGame}(); renderEndScreenIfNeeded();`);
         const endScreen = find(body, 'endScreen');
         assert.ok(endScreen, 'Ekran końcowy został wyrenderowany');
-        const endForm = endScreen.children.find(child => child.tagName === 'form');
+        const endPanel = endScreen.children.find(child => child.className === 'end-screen__panel');
+        const endForm = endPanel.children.find(child => child.tagName === 'form');
         endForm.children[1].value = 'Integracja';
         await endForm.onsubmit({ preventDefault() {} });
         assert.match(endForm.children[3].textContent, /Wynik zapisany/);

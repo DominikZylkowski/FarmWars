@@ -188,7 +188,7 @@ test('2× skaluje przygotowanie, wzrost, zasoby, spawn, ostrzał i pociski', () 
 test('suwak aktualizuje opis, przedział, topbar, CSS i zapis preferencji', () => {
     const game = createGame();
     const slider = game.document.getElementById('volumeRange');
-    const levels = ['Easy', 'Normal', 'Normal', 'Normal', 'Hard', 'Hard', 'Hard', 'Very Hard', 'Very Hard', 'Very Hard'];
+    const levels = ['Łatwy', 'Normalny', 'Normalny', 'Normalny', 'Trudny', 'Trudny', 'Trudny', 'Bardzo trudny', 'Bardzo trudny', 'Bardzo trudny'];
     for (let i = 0; i < speeds.length; i++) {
         slider.oninput({ target: { value: String(speeds[i]) } });
         slider.onchange({ target: { value: String(speeds[i]) } });
@@ -196,7 +196,6 @@ test('suwak aktualizuje opis, przedział, topbar, CSS i zapis preferencji', () =
         assert.equal(game.document.getElementById('gameSpeedValue').textContent, display);
         assert.equal(game.document.getElementById('gameDifficultyValue').textContent, levels[i]);
         assert.ok(game.document.getElementById('statusContainer').innerHTML.includes(display));
-        assert.equal(game.document.querySelectorAll('[data-speed-level]').filter(band => band.classList.contains('is-active')).length, 1);
         assert.equal(game.document.getElementById('appScale').style['--game-speed'], String(speeds[i]));
         assert.equal(createGame(Object.fromEntries(game.storage)).run('gameState.gameSpeed'), speeds[i]);
     }
@@ -242,7 +241,7 @@ test('natywny pojedynczy suwak ma skok 0,25 i responsywne style dotyku oraz klaw
     const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
     const styles = fs.readFileSync(path.join(__dirname, '../styles/scss/main.scss'), 'utf8');
     assert.equal((html.match(/type="range"/g) || []).length, 1);
-    assert.match(html, /for="volumeRange">Szybkość rozgrywki/);
+    assert.match(html, /for="volumeRange">Trudność gry/);
     assert.match(html, /min="0\.75" max="3" step="0\.25" value="1"/);
     assert.match(styles, /touch-action: pan-y/);
     assert.match(styles, /focus-visible/);
