@@ -1,4 +1,5 @@
 @use 'variables' as *;
+@use 'sass:meta';
 
 #farmLogo, .farm-secret-trigger {
   padding: 0;
@@ -2487,3 +2488,6 @@ body {
     &:focus-visible { outline: 3px solid #785424; outline-offset: 3px; }
   }
 }
+
+// Po stylach komponentów, aby objąć także animacje kreta i warianty zasobów.
+@include meta.load-css('sprite-sizing');

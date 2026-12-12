@@ -3953,4 +3953,644 @@ tr[data-place="3"] .ranking__place {
   outline-offset: 3px;
 }
 
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/cannon.webp"] {
+  background-size: 69.83% 46.211%;
+  background-position: 50.162% 42.738%;
+}
+
+img[src$="/cannon.webp"] {
+  object-fit: contain;
+  scale: 0.6983;
+  translate: 0.04883% -3.90625%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/cannonball.webp"] {
+  background-size: 33.203% 31.128%;
+  background-position: 49.708% 46.384%;
+}
+
+img[src$="/cannonball.webp"] {
+  object-fit: contain;
+  scale: 0.33203;
+  translate: -0.19531% -2.49023%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/cannon_lvl_1.webp"] {
+  background-size: 55.781% 39.18%;
+  background-position: 51.62% 50.696%;
+}
+
+img[src$="/cannon_lvl_1.webp"] {
+  object-fit: contain;
+  scale: 0.55781;
+  translate: 0.71615% 0.42318%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/cannon_lvl_2.webp"] {
+  background-size: 58.671% 44.641%;
+  background-position: 50.788% 51.176%;
+}
+
+img[src$="/cannon_lvl_2.webp"] {
+  object-fit: contain;
+  scale: 0.58671;
+  translate: 0.32552% 0.65104%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/cannon_lvl_3.webp"] {
+  background-size: 68.69% 46.429%;
+  background-position: 52.287% 50.243%;
+}
+
+img[src$="/cannon_lvl_3.webp"] {
+  object-fit: contain;
+  scale: 0.6869;
+  translate: 0.71615% 0.13021%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/cannon_lvl_4.webp"] {
+  background-size: 77.096% 52.848%;
+  background-position: 53.127% 50.414%;
+}
+
+img[src$="/cannon_lvl_4.webp"] {
+  object-fit: contain;
+  scale: 0.77096;
+  translate: 0.71615% 0.19531%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/cannon_lvl_5.webp"] {
+  background-size: 96.15% 59.786%;
+  background-position: 45.772% 49.514%;
+}
+
+img[src$="/cannon_lvl_5.webp"] {
+  object-fit: contain;
+  scale: 0.9615;
+  translate: -0.16276% -0.19531%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/grass-source.webp"] {
+  background-size: 57.129% 34.277%;
+  background-position: 49.772% 45.988%;
+}
+
+img[src$="/grass-source.webp"] {
+  object-fit: contain;
+  scale: 0.57129;
+  translate: -0.09766% -2.63672%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/grass.webp"] {
+  background-size: 93.75% 56.25%;
+  background-position: 50% -0.893%;
+}
+
+img[src$="/grass.webp"] {
+  object-fit: contain;
+  scale: 0.9375;
+  translate: 0% -22.26563%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/grass_large.webp"] {
+  background-size: 92.344% 55.407%;
+  background-position: 42.708% -1.945%;
+}
+
+img[src$="/grass_large.webp"] {
+  object-fit: contain;
+  scale: 0.92344;
+  translate: -0.55821% -23.16388%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/grass_medium.webp"] {
+  background-size: 87.879% 48.822%;
+  background-position: 49.342% 12.604%;
+}
+
+img[src$="/grass_medium.webp"] {
+  object-fit: contain;
+  scale: 0.87879;
+  translate: -0.07974% -19.13876%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/grass_small.webp"] {
+  background-size: 87.5% 28.711%;
+  background-position: 46.875% 49.954%;
+}
+
+img[src$="/grass_small.webp"] {
+  object-fit: contain;
+  scale: 0.875;
+  translate: -0.39063% -0.03255%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/hedgehog_lvl_1.webp"] {
+  background-size: 87.253% 87.253%;
+  background-position: 47.81% 67.83%;
+}
+
+img[src$="/hedgehog_lvl_1.webp"] {
+  object-fit: contain;
+  scale: 0.87253;
+  translate: -0.27911% 2.27273%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/hedgehog_lvl_2.webp"] {
+  background-size: 88.845% 87.644%;
+  background-position: 43.566% 59.035%;
+}
+
+img[src$="/hedgehog_lvl_2.webp"] {
+  object-fit: contain;
+  scale: 0.88845;
+  translate: -0.7177% 1.11643%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/hedgehog_lvl_3.webp"] {
+  background-size: 94.528% 97.787%;
+  background-position: 46.357% 26.577%;
+}
+
+img[src$="/hedgehog_lvl_3.webp"] {
+  object-fit: contain;
+  scale: 0.97787;
+  translate: -0.19936% -0.51834%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/hedgehog_lvl_4.webp"] {
+  background-size: 92.856% 97.453%;
+  background-position: 35.489% 39.043%;
+}
+
+img[src$="/hedgehog_lvl_4.webp"] {
+  object-fit: contain;
+  scale: 0.97453;
+  translate: -1.03668% -0.27911%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/hedgehog_lvl_5.webp"] {
+  background-size: 94.883% 98.099%;
+  background-position: 39.87% -0.35%;
+}
+
+img[src$="/hedgehog_lvl_5.webp"] {
+  object-fit: contain;
+  scale: 0.98099;
+  translate: -0.51834% -0.95694%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/house.webp"] {
+  background-size: 59.57% 53.613%;
+  background-position: 50% 39.579%;
+}
+
+img[src$="/house.webp"] {
+  object-fit: contain;
+  scale: 0.5957;
+  translate: 0% -4.83398%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/log.webp"] {
+  background-size: 49.605% 59.25%;
+  background-position: 48.576% 52.055%;
+}
+
+img[src$="/log.webp"] {
+  object-fit: contain;
+  scale: 0.5925;
+  translate: -0.7177% 0.83732%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/mole_lvl1.webp"] {
+  background-size: 94.418% 73.342%;
+  background-position: 50% 79.915%;
+}
+
+img[src$="/mole_lvl1.webp"] {
+  object-fit: contain;
+  scale: 0.94418;
+  translate: 0% 7.97448%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/mole_lvl2.webp"] {
+  background-size: 97.528% 82.725%;
+  background-position: 38.71% 69.849%;
+}
+
+img[src$="/mole_lvl2.webp"] {
+  object-fit: contain;
+  scale: 0.97528;
+  translate: -0.27911% 3.42903%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/mole_lvl3.webp"] {
+  background-size: 97.927% 83.937%;
+  background-position: 53.846% 71.348%;
+}
+
+img[src$="/mole_lvl3.webp"] {
+  object-fit: contain;
+  scale: 0.97927;
+  translate: 0.07974% 3.42903%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/mole_lvl4.webp"] {
+  background-size: 96.252% 87.658%;
+  background-position: 51.064% 66.799%;
+}
+
+img[src$="/mole_lvl4.webp"] {
+  object-fit: contain;
+  scale: 0.96252;
+  translate: 0.03987% 2.07337%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/mole_lvl5.webp"] {
+  background-size: 97.289% 79.047%;
+  background-position: 41.176% 63.701%;
+}
+
+img[src$="/mole_lvl5.webp"] {
+  object-fit: contain;
+  scale: 0.97289;
+  translate: -0.23923% 2.87081%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/quarry_lvl_1.webp"] {
+  background-size: 61.085% 41.996%;
+  background-position: 50% 54.331%;
+}
+
+img[src$="/quarry_lvl_1.webp"] {
+  object-fit: contain;
+  scale: 0.61085;
+  translate: 0% 2.51196%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/quarry_lvl_2.webp"] {
+  background-size: 69.697% 52.97%;
+  background-position: 50% 47.457%;
+}
+
+img[src$="/quarry_lvl_2.webp"] {
+  object-fit: contain;
+  scale: 0.69697;
+  translate: 0% -1.19617%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/quarry_lvl_3.webp"] {
+  background-size: 85.566% 56.584%;
+  background-position: 49.171% 47.704%;
+}
+
+img[src$="/quarry_lvl_3.webp"] {
+  object-fit: contain;
+  scale: 0.85566;
+  translate: -0.11962% -0.99681%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/quarry_lvl_4.webp"] {
+  background-size: 70.638% 53.456%;
+  background-position: 52.106% 50.42%;
+}
+
+img[src$="/quarry_lvl_4.webp"] {
+  object-fit: contain;
+  scale: 0.70638;
+  translate: 0.61849% 0.19531%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/quarry_lvl_5.webp"] {
+  background-size: 97.528% 76.471%;
+  background-position: 48.387% 41.019%;
+}
+
+img[src$="/quarry_lvl_5.webp"] {
+  object-fit: contain;
+  scale: 0.97528;
+  translate: -0.03987% -2.11324%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/seedling.webp"] {
+  background-size: 29.102% 43.652%;
+  background-position: 49.07% 46.88%;
+}
+
+img[src$="/seedling.webp"] {
+  object-fit: contain;
+  scale: 0.58203;
+  translate: -0.87891% -2.34375%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/seeds.webp"] {
+  background-size: 43.229% 37.054%;
+  background-position: 46.56% 50.052%;
+}
+
+img[src$="/seeds.webp"] {
+  object-fit: contain;
+  scale: 0.43229;
+  translate: -1.95313% 0.03255%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/stone.webp"] {
+  background-size: 55.078% 36.719%;
+  background-position: 48.261% 46.991%;
+}
+
+img[src$="/stone.webp"] {
+  object-fit: contain;
+  scale: 0.55078;
+  translate: -0.78125% -1.9043%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/stoneWall.webp"] {
+  background-size: 92.253% 18.978%;
+  background-position: 52.941% 49.719%;
+}
+
+img[src$="/stoneWall.webp"] {
+  object-fit: contain;
+  scale: 0.92253;
+  translate: 0.22786% -0.22786%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/stone_large.webp"] {
+  background-size: 96.651% 62.823%;
+  background-position: 52.381% 54.505%;
+}
+
+img[src$="/stone_large.webp"] {
+  object-fit: contain;
+  scale: 0.96651;
+  translate: 0.07974% 1.67464%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/stone_medium.webp"] {
+  background-size: 62.76% 31.38%;
+  background-position: 50.699% 48.34%;
+}
+
+img[src$="/stone_medium.webp"] {
+  object-fit: contain;
+  scale: 0.6276;
+  translate: 0.26042% -1.13932%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/stone_small.webp"] {
+  background-size: 42.839% 23.204%;
+  background-position: 48.747% 51.314%;
+}
+
+img[src$="/stone_small.webp"] {
+  object-fit: contain;
+  scale: 0.42839;
+  translate: -0.71615% 1.00911%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/tree.webp"] {
+  background-size: 69.354% 72.656%;
+  background-position: 51.275% 42.143%;
+}
+
+img[src$="/tree.webp"] {
+  object-fit: contain;
+  scale: 0.72656;
+  translate: 0.39063% -2.14844%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/tree_lvl_1.webp"] {
+  background-size: 33.161% 36.93%;
+  background-position: 48.425% 56.467%;
+}
+
+img[src$="/tree_lvl_1.webp"] {
+  object-fit: contain;
+  scale: 0.33573;
+  translate: -0.95694% 3.70813%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/tree_lvl_2.webp"] {
+  background-size: 40.162% 46.97%;
+  background-position: 49.933% 48.872%;
+}
+
+img[src$="/tree_lvl_2.webp"] {
+  object-fit: contain;
+  scale: 0.4697;
+  translate: -0.03987% -0.59809%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/tree_lvl_3.webp"] {
+  background-size: 61.262% 63.955%;
+  background-position: 50% 46.018%;
+}
+
+img[src$="/tree_lvl_3.webp"] {
+  object-fit: contain;
+  scale: 0.63955;
+  translate: 0% -1.43541%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/tree_lvl_4.webp"] {
+  background-size: 67.197% 78.496%;
+  background-position: 53.963% 53.922%;
+}
+
+img[src$="/tree_lvl_4.webp"] {
+  object-fit: contain;
+  scale: 0.78496;
+  translate: 1.30007% 0.84329%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/tree_lvl_5.webp"] {
+  background-size: 90.829% 90.161%;
+  background-position: 53.043% 28.116%;
+}
+
+img[src$="/tree_lvl_5.webp"] {
+  object-fit: contain;
+  scale: 0.90829;
+  translate: 0.27911% -2.15311%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/woodFence.webp"] {
+  background-size: 97.722% 24.43%;
+  background-position: 36.842% 50.159%;
+}
+
+img[src$="/woodFence.webp"] {
+  object-fit: contain;
+  scale: 0.97722;
+  translate: -0.29976% 0.1199%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/worm_boss_master.webp"] {
+  background-size: 64.799% 44.963%;
+  background-position: 52.719% 44.567%;
+}
+
+img[src$="/worm_boss_master.webp"] {
+  object-fit: contain;
+  scale: 0.64799;
+  translate: 0.95694% -2.99043%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/worm_boss_ver_1.webp"] {
+  background-size: 61.068% 38.167%;
+  background-position: 49.122% 47.315%;
+}
+
+img[src$="/worm_boss_ver_1.webp"] {
+  object-fit: contain;
+  scale: 0.61068;
+  translate: -0.3418% -1.66016%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/worm_boss_ver_2.webp"] {
+  background-size: 62.5% 39.773%;
+  background-position: 48.511% 47.948%;
+}
+
+img[src$="/worm_boss_ver_2.webp"] {
+  object-fit: contain;
+  scale: 0.625;
+  translate: -0.55821% -1.23604%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/worm_boss_ver_3.webp"] {
+  background-size: 62.418% 41.612%;
+  background-position: 48.621% 46.176%;
+}
+
+img[src$="/worm_boss_ver_3.webp"] {
+  object-fit: contain;
+  scale: 0.62418;
+  translate: -0.51834% -2.23285%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/worm_boss_ver_4.webp"] {
+  background-size: 62.993% 40.087%;
+  background-position: 49.138% 47.937%;
+}
+
+img[src$="/worm_boss_ver_4.webp"] {
+  object-fit: contain;
+  scale: 0.62993;
+  translate: -0.31898% -1.23604%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/worm_boss_ver_5.webp"] {
+  background-size: 62.253% 40.559%;
+  background-position: 48.627% 47.585%;
+}
+
+img[src$="/worm_boss_ver_5.webp"] {
+  object-fit: contain;
+  scale: 0.62253;
+  translate: -0.51834% -1.43541%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/worm_ver_1.webp"] {
+  background-size: 30.851% 17.24%;
+  background-position: 49.435% 54.484%;
+}
+
+img[src$="/worm_ver_1.webp"] {
+  object-fit: contain;
+  scale: 0.30851;
+  translate: -0.39063% 3.71094%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/worm_ver_2.webp"] {
+  background-size: 29.794% 18.849%;
+  background-position: 49.954% 52.288%;
+}
+
+img[src$="/worm_ver_2.webp"] {
+  object-fit: contain;
+  scale: 0.29794;
+  translate: -0.03257% 1.85668%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/worm_ver_3.webp"] {
+  background-size: 32.587% 21.614%;
+  background-position: 50.435% 51.912%;
+}
+
+img[src$="/worm_ver_3.webp"] {
+  object-fit: contain;
+  scale: 0.32587;
+  translate: 0.29316% 1.49837%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/worm_ver_4.webp"] {
+  background-size: 31.789% 18.165%;
+  background-position: 49.57% 52.786%;
+}
+
+img[src$="/worm_ver_4.webp"] {
+  object-fit: contain;
+  scale: 0.31789;
+  translate: -0.29316% 2.28013%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/worm_ver_5.webp"] {
+  background-size: 31.39% 18.257%;
+  background-position: 49.478% 52.989%;
+}
+
+img[src$="/worm_ver_5.webp"] {
+  object-fit: contain;
+  scale: 0.3139;
+  translate: -0.35831% 2.443%;
+}
+
+:is(.game-tile__placed-item, .enemy-worm, .cannonball, .mole-collection__resource)[style*="assets/images/worm_ver_6.webp"] {
+  background-size: 31.131% 20.106%;
+  background-position: 51.182% 52.529%;
+}
+
+img[src$="/worm_ver_6.webp"] {
+  object-fit: contain;
+  scale: 0.31131;
+  translate: 0.81433% 2.02027%;
+}
+
+.game-tile__grass--size-3::after {
+  background-size: 92.344% 55.407%;
+  background-position: 42.708% -1.945%;
+}
+
+.game-tile__grass--size-2::after {
+  background-size: 87.879% 48.822%;
+  background-position: 49.342% 12.604%;
+}
+
+.game-tile__grass--size-1::after {
+  background-size: 87.5% 28.711%;
+  background-position: 46.875% 49.954%;
+}
+
+.game-tile__stone--size-3 {
+  background-size: 96.651% 62.823%;
+  background-position: 52.381% 54.505%;
+}
+
+.game-tile__stone--size-2 {
+  background-size: 62.76% 31.38%;
+  background-position: 50.699% 48.34%;
+}
+
+.game-tile__stone--size-1 {
+  background-size: 42.839% 23.204%;
+  background-position: 48.747% 51.314%;
+}
+
+.shop-item__cost-icon[src$="/seeds.webp"],
+.topBar__resource-icon[src$="/seeds.webp"] {
+  scale: 0.64844;
+}
+
 /*# sourceMappingURL=main.css.map */
