@@ -196,6 +196,7 @@
         <div class="menu__secondary-actions">
         <button class="menu__button" id="contactButton" type="button">NAPISZ DO NAS</button>
         <button class="ranking__button" id="rankingButton" type="button">RANKING</button>
+        <button class="menu__button" id="changelogButton" type="button" aria-haspopup="dialog" aria-controls="changelogDialog">HISTORIA ZMIAN</button>
         <button class="menu__button menu__fullscreen" id="fullscreenButton" type="button" aria-pressed="false" hidden>PEŁNY EKRAN</button>
         </div>
         <small class="menu__fullscreen-status" id="fullscreenStatus" role="status"></small>
@@ -224,6 +225,18 @@
 
 </div>
 
+<dialog class="changelog" id="changelogDialog" aria-labelledby="changelogTitle" aria-describedby="changelogDescription">
+    <header class="changelog__header">
+        <span class="changelog__eyebrow">FarmWars</span>
+        <h2 id="changelogTitle">Historia zmian</h2>
+    </header>
+    <p id="changelogDescription">Co nowego w grze?</p>
+    <div class="changelog__entries" id="changelogEntries" role="region" aria-label="Aktualizacje gry" tabindex="0"></div>
+    <form method="dialog" class="changelog__footer">
+        <button type="submit" autofocus>WRÓĆ DO MENU</button>
+    </form>
+</dialog>
+
 <!-- Scripts -->
  <script src="./js/config.js"></script>
  <script src="./js/replay_codec.js"></script>
@@ -236,6 +249,7 @@
  <script src="./js/game_view.js"></script>
  <script src="./js/replay_client.js"></script>
 <script src="./js/contact.js"></script>
+<script src="./js/changelog.js"></script>
 <script src="./js/main.js"></script>
 
 </body>

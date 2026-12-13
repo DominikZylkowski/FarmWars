@@ -4593,4 +4593,182 @@ img[src$="/worm_ver_6.webp"] {
   scale: 0.64844;
 }
 
+#gameMenu #changelogButton {
+  background: #e7cea0;
+  color: #49321e;
+  text-shadow: none;
+  box-shadow: inset 0 2px 0 #fff0cd, inset 0 -3px 0 #b18b54, 0 3px 0 #49321e;
+}
+#gameMenu #changelogButton:hover {
+  background: #f3dfb8;
+}
+
+.changelog {
+  border: 4px solid #1a120b;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 65%), #f1ddb8;
+  box-shadow: inset 0 0 0 3px #c39862, inset 0 0 0 6px #6d472b, 0 6px 0 #1a120b, 0 14px 32px rgba(0, 0, 0, 0.4);
+  color: #2c1b12;
+  box-sizing: border-box;
+  width: min(660px, 100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: clamp(12px, 3vw, 24px);
+  overflow: auto;
+  font: 1.2rem/1.35 "VT323", monospace;
+  overflow-wrap: anywhere;
+}
+.changelog::backdrop {
+  background: rgba(16, 26, 14, 0.8);
+}
+.changelog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.changelog > * {
+  flex-shrink: 0;
+}
+.changelog > p {
+  margin: 0;
+  color: #674a2c;
+}
+.changelog__header {
+  padding: 12px 16px;
+  border: 2px solid #1a120b;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0 2px, transparent 2px 14px), #3d2a1e;
+  box-shadow: inset 0 2px 0 #795438, inset 0 -3px 0 #24180e;
+  color: #f7d58d;
+  text-align: center;
+  text-shadow: 2px 2px 0 #1a120b;
+}
+.changelog__header h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  line-height: 1.1;
+}
+.changelog__eyebrow {
+  font-size: 1rem;
+  color: #d3b88a;
+}
+.changelog__entries {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-right: 6px;
+}
+.changelog__entries:focus-visible {
+  outline: 2px solid #795015;
+  outline-offset: 2px;
+}
+.changelog__entry {
+  padding: 16px;
+  border: 1px solid #b18b54;
+  border-left: 4px solid #6c8140;
+  background: #fae9c5;
+  box-shadow: inset 0 1px 0 #fff6db;
+}
+.changelog__entry + .changelog__entry {
+  margin-top: 12px;
+  border-left-color: #b18b54;
+}
+.changelog__entry time {
+  display: inline-block;
+  color: #674a2c;
+}
+.changelog__entry h3 {
+  margin: 8px 0;
+  font-size: 1.4rem;
+  line-height: 1.15;
+}
+.changelog__entry ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.changelog__entry li + li {
+  margin-top: 7px;
+}
+.changelog__entry li::marker {
+  color: #638033;
+}
+.changelog__latest {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 7px;
+  border: 1px solid #3c5626;
+  background: #42682e;
+  color: #fff0cd;
+  font-size: 0.9rem;
+}
+.changelog__footer {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid #b18b54;
+}
+.changelog__footer button {
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 2px solid #1a120b;
+  border-radius: 0;
+  background: #416c32;
+  box-shadow: inset 0 2px 0 #7ca452, inset 0 -4px 0 #294821, 0 3px 0 #1a120b;
+  color: #fff3d7;
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-shadow: 1px 2px 0 #26391c;
+}
+.changelog__footer button:hover:not(:disabled) {
+  background: #527f3b;
+}
+.changelog__footer button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 0 #7ca452, inset 0 -2px 0 #294821;
+}
+.changelog__footer button:focus-visible {
+  outline: 3px solid #e8bc60;
+  outline-offset: 4px;
+}
+.changelog__footer button:disabled {
+  opacity: 0.6;
+}
+.changelog__footer button {
+  width: 100%;
+  min-height: 44px;
+  font-size: 1.2rem;
+}
+@media (max-width: 420px) {
+  .changelog {
+    font-size: 1.1rem;
+  }
+  .changelog__entry {
+    padding: 12px;
+  }
+  .changelog__latest {
+    margin-left: 6px;
+    font-size: 0.8rem;
+  }
+}
+@media (max-height: 480px) {
+  .changelog[open] {
+    gap: 8px;
+    padding: 12px;
+  }
+  .changelog > p, .changelog__eyebrow {
+    display: none;
+  }
+  .changelog__header {
+    padding: 6px 12px;
+  }
+  .changelog__header h2 {
+    font-size: 1.8rem;
+  }
+  .changelog__entry {
+    padding: 12px;
+  }
+  .changelog__footer {
+    padding-top: 8px;
+  }
+}
+
 /*# sourceMappingURL=main.css.map */
